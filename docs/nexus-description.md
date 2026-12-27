@@ -73,6 +73,7 @@ Father Elijah's two screens in Dead Money. Planned for 1.1.
 ## Credits
 
 - **[Mr.House Upscale](https://www.nexusmods.com/newvegas/mods/69448)** by Afterwards: the picture that all of Mr. House's videos were made from. Thank you!
+- **[Nehred](https://www.nexusmods.com/newvegas/users/2867679)**: the enlarged picture of Victor that his hat and face were traced from. Thank you!
 - xNVSE team; JIP LN NVSE by jazzisparis, whose published source showed how the game keeps its screens and sounds
 - MCM by Pelinor, MCM Extender by Stentorious
 - Obsidian Entertainment and the voices of New Vegas

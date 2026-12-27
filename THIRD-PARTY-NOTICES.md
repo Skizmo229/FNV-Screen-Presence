@@ -27,6 +27,12 @@ Mr. House's videos, and the two still pictures in the main download, are made fr
 Scan Lines)" by Afterwards (<https://www.nexusmods.com/newvegas/mods/69448>), used with its author's general permission,
 with credit.
 
+## Enlarged picture of Victor
+
+The lines of Victor's hat and face, his colours and the background behind him were taken from an enlargement of the
+game's own picture of him, made by Nehred (<https://www.nexusmods.com/newvegas/users/2867679>). The picture itself is
+neither in this repository nor in the downloads.
+
 ## HeyGen
 
 Mr. House's videos were generated with HeyGen's service.
