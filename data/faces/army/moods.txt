@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Screen Presence contributors
+#
+# How the army Securitron feels in the lines that only it has. All others are in ../police/moods.txt.
+#
+# One row per voice file (the end of its name): the first mood, then changes and gestures, each with the word it
+# starts at. tools/screenpresence/faces/acting/script.py explains how the places are written, directions.py and
+# plan.py what becomes of them. Check a change with: python -m screenpresence.faces.acting.check army
+#
+# Moods: official polite pleased warning stern angry suspicious scornful alert analyzing regret pain failing
+# Gestures: wink nod left right up
+
+15a0cd_1: official; nod @General
+15a0ce_1: official
+15a0cf_1: polite
+15a0d0_1: polite; stern @Perhaps
+15a0d1_1: warning

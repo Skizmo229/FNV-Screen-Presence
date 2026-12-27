@@ -1,0 +1,6 @@
+; SPDX-License-Identifier: GPL-3.0-or-later
+; Copyright (C) 2026 Screen Presence contributors
+;
+; JIP LN's script runner runs this after a save has been loaded (ln_). It counts: the filming waits for the number to
+; change.
+AuxVarSetFlt "*_SPTLoads" ((AuxVarGetFlt "*_SPTLoads" 0 PlayerRef) + 1) 0 PlayerRef

@@ -1,0 +1,213 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Screen Presence contributors
+#
+# How Victor feels in each of his lines. The game marks nearly all of them "Neutral", so this comes from reading the
+# script and listening.
+#
+# One row per voice file (the end of its name): the first mood, then changes and gestures, each with the word it
+# starts at. tools/screenpresence/faces/acting/script.py explains how the places are written, directions.py and
+# plan.py what becomes of them. Check a change with: python -m screenpresence.faces.acting.check victor
+#
+# Moods: friendly happy laugh amazed proud curious sly fierce thinking surprised worried sorry suspicious stern angry
+#        furious
+# Gestures: wink nod left right up
+# "laugh" only where he can be heard laughing. It ends by itself when the laughter does.
+# "approved" lines keep the timing with which they were judged good.
+
+103dfa_1: approved; happy; friendly @1.600s; nod @2.080s; curious @2.900s
+103dfb_1: approved; friendly; nod @0.500s; happy @1.620s
+103dfc_1: approved; worried; happy @2.200s; wink @3.229s
+10722d_1: approved; happy; friendly @1.440s; curious @2.400s
+10722e_1: approved; worried; happy @1.640s; wink @2.143s
+1132ee_1: happy; nod @1.35s; friendly @Boss; up @upstairs; amazed @get
+1650ff_1: suspicious
+1650ff_2: sly; suspicious @Benny; stern @Come
+165101_1: happy; nod @Good
+165102_1: amazed; proud @The; happy @High; nod @Suite
+165102_2: happy; amazed @Be; wink @gang
+165102_3: worried; proud @you're; friendly @Any; nod @wait
+165102_4: happy; proud @They're; wink @fancy
+165103_1: curious; nod @floor
+165104_1: curious; nod @to
+165106_1: proud; nod
+165107_1: happy; nod
+165108_1: proud; nod
+165109_1: happy; nod
+16510a_1: friendly; curious @Physical
+16510c_1: sorry; friendly @if; stern @you @gotta
+16510d_1: angry; nod @snake; furious @left; nod @rot
+16510d_2: fierce
+117b13_1: happy; nod @soon
+157256_1: happy; wink @soon
+157257_1: stern; sorry @I; suspicious @unless
+157258_1: surprised; sorry @boy
+157259_1: happy; nod @soon
+15725a_1: amazed; sorry @Sorry; friendly @stay
+15725b_1: amazed; sorry @Sorry; friendly @stay
+1650ee_1: amazed; nod
+1650ef_1: happy; nod
+1650f0_1: happy; up
+1650f1_1: happy; nod
+16510e_1: happy; wink @visit
+165114_1: friendly; up @boss; proud @waiting
+1650f3_1: happy; amazed @skedaddle; sly @Got; wink @show
+1650f4_1: friendly; right @top; happy @ridge
+1650f5_1: proud; happy @New; nod @pretty
+1650f6_1: happy; amazed @royal; proud @beats; fierce @So
+1650f7_1: happy; amazed @royal; proud @beats; fierce @So
+1650f8_1: amazed; nod @4; nod @2; fierce @1
+1650f9_1: fierce; laugh @=1.44s; fierce @Ain't
+1650fa_1: worried; stern @Legion's; nod @move
+1650fb_1: friendly; nod @boss; happy @hear; wink @Evening
+15ffe4_1: amazed; happy @if; nod @friend
+15ffe6_1: happy; nod
+15ffe9_1: surprised; worried @you; nod @bad
+1673d0_1: friendly; wink @seeing
+15ffd5_1: thinking; curious @notion; happy @New; friendly @Reckon; nod @there
+15ffd6_1: thinking; friendly @Nice; suspicious @but; left @but; worried @skin; stern @Watch; nod @yourself
+15ffd7_1: friendly; sly @this; happy @but; left @office; nod @front
+15ffd8_1: happy; sorry @but; proud @if
+15ffd8_2: sorry; nod @fine
+15ffd9_1: friendly; wink @seeing
+15ffda_1: happy; nod @likewise; curious @Is
+15ffdb_1: stern; worried @seeing
+15ffdc_1: worried; curious @that; happy @bucked; friendly @We're; nod @friends
+15ffdd_1: thinking; friendly @but; curious @ask; nod @Novac
+15ffde_1: friendly; curious @road; surprised @surprised; happy @run; nod @time
+15ffeb_1: amazed; happy @here
+1600bf_1: worried; sly @it; happy @Tin; sly @is
+1600c2_1: amazed; sly @Guess; friendly @I; proud @looked
+1600c4_1: friendly; happy @New; wink @buy
+1600c5_1: friendly; sorry @embarrassing; sly @people; left @people; laugh @5.95s
+1600c6_1: happy; nod @spurs; curious @Looks; proud @New
+1600c7_1: surprised; curious @Fancy; happy @=3.76s; sly @=5.04s; nod @New
+1600c8_1: curious; thinking @No; stern @tussle; sly @I'm; proud @soft; friendly @though
+154065_1: worried; nod @here
+154064_1: worried; nod @do
+15553b_1: sorry
+15553c_1: sly; friendly @friend
+15553d_1: happy; sly @We; suspicious @happen; sly @is
+15553e_1: happy; wink @mentioned
+15553f_1: happy; wink @buckaroo
+155540_1: happy; nod @trails
+155541_1: friendly; proud @trails; wink @pardner
+155542_1: proud; nod @smell; suspicious @trouble; happy @mile
+155543_1: friendly; nod @can; curious @but; friendly @Maybe; wink @favor
+126e0e_1: stern; friendly @since; nod @in
+126dd9_1: suspicious; left @heard
+126dda_1: suspicious; right @what
+126ddb_1: worried; left
+126eff_1: fierce
+126f00_1: angry; nod @maker
+126f01_1: angry; fierce @desperado
+126e47_1: thinking; suspicious @tricks
+126e48_1: thinking; suspicious @Must've; nod @wind
+126e49_1: thinking; suspicious @Guess; nod @nothin'
+126ec9_1: angry; suspicious @then
+126eca_1: surprised; angry @drygulch
+126ecb_1: angry; suspicious @is
+126e1f_1: fierce
+126e20_1: furious
+126e21_1: fierce; nod @goner
+126da1_1: surprised
+126da2_1: worried; happy @goner
+126de8_1: angry
+126de9_1: angry; nod @fight
+126dea_1: angry; stern @Lord; nod @coward
+126ed8_1: happy; proud @hightailed
+126ed9_1: proud; nod @off
+126eda_1: proud
+126df6_1: stern
+126df7_1: stern
+126e2d_1: amazed
+126e2e_1: amazed
+151d0b_1: approved; happy; nod @0.360s
+10777c_1: happy; nod @pardner; sly @Might; amazed @fit
+10777d_1: approved; happy; nod @0.720s
+10b1a3_1: happy; curious @So
+126dc0_1: stern; angry @pucker
+126dc1_1: stern; nod @quick
+126dc2_1: suspicious; stern @along
+126f0e_1: angry; nod @dead
+126f0f_1: furious; nod @swear
+126f10_1: angry; nod @low
+126e92_1: fierce
+126e93_1: angry; fierce @pill
+126e94_1: fierce
+126e56_1: thinking; curious @ghost
+126e57_1: thinking; curious @skedaddled
+126e58_1: proud; nod @off
+126eb0_1: surprised; angry @samhill
+126eb1_1: surprised; angry @thinkin'
+126eb2_1: angry; furious @scallywag
+126e65_1: surprised
+126e66_1: surprised; sorry @goner
+126e67_1: worried; stern @that
+126ea1_1: suspicious; left @outlaw; right @skulking
+126ea2_1: suspicious; stern @Best; nod @lively
+126ea3_1: suspicious; worried @right
+126e74_1: fierce; nod @Hill
+126e75_1: fierce; laugh @1.55s
+126e76_1: fierce; laugh @1.7s
+126db5_1: surprised; curious @ruckus
+126db6_1: amazed; curious @carrying
+126ebe_1: stern; angry @quick; nod @it
+126ebf_1: stern; nod @iron
+126dab_1: stern; suspicious @want
+126dac_1: stern; angry @let; nod @fly
+126e14_1: surprised; angry @put; stern @there
+126e15_1: worried
+126dce_1: surprised
+126dcf_1: surprised
+126e38_1: fierce; nod @go
+126e39_1: fierce
+126e3a_1: fierce; nod
+107775_1: approved; happy; nod @0.460s
+107776_1: approved; happy; friendly @1.420s; nod @2.620s; proud @3.540s
+10777a_1: thinking; friendly @that; surprised @commotion; worried @Saw; sly @laid
+10777a_2: approved; friendly; worried @2.200s; curious @3.340s; amazed @4.520s; proud @6.280s; happy @7.270s; nod @7.660s
+1083d5_1: friendly; thinking @oh; curious @fifteen; friendly @Before; thinking @hmmm; worried @I; surprised @Odd; worried
+1083d5_2: approved; friendly; happy @1.904s; proud @4.024s; nod @5.700s
+1083d8_1: thinking; suspicious @rascals; friendly @Some; happy @help; nod @that
+109c9e_1: proud; nod @RobCo; curious @If; happy @brothers; amazed @Victor; wink @howdy
+10b199_1: curious; happy @Count; nod @in; proud @Those; fierce @tails; happy @soon
+10b19a_1: thinking; nod @heard
+10b19a_2: sorry; nod @truly; curious @Was
+10b19c_1: worried; sorry @I; thinking @I'd @~I; worried @~That's; surprised @happened
+10b19d_1: thinking; sorry @~I; worried @minute
+10b19f_1: surprised; worried @That; thinking @Probably; friendly @tube
+10b19f_2: sorry; nod @truly; curious @Was
+10b1a0_1: surprised; sorry @I; worried @Although; thinking @happened
+10b1a2_1: thinking; happy @I'm
+10b1a2_2: sorry; nod @truly; curious @Was
+15ff4b_1: friendly; stern @but; nod @back; suspicious @found
+15ff4c_1: worried; stern @but; suspicious @rooting; proud @It's
+126ef0_1: worried
+126ef1_1: worried
+126ef2_1: worried
+109c9f_1: approved; happy; nod @0.700s
+126e83_1: angry; nod @back; furious @thief
+126e84_1: furious; angry @I'll; nod @back
+126e85_1: stern; suspicious @plunder
+
+# --- on the Strip: he speaks through a messenger robot
+11a062_1: happy; curious @haven't; happy @Welcome
+1650ed_1: proud; friendly @I'm
+1650ed_2: worried; friendly @but; happy @It's
+1650f2_1: sly; proud @It's
+1650f2_2: friendly; curious @if; happy @goner @I
+166bbf_1: happy; sly @I
+166bbf_2: friendly; proud @No
+166bbf_3: proud; sly @Just; happy @because
+11cd1c_1: happy; friendly @Now; proud @the; happy @itching
+11cd1c_2: friendly; happy @It's; up @tower
+11cd1d_1: friendly; happy @Lucky; curious @See; up @tower
+11cd1d_2: proud; happy @And
+11cd1f_1: friendly; sly @I; friendly @but; nod @first
+11cd1f_2: proud; happy @itching; sly @He'll; wink @chilly
+11cd20_1: sorry; sly @I; friendly @but; nod @first
+11cd20_2: proud; happy @itching; sly @He'll; wink @chilly
+11cd21_1: friendly; proud @it; friendly @Seems; sly @Don't
+11cd22_1: worried; suspicious @That; sly @Think
+11cd23_1: amazed; happy @That's; friendly @He'll
+11cd1e_1: friendly; suspicious @Mr; sly @He'll

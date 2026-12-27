@@ -1,0 +1,46 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Screen Presence contributors
+#
+# How Muggy feels in each of his lines.
+#
+# One row per voice file (the end of its name): the first mood, then changes and gestures, each with the word it
+# starts at. tools/screenpresence/faces/acting/script.py explains how the places are written, directions.py and
+# plan.py what becomes of them. Check a change with: python -m screenpresence.faces.acting.check muggy
+#
+# Moods: anxious chipper joyful manic laugh pleading agonized sad bitter angry furious disgusted thinking curious
+# Gestures: wink nod left right up
+
+128f8_1: manic; curious @Got
+128f9_1: pleading
+1603c_1: manic; curious @Did; manic @God; up @God
+1603c_2: furious
+1603d_1: bitter; pleading @did; agonized @new
+128f5_1: angry; furious @Huh; agonized @Oh; up @god; pleading @please; anxious @It's; agonized @taunting
+128f5_2: sad; angry @It's; furious @them @It
+128e0_1: pleading; joyful @me; joyful @You've
+128e0_2: curious; anxious @big; up @big; manic @scary; sad @I'm
+128e0_3: bitter; angry @fucking; furious @Big
+128e0_4: anxious; pleading @got
+128ea_1: joyful; up @sweet; manic @I'll
+128fd_1: bitter; angry @Why; manic @insane; sad @To
+128f7_1: sad
+128e8_1: angry; furious @You; agonized @Of; up @Of; furious @do @They
+128e8_2: agonized; sad @But; manic @Hey
+128e8_3: curious; furious @Not
+128fe_1: anxious; agonized @oh; up @God; manic @makes
+128fe_2: sad; manic @break; joyful @and; thinking @I
+128f4_1: curious
+128ef_1: bitter; up @he; sad @Like
+128f0_1: bitter; up @she; sad @Like
+128f1_1: bitter; chipper @manufacture
+128f1_2: bitter; anxious @If; pleading @I
+13d72_1: chipper
+13d73_1: sad; pleading @Try
+1430d_1: joyful; up @thank; joyful @Finally
+14421_1: laugh
+15f2f_1: anxious; manic @burn
+15f30_1: chipper; up @Mug; furious @God; up @God
+15f31_1: anxious; up @up; joyful @When; agonized @cried; furious @I @hate
+15f32_1: anxious; curious @told; disgusted @When; agonized @seeded
+15f33_1: manic
+15f34_1: curious; anxious @No; manic @How; curious @Is; agonized @Will; manic @How

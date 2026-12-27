@@ -1,0 +1,120 @@
+/* SPDX-License-Identifier: GPL-3.0-or-later */
+/* Copyright (C) 2026 Screen Presence contributors */
+/* What is around the line: the head with its tabs, and the list of all lines. */
+
+header { background: var(--head); color: var(--on-head) }
+.top { display: flex; flex-wrap: wrap; gap: 6px 24px; align-items: center; padding-block: 12px }
+h1 { margin: 0; font: 700 32px/1.05 var(--slab) }
+
+.done { flex: 1 1 220px; display: grid; gap: 5px; font-size: 14px }
+.meter { display: flex; height: 8px; border-radius: 4px; overflow: hidden; background: #4a433b }
+.meter .good { background: #6cc98a }
+.meter .minor { background: #b9afa3 }
+.meter .fix { background: #f28a7c }
+
+.tabs { display: flex; flex-wrap: wrap; gap: 0 2px }
+.tabs button {
+    border: 0;
+    border-radius: 6px 6px 0 0;
+    background: none;
+    color: inherit;
+    min-height: 44px;
+    padding: 9px 12px 10px;
+    font-weight: 600;
+    font-size: 15px;
+}
+.tabs button span {
+    margin-left: 5px;
+    font-weight: 400;
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+    opacity: .75;
+}
+.tabs button[aria-selected=true] {
+    background: var(--ground);
+    color: var(--ink);
+    box-shadow: inset 0 4px var(--accent);
+}
+@media (max-width: 639px) {
+    .tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none }        /* many tabs would fill the screen */
+    .tabs button { flex: none }
+}
+
+main { display: grid; gap: 20px; padding-block: 18px 48px }
+@media (min-width: 1080px) {
+    main { grid-template-columns: minmax(0, 1fr) 310px }
+}
+.loading { padding: 60px 0; text-align: center; color: var(--soft) }
+
+.side { display: grid; gap: 10px; align-content: start }
+.search {
+    width: 100%;
+    min-height: 44px;
+    border: 1px solid var(--edge);
+    border-radius: 6px;
+    background: var(--panel);
+    padding: 8px 12px;
+}
+.filters { display: flex; flex-wrap: wrap; gap: 5px }
+.filters button {
+    border: 1px solid var(--edge);
+    border-radius: 999px;
+    background: none;
+    min-height: 34px;
+    padding: 4px 11px;
+    font-size: 14px;
+}
+.filters button[aria-pressed=true] { background: var(--ink); color: var(--ground); border-color: var(--ink) }
+
+.list {
+    position: relative;
+    max-height: 72vh;
+    overflow: auto;
+    margin: 0;
+    padding: 0;
+    border-radius: 8px;
+    background: var(--panel);
+    list-style: none;
+}
+.list button {
+    display: grid;
+    grid-template-columns: 30px minmax(0, 1fr);
+    gap: 2px 8px;
+    width: 100%;
+    min-height: 44px;
+    border: 0;
+    border-bottom: 1px solid var(--sunk);
+    background: none;
+    padding: 9px 12px;
+    text-align: left;
+    font-size: 15px;
+    line-height: 1.35;
+}
+.list .number { color: var(--soft); font-size: 14px; font-variant-numeric: tabular-nums }
+.list small { display: block; color: var(--soft); font-size: 13px; overflow-wrap: anywhere }
+.list .mark { grid-column: 2; font-size: 13px; font-weight: 600 }
+.list .mark:empty { display: none }
+.list .good { color: var(--right) }
+.list .minor { color: var(--flaw) }
+.list .fix { color: var(--fix) }
+.list button[aria-current=true] { background: var(--ink); color: var(--ground) }
+.list button[aria-current=true] :is(small, .number) { color: inherit; opacity: .8 }
+.list button[aria-current=true] .mark { color: inherit }
+.list .none { padding: 18px 14px; color: var(--soft) }
+
+.news {
+    display: inline-block;
+    border-radius: 4px;
+    background: var(--accent);
+    color: var(--on-accent);
+    margin-right: 8px;
+    padding: 0 7px;
+    font-size: 13px;
+    font-weight: 600;
+}
+.news.changed { background: none; color: inherit; box-shadow: inset 0 0 0 1px }      /* nothing has to be done */
+.news:empty { display: none }
+
+.general label { display: block; margin: 6px 0 5px; font-weight: 600 }
+.keys { margin: 0; color: var(--soft); font-size: 14px }
+.keys kbd { margin: 0 1px; color: var(--ink); font-weight: 600; opacity: 1 }

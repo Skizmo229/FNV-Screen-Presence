@@ -1,0 +1,106 @@
+; SPDX-License-Identifier: GPL-3.0-or-later
+; Copyright (C) 2026 Screen Presence contributors
+;
+; Track.gek: runs every frame outside menus, and moves the camera instead of Glide.gek when a shot has a way for it.
+;
+;     *_SPTKeys               how many views the way has
+;     *_SPTK0 to *_SPTK5      for each view: x, y, z of the feet, pitch, heading, field of view
+;     *_SPTStep               seconds from one view to the next
+;     *_SPTFoot, *_SPTFootN   when a foot comes down, and how many times that is
+;     *_SPTFootI              which step comes next
+;     *_SPTFootS              the sounds of the left and the right foot
+;
+; Between two views it follows a soft curve through them and their neighbours (a Catmull-Rom spline: w0 to w3 say how
+; much each of the four counts). After the last one the camera stays there.
+
+float t
+float u
+float f
+float w0
+float w1
+float w2
+float w3
+int iKeys
+int i0
+int i1
+int i2
+int i3
+int iFoot
+int iSide
+ref rFoot
+float fX
+float fY
+float fZ
+float fPitch
+float fHeading
+float fFov
+
+Begin Function {}
+	if eval (AuxVarGetFlt "*_SPTOn" 0 PlayerRef) == 0 || (AuxVarGetFlt "*_SPTLen" 0 PlayerRef) == 0
+		return
+	endif
+	iKeys = AuxVarGetFlt "*_SPTKeys" 0 PlayerRef
+	if iKeys < 2
+		return
+	endif
+	t = AuxVarGetFlt "*_SPTT" 0 PlayerRef
+	t = t + (GameGetSecondsPassed)
+	AuxVarSetFlt "*_SPTT" t 0 PlayerRef
+	u = AuxVarGetFlt "*_SPTStep" 0 PlayerRef
+	u = t / u
+	if u > iKeys - 1.001
+		u = iKeys - 1.001
+	endif
+	i1 = Floor u
+	f = u - i1
+	i0 = i1 - 1
+	if i0 < 0
+		i0 = 0
+	endif
+	i2 = i1 + 1
+	i3 = i1 + 2
+	if i3 > iKeys - 1
+		i3 = iKeys - 1
+	endif
+	w0 = 0.5 * f * (f * (2 - f) - 1)
+	w1 = 0.5 * (f * f * (3 * f - 5) + 2)
+	w2 = 0.5 * f * (f * (4 - 3 * f) + 1)
+	w3 = 0.5 * f * f * (f - 1)
+	fX = w0 * (AuxVarGetFlt "*_SPTK0" i0 PlayerRef)
+	fX = fX + w1 * (AuxVarGetFlt "*_SPTK0" i1 PlayerRef)
+	fX = fX + w2 * (AuxVarGetFlt "*_SPTK0" i2 PlayerRef)
+	fX = fX + w3 * (AuxVarGetFlt "*_SPTK0" i3 PlayerRef)
+	fY = w0 * (AuxVarGetFlt "*_SPTK1" i0 PlayerRef)
+	fY = fY + w1 * (AuxVarGetFlt "*_SPTK1" i1 PlayerRef)
+	fY = fY + w2 * (AuxVarGetFlt "*_SPTK1" i2 PlayerRef)
+	fY = fY + w3 * (AuxVarGetFlt "*_SPTK1" i3 PlayerRef)
+	fZ = w0 * (AuxVarGetFlt "*_SPTK2" i0 PlayerRef)
+	fZ = fZ + w1 * (AuxVarGetFlt "*_SPTK2" i1 PlayerRef)
+	fZ = fZ + w2 * (AuxVarGetFlt "*_SPTK2" i2 PlayerRef)
+	fZ = fZ + w3 * (AuxVarGetFlt "*_SPTK2" i3 PlayerRef)
+	fPitch = w0 * (AuxVarGetFlt "*_SPTK3" i0 PlayerRef)
+	fPitch = fPitch + w1 * (AuxVarGetFlt "*_SPTK3" i1 PlayerRef)
+	fPitch = fPitch + w2 * (AuxVarGetFlt "*_SPTK3" i2 PlayerRef)
+	fPitch = fPitch + w3 * (AuxVarGetFlt "*_SPTK3" i3 PlayerRef)
+	fHeading = w0 * (AuxVarGetFlt "*_SPTK4" i0 PlayerRef)
+	fHeading = fHeading + w1 * (AuxVarGetFlt "*_SPTK4" i1 PlayerRef)
+	fHeading = fHeading + w2 * (AuxVarGetFlt "*_SPTK4" i2 PlayerRef)
+	fHeading = fHeading + w3 * (AuxVarGetFlt "*_SPTK4" i3 PlayerRef)
+	fFov = w0 * (AuxVarGetFlt "*_SPTK5" i0 PlayerRef)
+	fFov = fFov + w1 * (AuxVarGetFlt "*_SPTK5" i1 PlayerRef)
+	fFov = fFov + w2 * (AuxVarGetFlt "*_SPTK5" i2 PlayerRef)
+	fFov = fFov + w3 * (AuxVarGetFlt "*_SPTK5" i3 PlayerRef)
+	fHeading = fHeading - 360 * (Floor (fHeading / 360))
+	PlayerRef.SetPosEx fX fY fZ
+	PlayerRef.SetAngleEx fPitch 0 fHeading
+	SetCameraFOV fFov 55
+	iFoot = AuxVarGetFlt "*_SPTFootI" 0 PlayerRef
+	if eval iFoot < (AuxVarGetFlt "*_SPTFootN" 0 PlayerRef)
+		if eval t >= (AuxVarGetFlt "*_SPTFoot" iFoot PlayerRef)
+			iSide = iFoot % 2
+			rFoot = AuxVarGetRef "*_SPTFootS" iSide PlayerRef
+			PlayerRef.PlaySound3D rFoot
+			AuxVarSetFlt "*_SPTFootI" (iFoot + 1) 0 PlayerRef
+		endif
+	endif
+End

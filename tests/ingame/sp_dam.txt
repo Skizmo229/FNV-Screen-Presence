@@ -1,0 +1,8 @@
+coc HooverDamIntPowerPlant01b
+player.moveto 153FCE
+prid 153FCE
+playgroup forward 1
+prid 1332A6
+playgroup forward 1
+prid 153FCD
+playgroup forward 1

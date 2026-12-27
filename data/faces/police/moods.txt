@@ -1,0 +1,284 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Screen Presence contributors
+#
+# How the police Securitron feels in each of its lines. The army Securitron uses these too, for all lines they share.
+#
+# One row per voice file (the end of its name): the first mood, then changes and gestures, each with the word it
+# starts at. tools/screenpresence/faces/acting/script.py explains how the places are written, directions.py and
+# plan.py what becomes of them. Check a change with: python -m screenpresence.faces.acting.check police
+#
+# Moods: official polite pleased warning stern angry suspicious scornful alert analyzing regret pain failing
+# Gestures: wink nod left right up
+
+15d7df_1: official; polite @Do
+15d7fa_1: official; polite @Do
+15d7e0_1: official; polite @Do
+15d7fb_1: official; polite @Do
+15d7e1_1: official; warning @Tres; polite @Thank
+15d7fc_1: official; warning @Tres; polite @Thank
+15d7e2_1: official; polite @We; nod @day
+15d7fd_1: official; polite @We; nod @day
+15d823_1: regret; official @are
+15d7fe_1: regret; official @are
+15d824_1: official; regret @voluntarily; official @decided
+15d7ff_1: official; regret @voluntarily; official @decided
+15d824_2: official; polite @Have
+15d7ff_2: official; polite @Have
+15d825_1: official; stern @he; polite @Have
+15d800_1: official; stern @he; polite @Have
+15d826_1: regret; official @is; polite @Thank
+15d801_1: regret; official @is; polite @Thank
+15d827_1: official; polite @Vegas
+15d802_1: official; polite @Vegas
+15d828_1: official; nod @survived
+15d803_1: official; nod @survived
+15d828_2: pleased; polite @Thank
+15d803_2: pleased; polite @Thank
+15d829_1: official; regret @was
+15d804_1: official; regret @was
+15d829_2: regret
+15d804_2: regret
+15d82a_1: polite; pleased @capital
+15d82b_1: official; nod
+15d82c_1: polite; pleased @where
+15d82d_1: official; warning @Don't
+15d82e_1: polite
+15d809_1: polite
+15d82f_1: polite
+15d80a_1: polite
+15d830_1: polite
+15d80b_1: polite
+15d832_1: polite
+15d80d_1: polite
+15d844_1: polite
+15d81f_1: polite
+15d845_1: polite
+15d820_1: polite
+15d831_1: polite; nod
+15d80c_1: polite; nod
+15d833_1: pleased
+15d80e_1: pleased
+15d834_1: pleased
+15d80f_1: pleased
+15d836_1: pleased
+15d811_1: pleased
+15d835_1: pleased; wink @favorite
+15d810_1: pleased; wink @favorite
+15d837_1: stern
+15d812_1: stern
+15d838_1: suspicious
+15d813_1: suspicious
+15d83a_1: suspicious
+15d815_1: suspicious
+15d83b_1: suspicious
+15d816_1: suspicious
+15d839_1: warning
+15d814_1: warning
+15d83d_1: warning
+15d818_1: warning
+15d83c_1: scornful; warning @Never
+15d817_1: scornful; warning @Never
+15d83e_1: scornful; warning @and
+15d819_1: scornful; warning @and
+15d83f_1: warning; suspicious @We're
+15d81a_1: warning; suspicious @We're
+15d840_1: scornful; warning @give
+15d81b_1: scornful; warning @give
+15d841_1: scornful; warning @Then
+15d81c_1: scornful; warning @Then
+15d842_1: scornful; warning @You
+15d81d_1: scornful; warning @You
+15d843_1: official
+15d81e_1: official
+15d846_1: official; stern @responsible
+15d821_1: official; stern @responsible
+15d847_1: official; scornful @non
+15d822_1: official; scornful @non
+161204_1: warning
+15eef1_1: official; nod @cooperation
+15eee2_1: analyzing; left @=0.1s; right @=0.6s
+15eee3_1: analyzing; right @sense
+15eee4_1: suspicious
+15eef9_1: analyzing; warning @Confirmed
+15eefb_1: analyzing; warning @Confirmed
+15ef02_1: official
+15ef03_1: official
+15ef04_1: official
+15eed2_1: warning
+15eed3_1: warning
+15eed4_1: warning; angry @Response
+15eef5_1: alert
+15eef6_1: alert
+15eee8_1: alert; analyzing @Searching
+15eee9_1: alert; analyzing @Attempting
+15eeea_1: alert; analyzing @Analyzing
+15ef11_1: official; scornful @Engagement
+15ef12_1: official
+15ef13_1: official; nod @operations
+15eed7_1: regret
+15eed8_1: angry
+15ef0f_1: warning
+15ef10_1: angry
+15eee5_1: warning
+15eee6_1: warning
+15eee7_1: warning; polite @Thank
+15eef2_1: analyzing; left @searching
+15eef3_1: analyzing; right @analyzing
+15eef4_1: analyzing; left @attempting
+15eedc_1: alert
+15eedd_1: warning
+15eede_1: alert; angry @Engaging
+15eeeb_1: official; polite @Have
+15eeec_1: official; polite @Have
+15eeed_1: official; polite @Have
+15eecf_1: alert
+15eed0_1: stern
+15eed1_1: warning
+15eefc_1: alert; analyzing @Analyzing
+15eefd_1: alert; analyzing @Searching
+15eefe_1: alert; analyzing @Searching
+15eeff_1: angry
+15ef00_1: angry
+15ef01_1: angry
+15eef7_1: official; suspicious @Considering
+15eef8_1: official; analyzing @Analyzing
+15ef17_1: stern; polite @Thank
+15ef18_1: stern; polite @Thank
+15ef05_1: stern; warning @assaulting
+15ef06_1: stern; warning @assaulting
+15eed5_1: analyzing; suspicious @This
+15eed6_1: suspicious
+15ef07_1: alert
+15ef08_1: alert
+15ef1f_1: angry
+15ef20_1: angry
+15ef21_1: angry
+15ef22_1: angry
+15eeee_1: angry
+15eeef_1: angry
+15eef0_1: angry
+15eee0_1: angry
+15eedf_1: warning
+15eee1_1: warning
+15ef14_1: pain; failing @1.1s
+15ef15_1: pain; failing @1.8s
+15ef16_1: pain; failing @1.5s
+15ef0c_1: alert
+15ef0d_1: alert
+15ef0e_1: alert
+15ef19_1: pain
+15ef1a_1: pain
+15ef1b_1: pain
+15ef1c_1: pain
+15ef1d_1: pain
+15ef1e_1: pain
+15ef09_1: alert
+15ef0a_1: alert
+15ef0b_1: alert
+15eed9_1: warning
+15eeda_1: stern
+15eedb_1: stern; nod @crime
+14efb1_1: stern
+14efcc_1: stern
+14efcd_1: stern
+14efce_1: stern
+14efcf_1: stern
+14efd0_1: stern
+14efd1_1: stern
+14efcb_1: warning
+14efd2_1: stern
+14efd3_1: stern; nod @ladies
+14efd4_1: stern; right @bra
+14efd5_1: stern
+14efa8_1: polite; warning @Make
+14efa9_1: stern
+15546a_1: stern
+14efac_1: stern
+15546d_1: stern
+14efaa_1: polite
+15546b_1: polite
+152ddf_1: polite
+155468_1: polite
+14efab_1: official
+15546c_1: official
+14efad_1: official
+15546f_1: official
+14efae_1: official
+155470_1: official
+15546e_1: official; nod @virtuous
+14efaf_1: official; nod
+155471_1: official; nod
+151818_1: official; nod @virtue
+152de0_1: official; suspicious @suspicious
+155469_1: official; suspicious @suspicious
+15673e_1: warning
+15673f_1: warning
+156740_1: warning
+175747_1: pleased
+17574a_1: pleased
+17574f_1: polite
+175749_1: polite
+175748_1: official; regret @he
+17574b_1: suspicious
+17574d_1: regret
+17574e_1: regret
+17574c_1: regret
+1554d1_1: official; nod @chip
+1554d2_1: official; nod @protect
+11f936_1: warning
+119768_1: official
+119768_2: official; scornful @less; polite @and
+11976e_1: analyzing; left @=0.3s; right @=1.1s; left @=1.8s
+11976f_1: analyzing; right @=0.3s
+11976e_2: polite; nod @proceed
+11976f_2: polite; nod @proceed
+11977d_1: polite; nod @proceed
+11977e_1: polite; nod @proceed
+119782_1: polite; nod @proceed
+119783_1: polite; nod @proceed
+1585fd_1: polite; nod @proceed
+1585fe_1: polite; nod @proceed
+119770_1: suspicious
+11977f_1: regret
+119780_1: official; polite @an
+119865_1: official
+11cb3b_1: warning; angry @or
+11cb3a_1: angry
+159685_1: angry
+159686_1: angry
+159688_1: angry
+159687_1: pleased
+119777_1: official; warning @Trespassers
+159681_1: stern
+15965c_1: stern
+15965b_1: polite
+125ad5_1: stern
+125ad6_1: official; nod @citizen
+125ad7_1: suspicious
+125ad8_1: polite; nod @good
+1258bd_1: stern
+154435_1: stern
+1258be_1: polite
+125aec_1: polite
+1258bf_1: official; nod @virtue
+125aed_1: official
+154442_1: polite; official @Please
+154434_1: official; polite @Please
+154439_1: polite; official @Goodbye
+15443a_1: official; stern @Hotel
+16344a_1: analyzing; suspicious @nervous
+16344a_2: analyzing; official @Transmitting
+15609d_1: official; nod @proceed
+15609f_1: official
+15609e_1: official; polite @Are
+125ad3_1: polite; official @Reporting; nod @scuffles
+125ad3_2: polite; stern @swift
+125ad3_3: stern; official @Even; nod @own
+129989_1: warning
+129991_1: warning
+12998b_1: stern; nod @serious
+12998c_1: stern; regret @guilt
+12998d_1: official
+12998f_1: stern; nod @human
+1611fa_1: stern
+129988_1: warning; official @Deceased; left @tripping

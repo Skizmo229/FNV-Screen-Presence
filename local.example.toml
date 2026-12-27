@@ -1,0 +1,34 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Screen Presence contributors
+#
+# Where things are on this computer. Copy this file to local.toml and change the paths; local.toml is not in git.
+
+[game]
+# The folder that holds FalloutNV.exe. The tools only read from it, but filming keeps a small folder of its own in it.
+folder = "C:/Games/Fallout New Vegas"
+
+[workspace]
+# Material that can't be in the repository: the game's textures and voices, transcripts of its dialogue, the videos.
+# docs/WORKSPACE.md says what goes where.
+folder = "C:/Modding/screen_presence-workspace"
+
+[mod_organizer]
+# Only for the tools that install the mod for testing.
+folder = "C:/Games/MO2"
+
+[filming]
+# Only for filming in the game: docs/FILMING.md.
+# The profile of Mod Organizer to copy. Screen Presence has to be on in it.
+# profile = "Default"
+# The saved game to load: a name in the saves of that profile, or a path. Without .fos.
+# save = "Save 12     Goodsprings  00 10 00"
+# What Mod Organizer calls the program that starts the game with xNVSE.
+# program = "NVSE"
+# The folder of the installed OBS Studio, if it isn't the usual one.
+# obs = "C:/Program Files/obs-studio"
+# If other programs start the same game: a command that asks for it (it ends with 0 if it is ours now), and one that
+# gives it back.
+# claim = ["powershell", "-File", "C:/Tools/game-lock.ps1", "-Claim"]
+# release = ["powershell", "-File", "C:/Tools/game-lock.ps1", "-Release"]
+# A video that comes after the trailer, announced by a card.
+# teaser = "C:/Videos/teaser.mp4"

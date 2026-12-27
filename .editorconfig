@@ -1,0 +1,19 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Screen Presence contributors
+#
+# Editor settings (https://editorconfig.org) for the layout the repository's files are written in.
+root = true
+
+[*]
+tab_width = 4
+
+# Source files: lines at most 120 characters, a tab counting 4.
+[*.{py,cpp,h,ps1}]
+max_line_length = 120
+
+[*.py]
+indent_style = space
+indent_size = 4
+
+[*.{cpp,h,ps1}]
+indent_style = tab

@@ -1,0 +1,5 @@
+prid 1164FA
+resurrect
+stopcombat
+set VMQYesManSupport.bYesManDead to 0
+set VMQTops.YesManJustKilled to 1

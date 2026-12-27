@@ -1,0 +1,62 @@
+; SPDX-License-Identifier: GPL-3.0-or-later
+; Copyright (C) 2026 Screen Presence contributors
+;
+; Glide.gek: runs every frame outside menus. While *_SPTOn is 1, the camera (the player, in first person and without
+; collision) goes from place A to place B in *_SPTLen seconds, slow at both ends, and then stays there. With a length
+; of 0 it stays at A. A and B are x, y, z of the feet, the pitch (positive looks down), the heading and the field of
+; view.
+;
+; The time that has passed is the one the engine itself uses for the frame. "tcl" is the console's switch for collision.
+; It is given whenever the player has collision again, as after loading a save, but at most twice a second: given twice
+; in a row it would do nothing.
+
+float t
+float k
+float fLen
+float fX
+float fY
+float fZ
+float fPitch
+float fHeading
+float fFov
+
+Begin Function {}
+	if eval (AuxVarGetFlt "*_SPTOn" 0 PlayerRef) == 0
+		return
+	endif
+	if eval (GetDebugModeState 3) == 0 && (GetSessionTime) - (AuxVarGetFlt "*_SPTTclT" 0 PlayerRef) > 0.5
+		AuxVarSetFlt "*_SPTTclT" (GetSessionTime) 0 PlayerRef
+		Console "tcl"
+	endif
+	fLen = AuxVarGetFlt "*_SPTLen" 0 PlayerRef
+	if eval fLen > 0 && (AuxVarGetFlt "*_SPTKeys" 0 PlayerRef) > 0
+		return
+	endif
+	k = 0
+	if fLen > 0
+		t = AuxVarGetFlt "*_SPTT" 0 PlayerRef
+		t = t + (GameGetSecondsPassed)
+		AuxVarSetFlt "*_SPTT" t 0 PlayerRef
+		k = t / fLen
+		if k > 1
+			k = 1
+		endif
+		k = k * k * (3 - 2 * k)
+	endif
+	fX = AuxVarGetFlt "*_SPTA" 0 PlayerRef
+	fY = AuxVarGetFlt "*_SPTA" 1 PlayerRef
+	fZ = AuxVarGetFlt "*_SPTA" 2 PlayerRef
+	fPitch = AuxVarGetFlt "*_SPTA" 3 PlayerRef
+	fHeading = AuxVarGetFlt "*_SPTA" 4 PlayerRef
+	fFov = AuxVarGetFlt "*_SPTA" 5 PlayerRef
+	fX = fX + ((AuxVarGetFlt "*_SPTB" 0 PlayerRef) - fX) * k
+	fY = fY + ((AuxVarGetFlt "*_SPTB" 1 PlayerRef) - fY) * k
+	fZ = fZ + ((AuxVarGetFlt "*_SPTB" 2 PlayerRef) - fZ) * k
+	fPitch = fPitch + ((AuxVarGetFlt "*_SPTB" 3 PlayerRef) - fPitch) * k
+	fHeading = fHeading + ((AuxVarGetFlt "*_SPTB" 4 PlayerRef) - fHeading) * k
+	fFov = fFov + ((AuxVarGetFlt "*_SPTB" 5 PlayerRef) - fFov) * k
+	fHeading = fHeading - 360 * (Floor (fHeading / 360))
+	PlayerRef.SetPosEx fX fY fZ
+	PlayerRef.SetAngleEx fPitch 0 fHeading
+	SetCameraFOV fFov 55
+End

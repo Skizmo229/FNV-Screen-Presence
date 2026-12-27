@@ -1,0 +1,78 @@
+/* SPDX-License-Identifier: GPL-3.0-or-later */
+/* Copyright (C) 2026 Screen Presence contributors */
+/* Colours, letters, buttons and fields: what every part of the page uses.
+   The greys are those of the walls behind the robots. Each page has one accent; index.html says which. */
+
+:root {
+    color-scheme: light dark;
+    --ground: light-dark(#d6cec3, #1b1815);
+    --panel: light-dark(#ece7df, #26221e);
+    --sunk: light-dark(#c4bbae, #35302a);
+    --ink: light-dark(#14110e, #f0eae1);
+    --soft: light-dark(#544c43, #b3a99c);
+    --edge: light-dark(#b0a699, #453e36);
+    --accent: light-dark(var(--accent-light), var(--accent-dark));
+    --on-accent: light-dark(var(--on-accent-light), var(--on-accent-dark));
+    --right: light-dark(#23683c, #6cc98a);
+    --flaw: light-dark(#5f574e, #b9afa3);
+    --fix: light-dark(#a82a20, #f28a7c);
+    --head: #1d1916;
+    --on-head: #f0eae1;
+    --slab: Rockwell, "Roboto Slab", Georgia, serif;
+    --plain: "Segoe UI", Roboto, system-ui, sans-serif;
+}
+
+/* A site that shows this page may choose light or dark for it */
+:root[data-theme=light] { color-scheme: light }
+:root[data-theme=dark] { color-scheme: dark }
+
+* { box-sizing: border-box; min-width: 0 }
+[hidden] { display: none !important }
+
+body {
+    margin: 0;
+    background: var(--ground);
+    color: var(--ink);
+    font: 16px/1.5 var(--plain);
+    overflow-x: clip;
+}
+
+button, input, textarea { font: inherit; color: inherit }
+button { cursor: pointer }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px }
+kbd { font: 500 13px/1 var(--plain); opacity: .65; margin-left: 5px }
+
+.wide { max-width: 1240px; margin: 0 auto; padding-inline: 16px }
+.row { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center }
+.go { margin-left: auto; display: flex; gap: 6px }
+
+.button {
+    border: 1px solid var(--edge);
+    border-radius: 6px;
+    background: var(--panel);
+    min-height: 44px;           /* large enough for a finger */
+    padding: 6px 12px;
+    font-weight: 500;
+    font-size: 15px;
+}
+.button:hover { border-color: var(--ink) }
+.button[aria-pressed=true] { background: var(--ink); color: var(--ground); border-color: var(--ink) }
+
+textarea {
+    width: 100%;
+    min-height: 108px;
+    resize: vertical;
+    border: 1px solid var(--edge);
+    border-radius: 6px;
+    background: var(--panel);
+    padding: 9px 11px;
+    line-height: 1.45;
+}
+textarea::placeholder { color: var(--soft); opacity: 1 }
+
+.saved { margin: 0; min-height: 21px; font-size: 14px; color: var(--soft) }
+.saved.bad { color: var(--fix); font-weight: 600 }
+
+@media (max-width: 639px) {
+    kbd, .keys { display: none }        /* a phone has no keys */
+}

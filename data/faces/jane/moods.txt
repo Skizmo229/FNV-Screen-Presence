@@ -1,0 +1,47 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Screen Presence contributors
+#
+# How Jane feels in each of her lines.
+#
+# One row per voice file (the end of its name): the first mood, then changes and gestures, each with the word it
+# starts at. tools/screenpresence/faces/acting/script.py explains how the places are written, directions.py and
+# plan.py what becomes of them. Check a change with: python -m screenpresence.faces.acting.check jane
+#
+# Moods: friendly happy laugh amused amazed proud curious flirty dreamy thinking surprised worried sorry pouting annoyed
+# Gestures: wink nod left right up
+
+11a9e7_1: flirty; wink @sugar; friendly @Mr; nod @office
+1560f9_1: dreamy; amazed @And; amused @rocket
+1560fa_1: happy; wink @sugar
+1560fb_1: amazed; happy @How
+1560fc_1: amused; happy @Omertas @He
+1560fd_1: curious; happy @Mr
+1560fe_1: friendly; amused @Mr; up @hours
+1560ff_1: flirty; amused @guns; wink @guns
+156100_1: happy; proud @Mr; nod @hand
+1547e3_1: sorry; pouting @Now
+1547e0_1: happy; dreamy @he's; proud @If; amused @would
+1547dd_1: proud; pouting @or; friendly @Mr
+1547f3_1: proud; amused @you; proud @We're; nod @market
+1547f4_1: flirty; wink @sugar; proud @I've; happy @and
+1547e5_1: amused; proud @but
+1547e5_2: friendly; happy @Wasteland @you; flirty @You'll; wink @course
+1547e5_3: friendly; sorry @went; curious @If
+1547e6_1: amazed; happy @Why; friendly @I'll; nod @collection
+1547e7_1: amazed; happy @Why; friendly @I'll; nod @collection
+1547f7_1: thinking; happy @sure @There's; curious @what
+11a9e2_1: proud; flirty @We; wink @entertained; pouting @entertained @We; flirty @perhaps
+1547df_1: flirty; wink @sugar
+1547e2_1: flirty; amused @and; wink @tell
+1547e9_1: thinking; friendly @but; nod @Tops; nod @Ultra; nod @Gomorrah
+1547e9_2: proud; pouting @but; flirty @You're; wink @sugar
+1547ec_1: amused; dreamy @Mr
+1547ec_2: curious; proud @he
+1547ec_3: thinking; amused @but; nod @book
+1547f0_1: annoyed; curious @hmm
+1547f1_1: thinking; friendly @the; pouting @but
+1547f1_2: amazed; happy @and
+1547f1_3: thinking; friendly @signs @you; nod @shop
+1547f2_1: amused; flirty @but; proud @my; wink @girl
+1547f6_1: proud; amused @but
+1547f6_2: annoyed; friendly @brutes @The

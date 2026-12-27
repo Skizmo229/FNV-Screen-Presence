@@ -1,0 +1,54 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Screen Presence contributors
+
+# --- This computer: where the game and the workspace are, and private notes ---
+/local.toml
+/CLAUDE.local.md
+/.claude/settings.local.json
+
+# --- What the tools and tests make ---
+/build/
+/dist/
+*.log
+
+# --- The game's files, and what is made from them (never publish) ---
+*.bsa
+*.esm
+*.esp
+*.nif
+*.kf
+*.dds
+*.fos
+*.lip
+*.ogg
+*.wav
+*.mp3
+*.mp4
+*.mkv
+# the game's dialogue in words or in sounds (docs/WORKSPACE.md)
+words.json
+sounds.json
+sounds_by_hand.json
+heard_otherwise.json
+word_times.json
+*_dialogue.csv
+cut_list.csv
+unused_lines.csv
+
+# --- Python ---
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# --- C++ ---
+*.obj
+*.pdb
+*.ilk
+*.user
+.vs/
+
+# --- Editors, Windows ---
+.vscode/
+Thumbs.db
+desktop.ini

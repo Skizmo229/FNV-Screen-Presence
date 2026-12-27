@@ -1,0 +1,4 @@
+set VStoryEventLucky38Relit to 1
+set VStoryEventKimballAssassination to 1
+set VStoryEventFollowersSupport to 1
+setobjectivedisplayed VMQYesMan03 90 1

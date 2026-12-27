@@ -1,0 +1,138 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Screen Presence contributors
+#
+# How the words of Yes Man's lines are said that the lists of Victor, Jane and the police Securitron don't have,
+# in ARPAbet, as the CMU Pronouncing Dictionary writes it. Entries are separated by semicolons, in alphabetical order.
+# Read by screenpresence.lips, which finds out when each sound is spoken.
+
+235 T UW TH ER D IY F AY V; 25 T W EH N T IY F AY V; 28 T W EH N T IY EY T; 38's TH ER D IY EY T S
+812545 EY T HH AH N D R AH D T W EH L V TH AW Z AH N D F AY V HH AH N D R AH D F AO R D IY F AY V
+8375 EY D IY TH R IY P OY N T S EH V AH N T IY F AY V P ER S EH N T; 9mm N AY N M IH L AH M IY T ER; above AH B AH V
+accept AE K S EH P T; access AE K S EH S; accomplish AH K AA M P L IH SH; accomplished AH K AA M P L IH SH T
+according AH K AO R D IH NG; account AH K AW N T; accounts AH K AW N T S; activate AE K T AH V EY T
+activated AE K T AH V EY T AH D; additional AH D IH SH AH N AH L; administrator AH D M IH N AH S T R EY T ER
+admire AH D M AY ER; admit AH D M IH T; advanced AH D V AE N S T; ahead AH HH EH D; ahold AH HH OW L D; aid EY D
+aiding EY D IH NG; air EH R; alloy AE L OY; almost AO L M OW S T; already AO L R EH D IY; also AO L S OW
+amazing AH M EY Z IH NG; animals AE N AH M AH L Z; answer AE N S ER; anybody EH N IY B AA D IY; approach AH P R OW CH
+argue AA R G Y UW; arm AA R M; armor AA R M ER; arms AA R M Z; army AA R M IY; arrival ER AY V AH L
+artillery AA R T IH L ER IY; asked AE S K T; asking AE S K IH NG; assassinated AH S AE S AH N EY T AH D
+assertive AH S ER T IH V; attach AH T AE CH; attacked AH T AE K T; attacking AH T AE K IH NG; auto AO T OW; baaad B AE D
+backed B AE K T; bang B AE NG; base B EY S; basically B EY S IH K L IY; battle B AE T AH L; benny's B EH N IY Z
+bigger B IH G ER; bit B IH T; bitter B IH T ER; blame B L EY M; blew B L UW; blocked B L AA K T; blow B L OW
+blown B L OW N; board B AO R D; boom B UW M; boost B UW S T; boosts B UW S T S; bothered B AA DH ER D; brave B R EY V
+built B IH L T; bunker B AH NG K ER; busy B IH Z IY; buzzes B AH Z AH Z; caesar's S IY Z ER Z
+calculations K AE L K Y AH L EY SH AH N Z; called K AO L D; came K EY M; camp K AE M P
+cannibalism K AE N AH B AH L IH Z AH M; cannons K AE N AH N Z; canyon K AE N Y AH N
+capabilities K EY P AH B IH L AH T IY Z; carpet K AA R P AH T; carries K EH R IY Z; caught K AO T
+central S EH N T R AH L; certain S ER T AH N; challenge CH AE L AH N JH; challenging CH AE L AH N JH IH NG
+chance CH AE N S; changed CH EY N JH D; changes CH EY N JH AH Z; charge CH AA R JH; chip's CH IH P S; choose CH UW Z
+clean K L IY N; closer K L OW S ER; clutter K L AH T ER; code K OW D; command K AH M AE N D; complain K AH M P L EY N
+complaining K AH M P L EY N IH NG; completely K AH M P L IY T L IY; complicated K AA M P L AH K EY T AH D
+computationally K AA M P Y UH T EY SH AH N AH L IY; condscending K AA N D AH S EH N D IH NG; confers K AH N F ER Z
+confirming K AH N F ER M IH NG; confusing K AH N F Y UW Z IH NG; console K AA N S OW L; contains K AH N T EY N Z
+contingencies K AH N T IH N JH AH N S IY Z; controlling K AH N T R OW L IH NG; convince K AH N V IH N S
+convinced K AH N V IH N S T; correctly K ER EH K T L IY; could've K UH D AH V; courier K ER IY ER; couriers K ER IY ER Z
+covers K AH V ER Z; creepy K R IY P IY; crowd K R AW D; cultured K AH L CH ER D; dam's D AE M Z; dandy D AE N D IY
+darn D AA R N; databanks D EY T AH B AE NG K S; deadly D EH D L IY; deal D IY L; decide D IH S AY D
+decisions D IH S IH ZH AH N Z; declare D IH K L EH R; decode D IY K OW D; decoded D IY K OW D AH D
+decrypter D IY K R IH P T ER; dedicated D EH D AH K EY T AH D; defeat D IH F IY T; defend D IH F EH N D
+defenses D IH F EH N S AH Z; defensive D IH F EH N S IH V; delicate D EH L AH K AH T; delightful D IH L AY T F AH L
+delights D IH L AY T S; deliver D IH L IH V ER; demonstration D EH M AH N S T R EY SH AH N; describes D IH S K R AY B Z
+deserve D IH Z ER V; destroy D IH S T R OY; detail D IY T EY L; details D IY T EY L Z
+development D IH V EH L AH P M AH N T; device D IH V AY S; devoured D IH V AW ER D; die D AY; dies D AY Z
+difference D IH F R AH N S; diplomatic D IH P L AH M AE T IH K; direct D ER EH K T; dirty D ER D IY
+disable D IH S EY B AH L; disappointing D IH S AH P OY N T IH NG; disappointment D IH S AH P OY N T M AH N T
+discussed D IH S K AH S T; distances D IH S T AH N S AH Z; distributed D IH S T R IH B Y AH T AH D; doing D UW IH NG
+dorado D ER AA D OW; dormant D AO R M AH N T; download D AW N L OW D; downloading D AW N L OW D IH NG
+downside D AW N S AY D; downstairs D AW N S T EH R Z; dozens D AH Z AH N Z; dramatic D R AH M AE T IH K
+drawing D R AO IH NG; drive D R AY V; driven D R IH V AH N; drivers D R AY V ER Z; due D UW; dumb D AH M; east IY S T
+easy IY Z IY; eaten IY T AH N; effectiveness AH F EH K T IH V N AH S; el EH L; electricity IH L EH K T R IH S AH T IY
+electronic IH L EH K T R AA N IH K; elevator EH L AH V EY T ER; eliminate IH L IH M AH N EY T; empty EH M P T IY
+encrypted EH N K R IH P T AH D; end EH N D; enemy EH N AH M IY; energy EH N ER JH IY; engage EH N G EY JH
+engagements EH N G EY JH M AH N T S; enjoyed EH N JH OY D; enlist EH N L IH S T; entire EH N T AY ER
+equations IH K W EY ZH AH N Z; escape IH S K EY P; exciting IH K S AY T IH NG; execute EH K S AH K Y UW T
+exploiting IH K S P L OY T IH NG; failsafes F EY L S EY F S; farther F AA R DH ER; fast F AE S T; few F Y UW
+filed F AY L D; finally F AY N AH L IY; finish F IH N IH SH; finished F IH N IH SH T; fire F AY ER; five F AY V
+flexible F L EH K S AH B AH L; followers F AA L OW ER Z; forget F ER G EH T; forgotten F ER G AA T AH N
+format F AO R M AE T; fort F AO R T; fortification F AO R T AH F AH K EY SH AH N; four F AO R
+frustrating F R AH S T R EY T IH NG; fun F AH N; function F AH NG K SH AH N; funny F AH N IY; g JH IY
+gadget G AE JH AH T; gatling G AE T L IH NG; generator JH EH N ER EY T ER; generators JH EH N ER EY T ER Z
+giant JH AY AH N T; given G IH V AH N; goal G OW L; goes G OW Z; goodness G UH D N AH S; gosh G AA SH; grant G R AE N T
+great G R EY T; groups G R UW P S; guys G AY Z; half HH AE F; hall HH AO L; handing HH AE N D IH NG
+handle HH AE N D AH L; handy HH AE N D IY; happening HH AE P AH N IH NG; happens HH AE P AH N Z; hard HH AA R D
+hardware HH AA R D W EH R; hated HH EY T AH D; he'd HH IY D; helpful HH EH L P F AH L; here's HH IY R Z; hero HH IH R OW
+hi HH AY; hidden HH IH D AH N; himself HH IH M S EH L F; hiring HH AY R IH NG; hit HH IH T; hitting HH IH T IH NG
+holed HH OW L D; holotape HH AA L OW T EY P; hoo HH UW; housing HH AW Z IH NG; howitzers HH AW AH T S ER Z
+huge HH Y UW JH; hundred HH AH N D R AH D; hundreds HH AH N D R AH D Z; hurry HH ER IY; ignore IH G N AO R
+ignored IH G N AO R D; image IH M AH JH; imagine IH M AE JH AH N; imagined IH M AE JH AH N D
+incapable IH N K EY P AH B AH L; includes IH N K L UW D Z; incomplete IH N K AH M P L IY T
+inconvenient IH N K AH N V IY N Y AH N T; increase IH N K R IY S; increased IH N K R IY S T
+independent IH N D AH P EH N D AH N T; information IH N F ER M EY SH AH N; inoperable IH N AA P ER AH B AH L
+input IH N P UH T; insides IH N S AY D Z; instability IH N S T AH B IH L AH T IY; installed IH N S T AO L D
+instance IH N S T AH N S; instead IH N S T EH D; interesting IH N T R AH S T IH NG; invitation IH N V AH T EY SH AH N
+it'd IH D AH D; it'll IH D AH L; itself IH T S EH L F; job JH AA B; jolt JH OW L T; jumpstart JH AH M P S T AA R T
+junk JH AH NG K; ka K AH; ker K ER; key K IY; khans K AA N Z; kicked K IH K T; kidding K IH D IH NG; killed K IH L D
+killer K IH L ER; knew N UW; laser L EY Z ER; last L AE S T; later L EY D ER; launch L AO N CH
+launching L AO N CH IH NG; learn L ER N; learned L ER N D; legion L IY JH AH N; lesser L EH S ER; liked L AY K T
+list L IH S T; lit L IH T; locations L OW K EY SH AH N Z; log L AO G; loose L UW S; lose L UW Z; loss L AO S
+love L AH V; lowest L OW AH S T; luck L AH K; m EH M; machines M AH SH IY N Z; mainframe M EY N F R EY M; makes M EY K S
+making M EY K IH NG; manual M AE N Y UW AH L; massing M AE S IH NG; matters M AE T ER Z; means M IY N Z
+mechanical M AH K AE N IH K AH L; medical M EH D IH K AH L; medicine M EH D AH S AH N; medium M IY D IY AH M
+mercenary M ER S AH N EH R IY; met M EH T; might've M AY D AH V; military M IH L AH T EH R IY; missile M IH S AH L
+missiles M IH S AH L Z; misunderstood M IH S AH N D ER S T UH D; mitigating M IH T AH G EY T IH NG
+moderate M AA D ER AH T; module M AA JH UW L; mojave M OW HH AA V IY; moment M OW M AH N T; monitor M AA N AH T ER
+monster M AA N S T ER; morale M ER AE L; moving M UW V IH NG; named N EY M D; nature N EY CH ER; neat N IY T
+neighbors N EY B ER Z; nellis N EH L IH S; network N EH T W ER K; news N UW Z; node N OW D; notch N AA CH
+number N AH M B ER; numbers N AH M B ER Z; obnoxious AH B N AA K SH AH S; obvious AA B V IY AH S
+obviously AA B V IY AH S L IY; odds AA D Z; oliver AA L AH V ER; onboard AA N B AO R D; one's W AH N Z; ones W AH N Z
+online AA N L AY N; onto AA N T UW; oooh UW; oops UW P S; operating AA P ER EY T IH NG; option AA P SH AH N
+options AA P SH AH N Z; os OW EH S; ought AO T; output AW T P UH T; outs AW T S; overriding OW V ER AY D IH NG
+overwhelming OW V ER W EH L M IH NG; overwhelmingly OW V ER W EH L M IH NG L IY; pace P EY S
+parameters P ER AE M AH T ER Z; pay P EY; peasy P IY Z IY; per P ER; percent P ER S EH N T; perfectly P ER F AH K T L IY
+person P ER S AH N; personality P ER S AH N AE L AH T IY; phase F EY Z; picture P IH K CH ER; placed P L EY S T
+plain P L EY N; plan P L AE N; planned P L AE N D; pointed P OY N T AH D; polices P AH L IY S AH Z; polite P AH L AY T
+positive P AA Z AH T IH V; possibilities P AA S AH B IH L AH T IY Z; pow P AW; predict P R IY D IH K T
+presently P R EH Z AH N T L IY; president's P R EH Z AH D AH N T S; pride P R AY D; primary P R AY M EH R IY
+print P R IH N T; privileges P R IH V L IH JH AH Z; probability P R AA B AH B IH L AH T IY; problem P R AA B L AH M
+profit P R AA F AH T; programmed P R OW G R AE M D; projections P R AH JH EH K SH AH N Z
+prominently P R AA M AH N AH N T L IY; promise P R AA M AH S; proprietary P R AH P R AY AH T EH R IY
+protected P R AH T EH K T AH D; protecting P R AH T EH K T IH NG; provide P R AH V AY D; prudent P R UW D AH N T
+pulled P UH L D; push P UH SH; pushed P UH SH T; question K W EH S CH AH N; questions K W EH S CH AH N Z
+radio R EY D IY OW; range R EY N JH; ranger R EY N JH ER; rapid R AE P AH D; ravage R AE V IH JH; react R IY AE K T
+reactor R IY AE K T ER; read R IY D; reader R IY D ER; reasons R IY Z AH N Z; receptionist R IH S EH P SH AH N IH S T
+recommend R EH K AH M EH N D; red R EH D; reduced R IH D UW S T; refined R IH F AY N D; region R IY JH AH N
+region's R IY JH AH N Z; regret R IH G R EH T; relax R IH L AE K S; release R IH L IY S; remember R IH M EH M B ER
+render R EH N D ER; renovated R EH N AH V EY T AH D; repair R IH P EH R; reprogram R IY P R OW G R AE M
+reprogrammed R IY P R OW G R AE M D; reset R IY S EH T; restart R IY S T AA R T; restrict R IH S T R IH K T
+results R IH Z AH L T S; rid R IH D; rock R AA K; roll R OW L; rout R AW T; routed R AW T AH D; routes R UW T S
+rude R UW D; rush R AH SH; salvage S AE L V AH JH; savage S AE V IH JH; save S EY V; saying S EY IH NG
+scapegoat S K EY P G OW T; schedule S K EH JH UH L; scheming S K IY M IH NG; scorpions S K AO R P IY AH N Z
+scouts S K AW T S; scram S K R AE M; scrapped S K R AE P T; screened S K R IY N D; secondary S EH K AH N D EH R IY
+sell S EH L; send S EH N D; seriously S IH R IY AH S L IY; servants S ER V AH N T S; serves S ER V Z; set S EH T
+setting S EH T IH NG; settled S EH T AH L D; settlement S EH T AH L M AH N T; seven S EH V AH N; several S EH V R AH L
+shape SH EY P; she SH IY; shoot SH UW T; shoulders SH OW L D ER Z; showed SH OW D; shrapnel SH R AE P N AH L
+side S AY D; situation S IH CH UW EY SH AH N; six S IH K S; skills S K IH L Z; small S M AO L; smart S M AA R T
+sneaky S N IY K IY; snippets S N IH P AH T S; soldiers S OW L JH ER Z; solution S AH L UW SH AH N; solved S AA L V D
+somehow S AH M HH AW; sooooo S OW; sorts S AO R T S; sound S AW N D; sounds S AW N D Z; space S P EY S; spent S P EH N T
+springs S P R IH NG Z; stable S T EY B AH L; stack S T AE K; staging S T EY JH IH NG; standard S T AE N D ER D
+standby S T AE N D B AY; standing S T AE N D IH NG; status S T AE T AH S; stick S T IH K; storage S T AO R AH JH
+straight S T R EY T; struggle S T R AH G AH L; stuff S T AH F; submachinegun S AH B M AH SH IY N G AH N
+subsequent S AH B S AH K W AH N T; substation S AH B S T EY SH AH N; success S AH K S EH S; suits S UW T S
+super S UW P ER; support S AH P AO R T; suppression S AH P R EH SH AH N; surprise S ER P R AY Z
+suspects S AH S P EH K T S; switch S W IH CH; system S IH S T AH M; systems S IH S T AH M Z; tabs T AE B Z
+tacky T AE K IY; tactical T AE K T IH K AH L; talked T AO K T; talking T AO K IH NG; targets T AA R G AH T S
+taste T EY S T; teams T IY M Z; technology T EH K N AA L AH JH IY; telemetry T AH L EH M AH T R IY; telling T EH L IH NG
+tells T EH L Z; tents T EH N T S; terminal T ER M AH N AH L; that'd DH AE D AH D; that'll DH AE D AH L; theirs DH EH R Z
+there'll DH EH R AH L; they'll DH EY L; they've DH EY V; thirty TH ER D IY; threatened TH R EH T AH N D; through TH R UW
+throughout TH R UW AW T; throw TH R OW; throwing TH R OW IH NG; tick T IH K; tilt T IH L T; times T AY M Z
+tired T AY ER D; titanium T AY T EY N IY AH M; told T OW L D; tonight T AH N AY T; took T UH K; topic T AA P IH K
+topside T AA P S AY D; tourism T UH R IH Z AH M; transmission T R AE N Z M IH SH AH N
+transmissions T R AE N Z M IH SH AH N Z; treatment T R IY T M AH N T; tribe T R AY B; trigger T R IH G ER
+trigger's T R IH G ER Z; troops T R UW P S; trusted T R AH S T AH D; two T UW; um AH M; underground AH N D ER G R AW N D
+understand AH N D ER S T AE N D; unlock AH N L AA K; unlocking AH N L AA K IH NG; until AH N T IH L
+unusual AH N Y UW ZH UW AH L; updated AH P D EY T AH D; upgrade AH P G R EY D; upgrades AH P G R EY D Z
+upside AH P S AY D; valley V AE L IY; vast V AE S T; very V EH R IY; wake W EY K; wants W AA N T S; weak W IY K
+weakened W IY K AH N D; what's W AH T S; whatever W AH T EH V ER; whenever W EH N EH V ER; where's W EH R Z
+whether W EH DH ER; which W IH CH; while W AY L; who'll HH UW L; whole HH OW L; whoo W UW; win W IH N; wins W IH N Z
+won W AH N; wondered W AH N D ER D; work W ER K; workshop W ER K SH AA P; world W ER L D; worthy W ER DH IY; wow W AW
+wrapping R AE P IH NG; wrong R AO NG; x EH K S; yeah Y AE; year Y IH R; yes Y EH S

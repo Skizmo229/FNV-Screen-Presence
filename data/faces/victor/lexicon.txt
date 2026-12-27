@@ -1,0 +1,103 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Screen Presence contributors
+#
+# How the words of Victor's lines are said,
+# in ARPAbet, as the CMU Pronouncing Dictionary writes it. Entries are separated by semicolons, in alphabetical order.
+# Read by screenpresence.lips, which finds out when each sound is spoken.
+# The other faces use this list too; theirs have only the words that are missing here.
+
+1 W AH N; 2 T UW; 2060 T W EH N T IY S IH K S T IY; 3 TH R IY; 38 TH ER D IY EY T; 4 F AO R; 5 F AY V; a AH
+able EY B AH L; aboard AH B AO R D; about AH B AW T; acquaintance AH K W EY N T AH N S; after AE F T ER; again AH G EH N
+against AH G EH N S T; ago AH G OW; aim EY M; ain't EY N T; all AO L; allow AH L AW; alone AH L OW N; along AH L AO NG
+although AO L DH OW; always AO L W EY Z; am AE M; an AH N; and AH N D; another AH N AH DH ER; anti AE N T IY
+any EH N IY; anyone EH N IY W AH N; anything EH N IY TH IH NG; anyway EH N IY W EY; appear AH P IH R; are AA R
+around AH R AW N D; as AE Z; ask AE S K; at AE T; aw AO; away AH W EY; b B IY; b2 B IY T UW; back B AE K; bad B AE D
+be B IY; bear B EH R; beats B IY T S; because B IH K AH Z; been B IH N; before B IH F AO R; believe B IH L IY V
+benny B EH N IY; best B EH S T; between B IH T W IY N; big B IH G; biscuit B IH S K AH T; bone B OW N; boot B UW T
+boss B AO S; boy B OY; brahmin B R AA M AH N; brain B R EY N; bring B R IH NG; brothers B R AH DH ER Z; brought B R AO T
+buckaroo B AH K ER UW; bucked B AH K T; bullet B UH L AH T; bunch B AH N CH; bunny B AH N IY; but B AH T; butt B AH T
+butter B AH D ER; buy B AY; by B AY; call K AO L; can K AE N; can't K AE N T; careful K EH R F AH L
+carrying K EH R IY IH NG; casino K AH S IY N OW; cattle K AE D AH L; chasing CH EY S IH NG; chilly CH IH L IY
+chip CH IH P; clear K L IH R; close K L OW S; clubhouse K L AH B HH AW S; cocktail K AA K T EY L; cold K OW L D
+come K AH M; comin K AH M IH N; commotion K AH M OW SH AH N; comp K AA M P; confounded K AH N F AW N D AH D
+congratulations K AH N G R AE CH AH L EY SH AH N Z; conserve K AH N S ER V; consider K AH N S IH D ER
+cooling K UW L IH NG; could K UH D; couldn't K UH D AH N T; count K AW N T; course K AO R S; coward K AW ER D
+cream K R IY M; cross K R AO S; crown K R AW N; damn D AE M; dangerous D EY N JH ER AH S; darling D AA R L IH NG
+dawdle D AO D AH L; day D EY; dead D EH D; death's D EH TH S; desperado D EH S P ER AA D OW; destroyed D IH S T R OY D
+diamond D AY M AH N D; did D IH D; didn't D IH D AH N T; digs D IH G Z; dish D IH SH; do D UW; doc D AA K
+doesn't D AH Z AH N T; doggie D AO G IY; don't D OW N T; dorothy D AO R AH TH IY; down D AW N; downright D AW N R AY T
+dozed D OW Z D; draw D R AO; drygulch D R AY G AH L CH; dug D AH G; each IY CH; ears IH R Z; eggs EH G Z; eh EH
+else EH L S; embarrassing EH M B EH R AH S IH NG; enjoy EH N JH OY; enough IH N AH F; evening IY V N IH NG; ever EH V ER
+everyone EH V R IY W AH N; everything EH V R IY TH IH NG; exactly IH G Z AE K T L IY; extra EH K S T R AH
+familiar F AH M IH L Y ER; fancy F AE N S IY; far F AA R; fault F AO L T; favor F EY V ER; feel F IY L
+fiddle F IH D AH L; fifteen F IH F T IY N; fight F AY T; find F AY N D; fine F AY N; finger F IH NG G ER; first F ER S T
+fit F IH T; fixing F IH K S IH NG; floor F L AO R; flume F L UW M; flush F L AH SH; fly F L AY; folk F OW K
+folks F OW K S; for F AO R; found F AW N D; friend F R EH N D; friends F R EH N D Z; from F R AH M; front F R AH N T
+full F UH L; fuss F AH S; gang G AE NG; gave G EY V; get G EH T; gets G EH T S; getting G EH D IH NG; ghost G OW S T
+giddeup G IH D AH P; gimme G IH M IY; git G IH T; go G OW; going G OW IH NG; goldurnit G AA L D ER N IH T; gone G AO N
+goner G AO N ER; gonna G AH N AH; good G UH D; goodsprings G UH D S P R IH NG Z; got G AA T; gotta G AA D AH
+gravy G R EY V IY; ground G R AW N D; guess G EH S; had HH AE D; hahaha HH AA HH AA HH AA; hair HH EH R; hand HH AE N D
+happen HH AE P AH N; happened HH AE P AH N D; happy HH AE P IY; harder HH AA R D ER; has HH AE Z; hat HH AE T
+hates HH EY T S; hauled HH AO L D; have HH AE V; haven't HH AE V AH N T; haw HH AO; he HH IY; he'll HH IY L
+he's HH IY Z; head HH EH D; heading HH EH D IH NG; heap HH IY P; hear HH IH R; heard HH ER D; heck HH EH K; heh HH EH
+help HH EH L P; helping HH EH L P IH NG; here HH IH R; hey HH EY; hide HH AY D; hidin HH AY D IH N; high HH AY
+hightailed HH AY T EY L D; hill HH IH L; him HH IH M; his HH IH Z; hmm HH M; hmmm HH M; hog HH AO G; hold HH OW L D
+holster HH OW L S T ER; home HH OW M; honcho HH AA N CH OW; honorable AA N ER AH B AH L; hooo HH UW; hop HH AA P
+hopped HH AA P T; house HH AW S; how HH AW; howdy HH AW D IY; huh HH AH; hurah HH ER AA; hurt HH ER T; i AY; i'd AY D
+i'll AY L; i'm AY M; idea AY D IY AH; if IH F; in IH N; inside IH N S AY D; instructed IH N S T R AH K T AH D
+intend IH N T EH N D; into IH N T UW; introduce IH N T R AH D UW S; iron AY ER N; is IH Z; isn't IH Z AH N T; it IH T
+it's IH T S; itch IH CH; itching IH CH IH NG; just JH AH S T; kay K AY; kick K IH K; kicking K IH K IH NG; kill K IH L
+killin K IH L IH N; kinda K AY N D AH; know N OW; knows N OW Z; laid L EY D; lay L EY; least L IY S T; left L EH F T
+legion's L IY JH AH N Z; legs L EH G Z; lend L EH N D; let L EH T; let's L EH T S; life L AY F; like L AY K
+likewise L AY K W AY Z; little L IH D AH L; lively L AY V L IY; living L IH V IH NG; lonesome L OW N S AH M
+long L AO NG; look L UH K; looked L UH K T; lookin L UH K IH N; looking L UH K IH NG; looks L UH K S; lord L AO R D
+lounge L AW N JH; low L OW; lucky L AH K IY; made M EY D; make M EY K; maker M EY K ER
+malfunctioning M AE L F AH NG K SH AH N IH NG; man M AE N; maybe M EY B IY; me M IY; mean M IY N; meaner M IY N ER
+meant M EH N T; meet M IY T; meeting M IY D IH NG; mention M EH N SH AH N; mentioned M EH N SH AH N D
+message M EH S AH JH; might M AY T; mighty M AY D IY; mile M AY L; miles M AY L Z; mind M AY N D; minute M IH N AH T
+mitchell M IH CH AH L; model M AA D AH L; more M AO R; mosey M OW Z IY; moseyed M OW Z IY D; move M UW V; mr M IH S T ER
+much M AH CH; must've M AH S T AH V; my M AY; myself M AY S EH L F; name N EY M; need N IY D; needs N IY D Z
+never N EH V ER; new N UW; next N EH K S T; nibbler N IH B L ER; nice N AY S; night N AY T; no N OW; none N AH N
+nor N AO R; not N AA T; nothin N AH TH IH N; nothing N AH TH IH NG; notion N OW SH AH N; novac N OW V AE K; now N AW
+odd AA D; of AH V; off AO F; offense AH F EH N S; offer AO F ER; office AO F AH S; oh OW; okay OW K EY; ol OW L
+old OW L D; on AA N; once W AH N S; one W AH N; only OW N L IY; or AO R; orchard AO R CH ER D; other AH DH ER; our AW ER
+out AW T; outlaw AW T L AO; outside AW T S AY D; override OW V ER R AY D; pan P AE N; pant's P AE N T S
+pants P AE N T S; paranoid P EH R AH N OY D; pardner P AA R D N ER; pass P AE S; peaceful P IY S F AH L; penny P EH N IY
+penthouse P EH N T HH AW S; people P IY P AH L; personal P ER S AH N AH L; physical F IH Z IH K AH L; piece P IY S
+pill P IH L; place P L EY S; plant P L AE N T; platinum P L AE T AH N AH M; playin P L EY IH N; plenty P L EH N T IY
+plunder P L AH N D ER; point P OY N T; polecat P OW L K AE T; pony P OW N IY; prayers P R EH R Z; prepare P R IY P EH R
+pretty P R IH D IY; probably P R AA B AH B L IY; pucker P AH K ER; put P UH T; puzzle P AH Z AH L; quick K W IH K
+quit K W IH T; quite K W AY T; rambler R AE M B L ER; ran R AE N; rascals R AE S K AH L Z; rather R AE DH ER
+rattlesnake R AE D AH L S N EY K; ready R EH D IY; real R IY L; really R IH L IY; recall R IY K AO L; reckon R EH K AH N
+responsible R IY S P AA N S AH B AH L; return R IY T ER N; ridge R IH JH; right R AY T; rightly R AY T L IY; road R OW D
+robco R AA B K OW; rolled R OW L D; roller R OW L ER; rolling R OW L IH NG; rooting R UW D IH NG; rot R AA T
+roulette R UW L EH T; round R AW N D; row R AW; royal R OY AH L; ruckus R AH K AH S; run R AH N; running R AH N IH NG
+rustlers R AH S L ER Z; said S EH D; same S EY M; samhill S AE M HH IH L; sarsaparilla S AE S P ER IH L AH
+saved S EY V D; saw S AO; say S EY; says S EH Z; scallywag S K AE L IY W AE G; scoot S K UW T; secret S IY K R AH T
+securitron S AH K Y UH R AH T R AA N; securitrons S AH K Y UH R AH T R AA N Z; security S AH K Y UH R AH D IY; see S IY
+seeing S IY IH NG; seem S IY M; seems S IY M Z; seen S IY N; serve S ER V; settle S EH D AH L; shaped SH EY P T
+shave SH EY V; show SH OW; shucks SH AH K S; sight S AY T; since S IH N S; sit S IH T; skedaddle S K AH D AE D AH L
+skedaddled S K AH D AE D AH L D; skin S K IH N; skulking S K AH L K IH NG; slide S L AY D; slowing S L OW IH NG
+smell S M EH L; snake S N EY K; snap S N AE P; snubbing S N AH B IH NG; so S OW; soft S AO F T; some S AH M
+someone S AH M W AH N; somethin S AH M TH IH N; something S AH M TH IH NG; somewhere S AH M W EH R; son S AH N
+soon S UW N; sorry S AA R IY; spinner S P IH N ER; spirit S P IH R AH T; sponge S P AH N JH; spurs S P ER Z
+start S T AA R T; started S T AA R D AH D; stay S T EY; step S T EH P; still S T IH L; stop S T AA P
+stranger S T R EY N JH ER; strength S T R EH NG TH; striped S T R AY P T; stroll S T R OW L; stuck S T AH K
+stumped S T AH M P T; suite S W IY T; suppose S AH P OW Z; sure SH UH R; surprised S ER P R AY Z D; swear S W EH R
+tails T EY L Z; take T EY K; talk T AO K; tarnation T AA R N EY SH AH N; technical T EH K N IH K AH L; tell T EH L
+ten T EH N; than DH AE N; thank TH AE NG K; that DH AE T; that's DH AE T S; the DH AH; their DH EH R; them DH EH M
+then DH EH N; there DH EH R; they DH EY; they'd DH EY D; they're DH EH R; they's DH EY Z; thief TH IY F; thing TH IH NG
+think TH IH NG K; thinkin TH IH NG K IH N; this DH IH S; those DH OW Z; though DH OW; thought TH AO T; threw TH R UW
+til T IH L; time T AY M; tin T IH N; to T UH; together T AH G EH DH ER; too T UW; top T AA P; touch T AH CH
+tower T AW ER; town T AW N; trade T R EY D; trails T R EY L Z; traveling T R AE V AH L IH NG; trick T R IH K
+tricks T R IH K S; trivet T R IH V AH T; trouble T R AH B AH L; truly T R UW L IY; try T R AY; tryin T R AY IH N
+tube T UW B; turns T ER N Z; tussle T AH S AH L; unless AH N L EH S; up AH P; upstairs AH P S T EH R Z; us AH S
+use Y UW Z; usually Y UW ZH AH L IY; varmints V AA R M AH N T S; vegas V EY G AH S; vegas's V EY G AH S AH Z
+vengeance V EH N JH AH N S; venom V EH N AH M; vic V IH K; victor V IH K T ER; view V Y UW; visit V IH Z AH T
+wagon W AE G AH N; wait W EY T; waiting W EY D IH NG; want W AA N T; wanted W AA N T AH D; was W AH Z; watch W AA CH
+way W EY; we W IY; we're W IH R; welcome W EH L K AH M; well W EH L; were W ER; what W AH T; when W EH N; where W EH R
+wherever W EH R EH V ER; who HH UW; why W AY; will W IH L; wind W IH N D; wish W IH SH; with W IH TH
+without W IH TH AW T; won't W OW N T; word W ER D; worry W ER IY; woudn't W UH D AH N T; would W UH D
+wouldn't W UH D AH N T; ya Y AH; yay Y EY; years Y IH R Z; yee Y IY; yeeeeeehaw Y IY HH AO; yeehaw Y IY HH AO
+yellow Y EH L OW; yippie Y IH P IY; you Y UW; you'd Y UW D; you'll Y UW L; you're Y UH R; you've Y UW V; your Y UH R
+yours Y AO R Z; yourself Y ER S EH L F; yup Y AH P

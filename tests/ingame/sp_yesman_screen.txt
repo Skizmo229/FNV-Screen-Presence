@@ -1,0 +1,19 @@
+prid 1264C5
+disable
+prid 16A21E
+enable
+startquest VMQYesMan01
+startquest VMQYesMan02
+startquest VMQYesMan03
+set VMQYesMan01.YesManL38 to 1
+set VMQYesMan01.bUploaded to 1
+set VStoryEventMrHouseNeutralized to 1
+set VStoryEventSecuritronsUpgraded to 1
+set VStoryEventSecuritronsFort to 1
+set VStoryEventLucky38Relit to 0
+set VStoryEventKimballAssassination to 0
+setobjectivecompleted VMQYesMan01 70 1
+setstage VMQYesMan01 100
+setstage VMQYesMan02 100
+setally Lucky38Faction PlayerFaction
+player.moveto 156BDE

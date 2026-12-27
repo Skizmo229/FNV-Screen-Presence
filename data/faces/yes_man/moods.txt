@@ -1,0 +1,419 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Screen Presence contributors
+#
+# How Yes Man feels in each of his lines.
+#
+# One row per voice file (the end of its name): the first mood, then changes and gestures, each with the word it
+# starts at. tools/screenpresence/faces/acting/script.py explains how the places are written, directions.py and
+# plan.py what becomes of them. Check a change with: python -m screenpresence.faces.acting.check yes_man
+#
+# Moods: cheerful happy thrilled laugh proud curious sly wicked nervous thinking surprised worried sorry
+# "nervous" is his strained grin: he keeps smiling at something that is a catastrophe.
+# Gestures: wink nod left right up
+
+# --- greetings and small talk
+1164f1_1: thrilled; happy @good; curious @What
+1164f2_1: happy; curious @Can
+1554d6_1: happy
+15ff3f_1: happy
+15ff40_1: thrilled
+15ff41_1: happy
+1164ef_1: cheerful
+15ff29_1: happy
+15ff24_1: happy
+15ff2a_1: happy
+15ff2b_1: cheerful; wink @around
+15730a_1: cheerful
+1588d9_1: curious
+157c17_1: nervous
+174a3d_1: nervous
+15f0c1_1: cheerful; happy @I'm
+15f0c2_1: happy
+170f25_1: happy
+15f0c3_1: happy
+15f0c4_1: curious
+1588d7_1: happy
+1588d3_1: cheerful
+161191_1: happy
+161192_1: happy
+161193_1: cheerful
+
+# --- after you destroyed him the last time
+16119b_1: sorry; nervous @Let
+16119c_1: sorry
+16119d_1: nervous
+16119e_1: nervous; thrilled @me @I
+16119f_1: nervous; nod @promise
+1611a0_1: sorry; nervous @But
+174691_1: sorry; nervous @But
+
+# --- who he is
+1164ee_1: proud; cheerful @I'm; thrilled @Yes
+1164ee_2: thrilled; proud @My
+1164f0_1: cheerful; happy @Probably
+1164e7_1: cheerful; nod @Strip
+1164e7_2: thrilled; happy @To
+1164f5_1: proud; curious @asked @I
+1164f5_2: sly; wink @huh
+1164f8_1: happy; sly @lady; thinking @She; cheerful @but
+1164eb_1: cheerful; sly @he
+1164eb_2: happy; nervous @world @I; cheerful @But
+
+# --- Benny and the Chip
+1164ec_1: happy; proud @Benny
+1164ed_5: happy; proud @Benny
+1164ec_2: cheerful; proud @but; curious @As; up @well
+1164ed_1: cheerful; proud @but; curious @As; up @well
+1164ec_3: sly; happy @upgrade
+1164ed_2: sly; happy @upgrade
+1164ec_4: cheerful; curious @You'd
+1164ed_3: cheerful; curious @You'd
+1164ec_5: proud; cheerful @Lucky; thrilled @I'd
+1164ed_4: proud; cheerful @Lucky; thrilled @I'd
+1164e6_1: happy; sly @kill; happy @copy
+1164e6_3: proud; cheerful @And; happy @easy
+15ff47_1: happy; sly @kill; happy @copy
+15ff47_2: proud; cheerful @And
+11a0bd_1: cheerful; curious @didn't; sly @I; left @out
+15ff30_1: happy; curious @didn't; sly @I; left @out
+15825b_1: cheerful; curious @He's
+15825b_2: cheerful; happy @I'm
+1164e8_1: happy; curious @If; happy @it'll
+158256_1: cheerful; sly @I
+158258_1: thinking; sly @You
+158258_2: nervous
+15825a_1: happy; sly @fast @He
+15825a_4: cheerful; curious @might
+15825a_3: nervous; cheerful @Talk
+158261_1: happy; nervous @Sorry; happy @And
+1588d2_1: thrilled; cheerful @Now; proud @install
+161194_1: sly; happy @that's; proud @And
+1588d4_1: cheerful
+1588d4_2: curious; thrilled @Maybe
+1588d5_1: happy; cheerful @Like
+1588d5_2: sly; cheerful @unless; nervous @Isn't
+13a408_1: happy; proud @Buzzes
+13a408_2: curious; sly @just
+13a408_3: nervous; cheerful @I
+
+# --- the courier
+15ff0b_1: proud; happy @And
+15ff0c_1: proud; happy @And
+15ff0d_1: happy; cheerful @To; proud @but
+15ff0d_2: curious; proud @just; happy @Of
+15ff0d_3: curious; sly @but; curious @How
+15ff0d_4: proud
+15ff11_1: laugh; sly @I; happy @because
+15ff19_1: laugh; sorry @That's
+15ff19_2: nervous; sorry @huh @I
+15ff15_1: sorry; nervous @but; cheerful @die @I
+174690_1: sorry; nervous @but; cheerful @die @I
+15ff15_2: nervous; happy @threatened
+174690_2: nervous; happy @threatened
+15ff15_3: nervous; cheerful @There's
+174690_3: nervous; cheerful @There's
+15ff15_4: nervous; sorry @your
+174690_4: nervous; sorry @your
+15ff0a_1: laugh; happy @I
+
+# --- the plan
+160715_2: thrilled; sly @you @I; happy @but; wink @no
+157c46_2: thrilled; sly @you @I; happy @but; wink @no
+157c37_1: thrilled; wicked @eliminate; proud @install
+157c37_5: cheerful; curious @so
+157c37_6: cheerful; wicked @execute
+1588ea_1: cheerful; sly @Mr; happy @things; thrilled @There'll
+1588eb_1: cheerful; happy @things; thrilled @There'll
+1588ec_1: sly; happy @things; thrilled @There'll
+158269_1: nervous; cheerful @No
+158269_2: cheerful; sly @It's
+161196_1: surprised; thrilled @Wow
+15826a_1: cheerful; sly @scheming; happy @but; thrilled @Wow
+15826a_2: cheerful; happy @You
+15826b_1: proud; wicked @exploiting
+15826b_2: surprised; nervous @That's
+158262_1: worried; cheerful @No
+158262_2: happy; wicked @murder
+158255_1: worried; cheerful @No
+158255_2: curious; happy @I; thrilled @And
+158257_1: thrilled; curious @Do; proud @Red
+158257_2: worried; happy @but
+158268_1: surprised; thrilled @Wow; wicked @amazing @You
+1588d1_2: surprised; thrilled @Wow
+1588d1_1: cheerful; happy @I'll
+15826c_1: cheerful; sly @He'll; wicked @KER
+15826c_2: curious; cheerful @He's
+15826c_3: cheerful; thrilled @Or
+15826c_4: nervous; curious @Hard; happy @It's
+15826d_1: cheerful; wicked @take; happy @Or
+15826e_1: happy; cheerful @so
+15826e_2: cheerful; curious @If; proud @install
+15826f_1: cheerful; curious @If; proud @install
+15826f_2: thrilled; happy @I'm; nervous @whether
+15ff2f_1: cheerful; sly @and
+15ff2f_2: cheerful; curious @If; proud @install
+158254_1: surprised; curious @upgraded; thrilled @What
+15825e_1: surprised; curious @upgraded; thrilled @What
+158254_2: proud; thrilled @heck
+15825e_2: proud; thrilled @I'm
+15825c_1: thrilled; curious @I; nervous @Not
+15825c_2: proud; cheerful @Now
+158259_1: surprised; nervous @It's
+158259_2: nervous; cheerful @Yeah
+158259_3: nervous; nod @Yeah; cheerful @So
+158270_1: curious; thrilled @Wonderful
+1588d0_1: cheerful; nervous @Why
+1588d6_1: nervous; cheerful @for
+1588d6_2: nervous; sly @huge
+1588d6_3: nervous; curious @where's
+
+# --- the tribes
+157c26_1: surprised; curious @Who; proud @The
+157c26_2: cheerful; curious @decide; wicked @like @and
+157c26_3: happy; proud @shape; happy @Choose; cheerful @If
+157c26_4: cheerful; wicked @go; happy @It's
+157c1a_1: happy; cheerful @Some
+157c1a_2: cheerful; sly @so
+157c1a_3: cheerful; nod @Boomers; nod @Khans; nod @Steel
+157c3f_1: happy
+157c40_1: curious
+157c41_1: cheerful; nod @one; sly @=2.28s
+157c42_1: cheerful; nod @two
+157c43_1: cheerful; nod @three
+157c44_1: happy; nod @four
+157c45_1: thrilled
+15ff1c_1: thinking; cheerful @I; sly @maybe
+157c47_1: cheerful; curious @He; sly @trusted @And; wink @Benny
+157c47_2: cheerful; sly @And
+157c48_1: cheerful; nod @fine
+157c18_1: happy
+16d5da_1: happy
+157c23_1: thrilled; happy @You
+157c33_1: nervous; cheerful @=3.02s
+157c33_2: thrilled; nervous @take; happy @That'll; cheerful @Okay
+161195_1: cheerful; curious @lost
+161195_4: curious; sly @House
+161195_3: cheerful; nervous @Not
+157c3b_1: happy; sly @But
+157c3b_4: cheerful; nervous @If
+157c3b_3: cheerful; nervous @not
+157c3c_1: cheerful
+157c1b_1: thrilled; happy @Seriously
+157c29_1: surprised; nervous @That's
+157c29_3: nervous; cheerful @Who; worried @Not
+157c19_1: cheerful; nervous @Along; happy @enemy @Forgotten
+157c30_1: cheerful; happy @perfectly; proud @cultured; happy @super
+157c30_2: cheerful; sly @He
+157c31_1: cheerful; happy @I'm
+157c3d_1: thrilled; happy @I; proud @They
+157c1e_1: surprised; happy @I'm
+157c24_1: surprised; nervous @That's
+157c24_3: nervous; cheerful @The
+157c32_1: cheerful; happy @if; nod @good
+16aee5_1: cheerful; happy @if; nod @good
+16aee6_1: cheerful; happy @if; nod @good
+157c39_1: cheerful; curious @I
+157c39_2: cheerful; sly @Talk
+157c39_4: curious; wicked @fire; happy @that'd
+157c3a_1: cheerful
+157c3e_1: cheerful; nervous @Who
+157c25_1: thrilled; proud @Quick; happy @I
+157c27_1: cheerful; nervous @If
+157c20_1: surprised; thrilled @Talk; happy @I
+157c20_2: happy; proud @That's
+157c34_2: nervous; sly @people @They; happy @And
+157c34_3: cheerful; sly @Not
+16071a_2: cheerful; happy @A
+16071a_1: cheerful; curious @but; happy @kill
+16071a_3: cheerful; sly @There's
+157c35_1: cheerful; nod @pace
+157c21_1: cheerful; happy @Consider; nod @again
+157c22_1: thrilled; happy @I; wicked @Wind
+157c22_2: thrilled; sly @They're
+157c36_1: curious; wicked @0.92s; happy @All
+157c1f_1: surprised; nervous @Okay
+157c1f_2: nervous; happy @enemy @Not
+157c38_1: thrilled; proud @You; happy @That's
+
+# --- on the way to the Lucky 38, and in the mainframe
+16076f_1: thrilled
+160770_1: thrilled; up @bigger
+160771_1: thrilled; happy @I
+1588e2_1: thrilled; happy @I
+160772_1: happy; thrilled @It's
+169507_1: happy; thrilled @It's
+160773_1: happy
+1588e1_1: happy
+1588da_4: happy; curious @This; thrilled @A
+1588da_1: thrilled; cheerful @I'll; wink @thanks; happy @Wish
+158263_1: thrilled; proud @I; thrilled @every
+1588e8_1: thinking; surprised @Oh; happy @that's; curious @Interesting
+1588e8_2: happy; cheerful @Just; sly @You'll; wink @see
+1588e7_1: cheerful; sly @You
+1588e4_1: proud; happy @Pretty
+1588de_1: thrilled; happy @Pretty
+1588e5_1: surprised; nervous @Great
+1588e6_1: cheerful; curious @I; nod @correctly
+1588e6_2: happy; cheerful @But
+1588df_1: nervous
+1588df_2: nervous; thinking @more; happy @challenging; nod @Yeah
+1588e3_1: cheerful; proud @Mr; happy @just
+1588e3_2: cheerful; proud @I'll; wink @rest
+16118d_1: proud; thrilled @huge; curious @Turns; happy @All
+16118d_2: cheerful; proud @I
+161199_1: thrilled; wicked @You
+16119a_1: proud; cheerful @That
+16119a_2: nervous; worried @Controlling
+16118e_1: thrilled; cheerful @When
+161189_1: cheerful; nervous @It
+1588e9_1: cheerful; thrilled @information; nod @information
+17389e_1: cheerful; happy @Read
+160720_1: cheerful; happy @Read
+16071d_1: cheerful; happy @It
+16071e_1: cheerful; thrilled @in
+16071f_1: cheerful
+160721_1: cheerful
+160722_1: cheerful; nervous @I
+161190_1: cheerful; thrilled @information
+
+# --- what the new Securitrons can do
+160724_1: cheerful
+160725_1: cheerful; happy @I; wink @right; laugh @=5.92s
+160726_1: proud; nod @shrapnel
+160727_1: proud; sly @quite; happy @That
+160728_1: cheerful; proud @we; thrilled @Nice
+160729_1: sly
+16072a_1: happy; sly @Turns; thrilled @secondary
+16072b_1: cheerful; curious @which; thrilled @Imagine
+16072c_1: sly; proud @I'm; happy @Makes
+16072d_1: proud; wicked @engage
+16072e_1: proud; wicked @deadly; thrilled @Whoo
+16072f_1: proud; wicked @Just
+160730_1: proud; thrilled @per
+160731_1: proud
+160732_1: happy; cheerful @You
+
+# --- the lights
+15ff1d_1: happy
+15ff1e_1: cheerful; up @up
+15ff1f_1: curious; sly @but
+15ff20_1: cheerful; happy @3; thrilled @1
+15ff21_1: proud; happy @But
+15ff22_1: proud; happy @Vegas; thrilled @Whoo
+15ff23_1: curious; sly @sell; cheerful @Vegas
+1588db_1: happy; proud @Sign
+1588dc_1: happy; proud @Sign
+
+# --- President Kimball
+1588e0_2: thrilled; proud @I; cheerful @and; thrilled @visit
+1588e0_3: cheerful; curious @But; sly @Oops
+1588e0_4: cheerful; curious @keep
+16118c_1: cheerful; sly @Overwhelmingly
+16118c_2: curious; nervous @So
+16118c_3: nervous; cheerful @The; happy @Mr
+16118a_1: cheerful; curious @He's
+16118a_2: cheerful; sly @there's
+16118b_1: happy; cheerful @A; happy @You'll; nod @him
+16118b_2: cheerful; sly @there's
+16118f_1: cheerful
+161188_1: worried; happy @Well
+161188_2: cheerful; sly @We've
+161198_1: nervous
+1588dd_1: happy; wink @one; cheerful @Now
+1588dc_2: nervous; happy @but
+
+# --- the battle
+1588db_2: thrilled; cheerful @The; thrilled @Attack; wicked @Monster
+1588dc_3: thrilled; cheerful @The; thrilled @Attack; wicked @Monster
+161197_1: curious; thrilled @Caesar's
+160734_6: cheerful; sly @And
+160734_8: cheerful; sly @But; happy @dead
+160734_7: thrilled; proud @We'll; wicked @scram
+160734_9: happy
+158a39_1: cheerful; proud @moderate
+158a39_2: proud; cheerful @he
+158a39_3: cheerful; nervous @Not
+16071b_1: thrilled; cheerful @I'll; happy @See
+160717_1: cheerful; nervous @So
+158a3d_1: thrilled; cheerful @So; curious @running
+172936_1: thrilled; cheerful @So; curious @running
+172937_1: thrilled; cheerful @So; curious @running
+160718_1: thrilled; cheerful @So; curious @running
+158a3d_2: cheerful; curious @Hear; thrilled @We
+172936_2: cheerful; curious @Hear; thrilled @We
+160718_2: cheerful; sly @only; wicked @We
+172937_2: cheerful; sly @only; wicked @We
+160714_1: happy; sly @Just
+160716_1: curious; nervous @For
+160716_2: nervous
+176a32_2: nervous
+160716_3: cheerful; sly @take; proud @Smart
+176a32_3: cheerful; sly @take; proud @Smart
+16071c_1: cheerful; happy @thank; nervous @That'd
+160733_1: nervous; happy @It's
+160735_1: cheerful; happy @Without
+160735_2: cheerful; nod @Substation
+160735_3: cheerful; proud @I'll; happy @and
+160735_4: thrilled; happy @See
+160723_1: cheerful; happy @That'll
+160723_2: proud; wicked @push
+160723_3: cheerful; curious @Without; sly @concrete @The
+160723_4: cheerful; nod @room
+160723_5: thrilled; happy @See
+1554d6_2: sly; cheerful @we; curious @or
+1554d6_3: sly; wicked @ravage; curious @What
+179155_1: thrilled
+179155_2: cheerful; wicked @deal
+179154_2: nervous; cheerful @Why; laugh @=6.24s
+179154_1: cheerful; wicked @deal
+15e496_1: happy; proud @From; thrilled @activated
+15e496_3: cheerful; happy @blow; cheerful @And; wicked @finish
+15a0cc_1: proud; sly @disappointment
+15a0d2_1: proud; cheerful @I
+15a0d3_1: proud; cheerful @relax
+179745_1: thrilled; happy @And; wink @have
+17389c_1: thrilled; happy @And; wink @have
+179745_2: cheerful; sly @but
+179745_3: cheerful; nervous @um; happy @reprogram; proud @To
+179745_10: cheerful; happy @But
+179745_7: proud; happy @Vegas; nod @protected
+179745_6: cheerful; nervous @and; cheerful @see
+179745_11: happy; wink @care
+
+# --- shouts
+15ff3a_1: happy
+15ff3b_1: thrilled
+15ff3c_1: happy
+15ff42_1: thrilled
+15ff43_1: happy
+15ff44_1: thrilled
+15ff1a_1: sly
+15ff1b_1: wicked
+15ff2c_1: nervous
+15ff2d_1: nervous
+15ff2e_1: nervous
+15ff3d_1: cheerful
+15ff3e_1: happy
+15ff13_1: happy
+15ff14_1: thrilled
+15ff28_1: laugh; thrilled @Ka
+15ff45_1: happy; cheerful @Don't
+15ff46_1: happy
+15ff16_1: nervous
+15ff17_1: nervous
+15ff18_1: wicked
+15ff25_1: nervous
+15ff26_1: nervous
+15ff27_1: sorry
+15ff36_1: cheerful
+15ff37_1: cheerful
+15ff38_1: nervous; sorry @but
+15ff39_1: nervous
+15ff0e_1: sorry
+15ff0f_1: nervous
+15ff10_1: worried
+15ff31_1: happy
+15ff32_1: nervous
+15ff33_1: nervous
+15ff34_1: worried
+15ff35_1: sorry

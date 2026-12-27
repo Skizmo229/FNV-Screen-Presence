@@ -1,0 +1,13 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Screen Presence contributors
+#
+# What the tools need: python -m pip install -r requirements.txt (Python 3.11 or newer).
+# The faces were made with contourpy 1.3.2, numpy 1.26.4, Pillow 11.3.0 and scipy 1.16.0.
+contourpy
+numpy
+Pillow
+scipy
+
+# More is only needed for two parts, so it isn't installed by this file:
+#   Mr. House's videos (sp.py house)          torch, see https://pytorch.org
+#   finding sounds in recordings (sp.py lips) torch transformers faster-whisper

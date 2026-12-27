@@ -1,0 +1,26 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Screen Presence contributors
+#
+# How the words of Muggy's lines are said that the other lists don't have,
+# in ARPAbet, as the CMU Pronouncing Dictionary writes it. Entries are separated by semicolons, in alphabetical order.
+# Read by screenpresence.lips, which finds out when each sound is spoken.
+
+annoying AH N OY IH NG; anything EH N IY TH IH NG; asks AE S K S; basis B EY S AH S; beg B EH G; begged B EH G D
+beware B IH W EH R; beyond B IH Y AA N D; biological B AY AH L AA JH IH K AH L; bitch B IH CH; bout B AW T
+brains B R EY N Z; break B R EY K; breaks B R EY K S; build B IH L D; burn B ER N; busboy B AH S B OY
+carried K EH R IY D; chassis CH AE S IY; chute SH UW T; coffee K AO F IY; components K AH M P OW N AH N T S
+corroded K ER OW D AH D; crazy K R EY Z IY; cried K R AY D; crumbs K R AH M Z; cup K AH P; cups K AH P S
+daily D EY L IY; dishes D IH SH AH Z; dr D AA K T ER; dropped D R AA P T; everybody EH V R IY B AA D IY
+faces F EY S AH Z; flatware F L AE T W EH R; fucking F AH K IH NG; fulfillment F UH L F IH L M AH N T; god G AA D
+goddamn G AA D AE M; hang HH AE NG; hate HH EY T; heart HH AA R T; hilarious HH IH L EH R IY AH S; ho HH OW
+hoarder HH AO R D ER; hot HH AA T; hurts HH ER T S; imposing IH M P OW Z IH NG; industries IH N D AH S T R IY Z
+insane IH N S EY N; jars JH AA R Z; jealous JH EH L AH S; laugh L AE F; launchers L AO N CH ER Z; lovely L AH V L IY
+manufacture M AE N Y AH F AE K CH ER; materials M AH T IH R IY AH L Z; misery M IH Z ER IY; mobius M OW B IY AH S
+mug M AH G; muggy M AH G IY; mugs M AH G Z; neglect N AH G L EH K T; neurotic N UH R AA T IH K; o OW; o's OW Z
+obsessed AH B S EH S T; ourselves AW ER S EH L V Z; pack P AE K; pal P AE L; paste P EY S T; process P R AA S EH S
+processing P R AA S EH S IH NG; purpose P ER P AH S; raw R AO; reach R IY CH; reached R IY CH T; research R IY S ER CH
+resembling R IH Z EH M B L IH NG; saving S EY V IH NG; scary S K EH R IY; seeded S IY D AH D; shelf SH EH L F
+sick S IH K; singing S IH NG IH NG; sitting S IH T IH NG; song S AO NG; spilled S P IH L D; squeal S K W IY L
+station S T EY SH AH N; stomped S T AA M P T; subject S AH B JH EH K T; supposed S AH P OW Z D; taunting T AO N T IH NG
+tiny T AY N IY; toaster T OW S T ER; tomorrow T AH M AA R OW; torture T AO R CH ER; trying T R AY IH NG; turn T ER N
+umm AH M; useful Y UW S F AH L; vents V EH N T S; worthless W ER TH L AH S

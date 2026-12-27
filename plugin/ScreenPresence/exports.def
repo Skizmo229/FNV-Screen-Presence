@@ -1,0 +1,8 @@
+; SPDX-License-Identifier: GPL-3.0-or-later
+; Copyright (C) 2026 Screen Presence contributors
+;
+; What the plugin shows to the outside: the two functions that xNVSE looks for. They are in src/plugin_main.cpp.
+LIBRARY ScreenPresence
+EXPORTS
+    NVSEPlugin_Query
+    NVSEPlugin_Load

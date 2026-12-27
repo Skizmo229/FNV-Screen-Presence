@@ -1,0 +1,8 @@
+player.setav health 2000
+player.additem E3778 1
+player.additem 8ED03 200
+player.additem 8ED0B 1
+player.additem 8ECF5 50
+player.additem 4330 5
+prid 1164FA
+startcombat player

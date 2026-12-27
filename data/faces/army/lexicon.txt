@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Screen Presence contributors
+#
+# How the words are said that only the army Securitron uses,
+# in ARPAbet, as the CMU Pronouncing Dictionary writes it. Entries are separated by semicolons, in alphabetical order.
+# Read by screenpresence.lips, which finds out when each sound is spoken.
+# All others are in the lists of the police Securitron, Jane and Victor.
+
+destroy D IH S T R OY

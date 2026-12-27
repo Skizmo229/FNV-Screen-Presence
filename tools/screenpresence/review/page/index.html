@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<!-- Copyright (C) 2026 Screen Presence contributors -->
+<!--
+    The page on which lines are judged, one at a time: the film and its moods on the left, the words, the verdict and
+    the note beside it, and all lines in a list. It is the same for every face and for Mr. House. site.py puts the
+    title and the colour in, js/main.js everything else.
+-->
+<html lang="en" style="--accent-light: $accent_light; --on-accent-light: $accent_on_light;
+    --accent-dark: $accent_dark; --on-accent-dark: $accent_on_dark">
+<head>
+    <meta charset="utf-8">
+    <title>Judging lines: $title</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/frame.css">
+    <link rel="stylesheet" href="css/player.css">
+    <link rel="stylesheet" href="css/line.css">
+    <script type="module" src="js/main.js"></script>
+</head>
+<body>
+<header>
+    <div class="wide top">
+        <h1>$title</h1>
+        <div class="done">
+            <span id="done">Loading the lines</span>
+            <div class="meter" id="meter"></div>
+        </div>
+    </div>
+    <nav class="wide tabs" id="tabs" role="tablist" aria-label="When it is said"></nav>
+</header>
+
+<p class="loading" id="loading">Loading the lines</p>
+
+<main class="wide" id="main" hidden>
+    <section class="one" id="one" aria-label="This line">
+        <div class="seen">
+            <div class="stage" id="stage">
+                <video id="video" playsinline preload="auto" aria-label="The line is said"></video>
+                <figure class="half">
+                    <canvas id="first" role="img" aria-label="The first version"></canvas>
+                    <figcaption id="first-name"></figcaption>
+                </figure>
+                <figure class="half">
+                    <canvas id="second" role="img" aria-label="The second version"></canvas>
+                    <figcaption id="second-name"></figcaption>
+                </figure>
+                <button class="start" id="start" type="button" aria-label="Play">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 2v20l18-10z"/></svg>
+                </button>
+            </div>
+            <div class="lane" id="lane"></div>
+            <div class="buttons">
+                <button class="button" id="play" type="button"><span>Play</span><kbd>Space</kbd></button>
+                <button class="button" id="again" type="button"
+                    title="The wait repeats by itself. This starts the line again">From the start<kbd>R</kbd></button>
+                <button class="button" id="back" type="button"
+                    aria-label="One picture back">&#8249;<kbd>&#8592;</kbd></button>
+                <button class="button" id="on" type="button"
+                    aria-label="One picture on">&#8250;<kbd>&#8594;</kbd></button>
+                <button class="button" id="speed" type="button"><span>Full speed</span><kbd>S</kbd></button>
+                <button class="button" id="going" type="button" aria-pressed="false"
+                    title="When a line ends, go on to the next one. A wait then plays once"
+                    >Keep going<kbd>G</kbd></button>
+                <button class="button" id="large" type="button" aria-pressed="false">Larger<kbd>L</kbd></button>
+                <button class="button for-pairs" id="loop" type="button" aria-pressed="true"
+                    title="Play only the part that changed, over and over">Loop the change<kbd>O</kbd></button>
+                <button class="button for-pairs" id="change" type="button"><span></span><kbd>C</kbd></button>
+                <button class="button for-pairs" id="mouth" type="button"
+                    aria-pressed="false">Mouth<kbd>Z</kbd></button>
+                <span class="time" id="time"></span>
+            </div>
+        </div>
+        <div class="said">
+            <p class="cue"><strong id="number"></strong><span class="news" id="news"></span><span id="cue"></span></p>
+            <p class="words" id="words"
+                title="Click a word to go to it. Drag across words, or Shift and click, to select several."></p>
+            <p class="answer" id="answer" hidden></p>
+            <ul class="remarks" id="remarks" hidden></ul>
+            <div class="verdicts" id="verdicts" role="radiogroup" aria-label="Verdict"></div>
+            <p class="remake" id="remake" hidden></p>
+            <textarea id="note" aria-label="Note on this line" placeholder="Note on this line"></textarea>
+            <div class="row">
+                <button class="button" id="moment" type="button"
+                    title="Adds the time and its word, or the selected words, to the note"
+                    >Note this moment<kbd>M</kbd></button>
+                <span class="go">
+                    <button class="button" id="previous" type="button">Back<kbd>K</kbd></button>
+                    <button class="button" id="next" type="button">Next<kbd>J</kbd></button>
+                </span>
+            </div>
+            <p class="saved" id="saved" aria-live="polite"></p>
+            <details class="earlier" id="earlier" hidden></details>
+        </div>
+        <section class="wishes" id="wishes" aria-labelledby="wish-place">
+            <p id="wish-place"></p>
+            <div class="flaws" id="flaws" role="group" aria-label="What is wrong"></div>
+            <div class="moods" id="moods" role="group" aria-label="How it should look"></div>
+        </section>
+    </section>
+
+    <aside class="side" aria-label="All lines">
+        <input class="search" id="search" type="search" placeholder="Find a line, a mood or a number"
+            aria-label="Find a line">
+        <div class="filters" id="filters"></div>
+        <ul class="list" id="list"></ul>
+        <div class="general">
+            <label for="general">Notes in general</label>
+            <textarea id="general" placeholder="Anything that goes for all lines"></textarea>
+            <div class="row">
+                <span class="saved" id="general-saved" aria-live="polite"></span>
+                <button class="button go" id="copy" type="button">Copy all notes</button>
+            </div>
+        </div>
+        <p class="keys">
+            <kbd>Enter</kbd> right, next &nbsp; <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> judge &nbsp;
+            <kbd>N</kbd> write &nbsp; <kbd>Esc</kbd> stop writing &nbsp;
+            <kbd>Shift</kbd> <kbd>&#8592;</kbd> <kbd>&#8594;</kbd> select words
+        </p>
+    </aside>
+</main>
+</body>
+</html>

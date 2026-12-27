@@ -1,0 +1,42 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Screen Presence contributors
+#
+# How the words of Jane's lines are said that ../victor/lexicon.txt doesn't have,
+# in ARPAbet, as the CMU Pronouncing Dictionary writes it. Entries are separated by semicolons, in alphabetical order.
+# Read by screenpresence.lips, which finds out when each sound is spoken.
+
+21 T W EH N T IY W AH N; 38 TH ER D IY EY T; 88b EY D IY EY T B IY; accessible AE K S EH S AH B AH L; add AE D
+adorable AH D AO R AH B AH L; ages EY JH AH Z; angelo's AE N JH AH L OW Z; antique AE N T IY K
+assassination AH S AE S AH N EY SH AH N; attractions AH T R AE K SH AH N Z; aw AO; awful AO F AH L; awfully AO F AH L IY
+bet B EH T; big B IH G; biggest B IH G AH S T; bits B IH T S; book B UH K; boomers B UW M ER Z; boring B AO R IH NG
+brotherhood B R AH DH ER HH UH D; brutes B R UW T S; care K EH R; case K EY S; casinos K AH S IY N OW Z
+chairmen CH EH R M AH N; check CH EH K; civil S IH V AH L; collection K AH L EH K SH AH N; collectors K AH L EH K T ER Z
+comes K AH M Z; computational K AA M P Y UH T EY SH AH N AH L; copy K AA P IY; counts K AW N T S; culture K AH L CH ER
+days D EY Z; embassy EH M B AH S IY; entertain EH N T ER T EY N; entertained EH N T ER T EY N D
+especially AH S P EH SH AH L IY; even IY V AH N; exact IH G Z AE K T; explosive IH K S P L OW S IH V
+fabulous F AE B Y AH L AH S; fact F AE K T; families F AE M AH L IY Z; far F AA R; favorite F EY V R AH T
+favorites F EY V R AH T S; finest F AY N AH S T; fully F UH L IY; giddy G IH D IY; gift G IH F T; girl G ER L
+girls G ER L Z; glad G L AE D; globes G L OW B Z; glove G L AH V; gomorrah G AH M AO R AH; goose G UW S
+guests G EH S T S; guns G AH N Z; handedly HH AE N D AH D L IY; having HH AE V IH NG; he's HH IY Z; hello HH AH L OW
+hotel HH OW T EH L; hours AW ER Z; house HH AW S; house's HH AW S AH Z; i've AY V; ii T UW; inside IH N S AY D
+jane JH EY N; keep K IY P; kept K EH P T; kimball's K IH M B AH L Z; kiss K IH S; lady L EY D IY; lady's L EY D IY Z
+lately L EY T L IY; launcher L AO N CH ER; least L IY S T; lights L AY T S; line L AY N; live L IH V; locked L AA K T
+lot L AA T; lots L AA T S; lucky L AH K IY; luxe L AH K S; mad M AE D; many M EH N IY; mark M AA R K
+market M AA R K AH T; martyrs M AA R T ER Z; matrix M EY T R IH K S; maximum M AE K S AH M AH M; may M EY
+memorabilia M EH M ER AH B IY L Y AH; messy M EH S IY; michael M AY K AH L; misadventures M IH S AH D V EH N CH ER Z
+missing M IH S IH NG; money M AH N IY; most M OW S T; moved M UW V D; mr M IH S T ER; nasty N AE S T IY
+ncr EH N S IY AA R; neon N IY AA N; neuro N UH R OW; nobody N OW B AA D IY; notice N OW D AH S; omertas OW M EH R T AH Z
+ooh UW; open OW P AH N; particulars P ER T IH K Y AH L ER Z; pdq P IY D IY K Y UW; peachy P IY CH IY
+perhaps P ER HH AE P S; personal P ER S AH N AH L; pleased P L IY Z D; politicians P AA L AH T IH SH AH N Z
+president P R EH Z AH D AH N T; pretend P R IY T EH N D; pry P R AY; public P AH B L IH K; punch P AH N CH
+reclaimed R IY K L EY M D; resort R IH Z AO R T; rest R EH S T; reward R IH W AO R D; robot R OW B AA T
+robotic R OW B AA D IH K; rocket R AA K AH T; schoolboy S K UW L B OY; securitrons S AH K Y UH R AH T R AA N Z
+sent S EH N T; shooting SH UW D IH NG; shop SH AA P; should SH UH D; shouldn't SH UH D AH N T; sign S AY N
+signs S AY N Z; silly S IH L IY; single S IH NG G AH L; smartest S M AA R T AH S T; snow S N OW
+society S AH S AY AH T IY; software S AO F T W EH R; sophisticated S AH F IH S T AH K EY D AH D; special S P EH SH AH L
+steel S T IY L; stopped S T AA P T; suddenly S AH D AH N L IY; sugar SH UH G ER; surely SH UH R L IY; sweet S W IY T
+taken T EY K AH N; tec T EH K; there's DH EH R Z; these DH IY Z; things TH IH NG Z; three TH R IY; tight T AY T
+tingly T IH NG G L IY; tops T AA P S; tribals T R AY B AH L Z; tribes T R AY B Z; ultra AH L T R AH
+upgraded AH P G R EY D AH D; used Y UW Z D; utmost AH T M OW S T; vault V AO L T; wasteland W EY S T L AE N D
+we've W IY V; weapons W EH P AH N Z; went W EH N T; weren't W ER AH N T; white W AY T; why'd W AY D
+wonderful W AH N D ER F AH L; wonderland W AH N D ER L AE N D; world's W ER L D Z

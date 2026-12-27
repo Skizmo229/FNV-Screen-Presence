@@ -1,0 +1,50 @@
+; SPDX-License-Identifier: GPL-3.0-or-later
+; Copyright (C) 2026 Screen Presence contributors
+;
+; Poll.gek: runs every frame, in the game and in menus. As soon as ScreenPresenceFilming\live\<next number>.txt is
+; there, it runs it and goes on to the next number.
+;
+; JIP LN keeps a script it has read under the name of its file, so each number is used only once while the game is
+; running. A script that doesn't compile is not kept: it is tried again until a right one is in its place.
+;
+; Every sixth frame it writes how the game is into ScreenPresenceFilming\state.txt. game_link.py (GameState) reads the
+; numbers in this order. (The line that does it is long, because a line of a script can't be broken.)
+
+string_var sPath
+int iNext
+int iRan
+int iLook
+int iMenu
+int iMain
+float fDone
+float fLoads
+float fNow
+float fX
+float fY
+float fZ
+
+Begin Function {}
+	iNext = AuxVarGetFlt "*_SPTNext" 0 PlayerRef
+	let sPath := sv_Construct "ScreenPresenceFilming\live\%g.txt" iNext
+	iRan = PlayerRef.RunBatchScript (sPath)
+	sv_Destruct sPath
+	if iRan
+		iNext = iNext + 1
+		AuxVarSetFlt "*_SPTNext" iNext 0 PlayerRef
+	endif
+	iLook = AuxVarGetFlt "*_SPTLook" 0 PlayerRef
+	iLook = iLook + 1
+	if iLook >= 6 || iRan
+		iLook = 0
+		iMenu = MenuMode
+		iMain = MenuMode 1013
+		fDone = AuxVarGetFlt "*_SPTDone" 0 PlayerRef
+		fLoads = AuxVarGetFlt "*_SPTLoads" 0 PlayerRef
+		fNow = GetSessionTime
+		fX = PlayerRef.GetPos X
+		fY = PlayerRef.GetPos Y
+		fZ = PlayerRef.GetPos Z
+		WriteStringToFile "ScreenPresenceFilming\state.txt" 0 "state %g %g %g %g %g %.3f %.1f %.1f %.1f end" iNext fDone iMenu iMain fLoads fNow fX fY fZ
+	endif
+	AuxVarSetFlt "*_SPTLook" iLook 0 PlayerRef
+End

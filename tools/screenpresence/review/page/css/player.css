@@ -1,0 +1,107 @@
+/* SPDX-License-Identifier: GPL-3.0-or-later */
+/* Copyright (C) 2026 Screen Presence contributors */
+/* The film: one, or two versions side by side; the lane under it, and its buttons. */
+
+.stage {
+    position: relative;
+    aspect-ratio: var(--picture-ratio, 1);
+    border-radius: 8px;
+    background: #2a2621;
+    overflow: hidden;
+    cursor: pointer;
+}
+.stage video { position: absolute; inset: 0; width: 100%; height: 100% }
+.stage .half { display: none }
+
+.start {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    width: 84px;
+    height: 84px;
+    margin: auto;
+    border: 0;
+    border-radius: 50%;
+    background: var(--head);
+    color: var(--on-head);
+}
+.start svg { width: 34px; height: 34px; margin-left: 5px }
+
+/* Two versions: the film has both beside each other, and each canvas shows its half */
+.pair .stage { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; aspect-ratio: auto; background: none }
+.pair .stage video { width: 2px; height: 2px; opacity: 0; pointer-events: none }
+.pair .stage .half {
+    display: block;
+    position: relative;
+    aspect-ratio: var(--picture-ratio, 1);
+    margin: 0;
+    border-radius: 8px;
+    background: #2a2621;
+    overflow: hidden;
+}
+.half canvas { position: absolute; inset: 0; width: 100%; height: 100% }
+.half figcaption {
+    position: absolute;
+    left: 8px;
+    top: 8px;
+    border-radius: 5px;
+    background: var(--head);
+    color: var(--on-head);
+    padding: 2px 10px;
+    font-size: 15px;
+    font-weight: 600;
+}
+.half.current figcaption { background: var(--accent); color: var(--on-accent) }
+.one:not(.pair) .for-pairs { display: none }
+.pair #large { display: none }       /* they have all of the width */
+
+.lane {
+    position: relative;
+    height: 52px;
+    margin-top: 8px;
+    border-radius: 6px;
+    background: var(--sunk);
+    overflow: hidden;
+    cursor: pointer;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+}
+.lane:not(:has(.gesture, .change)) { height: 31px }
+.lane .mood {
+    position: absolute;
+    top: 0;
+    height: 29px;
+    border-left: 2px solid var(--ground);
+    background: var(--sunk);
+    padding: 3px 0 0 7px;
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    overflow: hidden;
+}
+.lane .mood.now { background: var(--accent); color: var(--on-accent) }
+.lane .gesture {
+    position: absolute;
+    bottom: 1px;
+    padding-left: 7px;
+    font-size: 13px;
+    white-space: nowrap;
+    pointer-events: none;
+}
+.lane .change { position: absolute; bottom: 0; height: 20px; background: var(--accent); opacity: .55 }
+.lane .change.now { opacity: 1 }
+.lane .head {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 3px;
+    margin-left: -1px;
+    background: var(--ink);
+    pointer-events: none;
+}
+
+.buttons { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 8px }
+.time { margin-left: auto; color: var(--soft); font-size: 14px; font-variant-numeric: tabular-nums }

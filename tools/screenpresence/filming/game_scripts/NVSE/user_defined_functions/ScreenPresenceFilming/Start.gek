@@ -1,0 +1,46 @@
+; SPDX-License-Identifier: GPL-3.0-or-later
+; Copyright (C) 2026 Screen Presence contributors
+;
+; Start.gek: gr_ScreenPresenceFilming.txt calls this once each time the game is started. From then on the game does
+; what the filming (tools/screenpresence/filming/game_link.py) asks for:
+;
+;     Poll.gek    runs the next numbered script from ScreenPresenceFilming\live in the game's folder
+;     Glide.gek   moves the camera from one place to another
+;     Track.gek   moves it along a way instead, if the shot has one
+;
+; What these scripts and the filming have to tell each other is kept in JIP LN's auxiliary variables on the player. A
+; name that begins with "*_" is temporary: it never gets into a save, and it stays when one is loaded. script_lines.py
+; has the same names.
+;
+;     *_SPTNext    the number of the script that is waited for
+;     *_SPTDone    the number of the last one that has been carried out (each script sets it itself)
+;     *_SPTLoads   how many saves have been loaded
+;     *_SPTLook    counts the frames until state.txt is written again
+;     *_SPTOn      1: the camera is ours
+;     *_SPTA, B    where the camera starts and ends: x, y, z of the feet, pitch, heading, field of view
+;     *_SPTLen     how many seconds it takes from A to B; 0: it stays at A
+;     *_SPTT       how long it has been moving
+;     *_SPTTclT    when the player was last freed from collision
+;     *_SPTKeys, *_SPTK0 to 5, *_SPTStep, *_SPTFoot...    a way and its footsteps, see Track.gek
+
+ref rPoll
+ref rGlide
+ref rTrack
+
+Begin Function {}
+	AuxVarSetFlt "*_SPTNext" 1 0 PlayerRef
+	AuxVarSetFlt "*_SPTDone" 0 0 PlayerRef
+	AuxVarSetFlt "*_SPTLoads" 0 0 PlayerRef
+	AuxVarSetFlt "*_SPTLook" 0 0 PlayerRef
+	AuxVarSetFlt "*_SPTOn" 0 0 PlayerRef
+	AuxVarSetFlt "*_SPTLen" 0 0 PlayerRef
+	AuxVarSetFlt "*_SPTKeys" 0 0 PlayerRef
+	AuxVarSetFlt "*_SPTTclT" 0 0 PlayerRef
+	rPoll = CompileScript "ScreenPresenceFilming\Poll.gek"
+	rGlide = CompileScript "ScreenPresenceFilming\Glide.gek"
+	SetGameMainLoopCallback rPoll 1 1 3
+	SetGameMainLoopCallback rGlide 1 1 1
+	rTrack = CompileScript "ScreenPresenceFilming\Track.gek"
+	SetGameMainLoopCallback rTrack 1 1 1
+	WriteStringToFile "ScreenPresenceFilming\state.txt" 0 "started"
+End

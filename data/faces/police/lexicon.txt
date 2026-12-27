@@ -1,0 +1,106 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Screen Presence contributors
+#
+# How the words of the police Securitron's lines are said that neither Victor's nor Jane's list has,
+# in ARPAbet, as the CMU Pronouncing Dictionary writes it. Entries are separated by semicolons, in alphabetical order.
+# Read by screenpresence.lips, which finds out when each sound is spoken.
+
+21's T W EH N T IY W AH N Z; aaron EH R AH N; acceptable AE K S EH P T AH B AH L
+accommodation AH K AA M AH D EY SH AH N; accomodations AH K AA M AH D EY SH AH N Z
+accompanying AH K AH M P AH N IY IH NG; acquaintance AH K W EY N T AH N S; action AE K SH AH N
+activity AE K T IH V AH T IY; actually AE K CH UW AH L IY; admission AH D M IH SH AH N; advised AH D V AY Z D
+afraid AH F R EY D; airport EH R P AO R T; alarmed AH L AA R M D; alert AH L ER T; alive AH L AY V; allow AH L AW
+alternative AO L T ER N AH T IH V; analyzing AE N AH L AY Z IH NG; another AH N AH DH ER; anti AE N T IY
+appreciates AH P R IY SH IY EY T S; apprehend AE P R IH HH EH N D; area EH R IY AH; aren't AA R AH N T
+arrangement ER EY N JH M AH N T; arrest ER EH S T; arrive ER AY V; assassins AH S AE S AH N Z; assault AH S AO L T
+assaulting AH S AO L T IH NG; assured AH SH UH R D; attack AH T AE K; attempt AH T EH M P T
+attempting AH T EH M P T IH NG; authorized AO TH ER AY Z D; available AH V EY L AH B AH L; awaits AH W EY T S
+balance B AE L AH N S; bathe B EY DH; bathhouse B AE TH HH AW S; because B IH K AO Z; become B IH K AH M; beds B EH D Z
+behavior B IH HH EY V Y ER; being B IY IH NG; belong B IH L AO NG; belongings B IH L AO NG IH NG Z; better B EH D ER
+blight B L AY T; bodies B AA D IY Z; bother B AA DH ER; bottom B AA D AH M; bra B R AA; building B IH L D IH NG
+business B IH Z N AH S; caesar K AY Z AA R; california K AE L AH F AO R N Y AH; canceling K AE N S AH L IH NG
+capable K EY P AH B AH L; capital K AE P AH D AH L; caps K AE P S; celebrate S EH L AH B R EY T; ceo S IY IY OW
+chasing CH EY S IH NG; child CH AY L D; chilly CH IH L IY; citizen S IH T AH Z AH N; citizens S IH T AH Z AH N Z
+citizenship S IH T AH Z AH N SH IH P; civic S IH V IH K; clothes K L OW DH Z; cold K OW L D; collar K AA L ER
+combat K AA M B AE T; coming K AH M IH NG; concrete K AA N K R IY T; confirmed K AH N F ER M D
+consider K AH N S IH D ER; considering K AH N S IH D ER IH NG; consult K AH N S AH L T
+continuing K AH N T IH N Y UW IH NG; control K AH N T R OW L; cooperation K OW AA P ER EY SH AH N
+coordinates K OW AO R D AH N AH T S; cowardly K AW ER D L IY; cream K R IY M; credit K R EH D AH T; creep K R IY P
+crime K R AY M; criminal K R IH M AH N AH L; dam D AE M; data D EY D AH; date D EY T; dawdle D AO D AH L
+dawning D AO N IH NG; death D EH TH; deceased D IH S IY S T; decided D IH S AY D AH D; deploying D IH P L OY IH NG
+destroyed D IH S T R OY D; destruction D IH S T R AH K SH AH N; detected D IH T EH K T AH D
+determined D IH T ER M AH N D; died D AY D; directed D ER EH K T AH D; disabled D IH S EY B AH L D
+discouraged D IH S K ER IH JH D; dish D IH SH; disobedience D IH S AH B IY D IY AH N S; disperse D IH S P ER S
+displacing D IH S P L EY S IH NG; disturbance D IH S T ER B AH N S; does D AH Z; doggie D AO G IY; done D AH N
+drown D R AW N; duty D UW T IY; elevated EH L AH V EY T AH D; emotions IH M OW SH AH N Z
+encouragement EH N K ER IH JH M AH N T; engaged EH N G EY JH D; engagement EH N G EY JH M AH N T
+engaging EH N G EY JH IH NG; ensure EH N SH UH R; enter EH N T ER; entered EH N T ER D; entering EH N T ER IH NG
+entry EH N T R IY; escort EH S K AO R T; every EH V R IY; evil IY V AH L; excited IH K S AY T AH D
+excuse IH K S K Y UW Z; exit EH G Z AH T; experience IH K S P IH R IY AH N S; exterminate IH K S T ER M AH N EY T
+extermination IH K S T ER M AH N EY SH AH N; extra EH K S T R AH; facility F AH S IH L AH T IY; feeling F IY L IH NG
+file F AY L; finger F IH NG G ER; fired F AY ER D; firing F AY R IH NG; fixing F IH K S IH NG; flume F L UW M
+force F AO R S; fountain F AW N T AH N; fountains F AW N T AH N Z; free F R IY; freeside F R IY S AY D
+functions F AH NG K SH AH N Z; further F ER DH ER; future F Y UW CH ER; gain G EY N; gal G AE L; gate G EY T
+gather G AE DH ER; general JH EH N ER AH L; give G IH V; gone G AO N; goodbye G UH D B AY; gravy G R EY V IY
+greetings G R IY T IH NG Z; grenade G R AH N EY D; grenades G R AH N EY D Z; grieving G R IY V IH NG; guilt G IH L T
+gunderson G AH N D ER S AH N; guy G AY; halting HH AO L T IH NG; hands HH AE N D Z; harder HH AA R D ER
+haven't HH AE V AH N T; hazard HH AE Z ER D; he'll HH IY L; health HH EH L TH; heavily HH EH V AH L IY; held HH EH L D
+her HH ER; homicide HH AA M AH S AY D; homicides HH AA M AH S AY D Z; honcho HH AA N CH OW; hoover HH UW V ER
+hope HH OW P; hopes HH OW P S; hoping HH OW P IH NG; human HH Y UW M AH N; hurt HH ER T; idea AY D IY AH
+illness IH L N AH S; immediately IH M IY D IY AH T L IY; imminent IH M AH N AH N T; important IH M P AO R T AH N T
+incident IH N S AH D AH N T; indicate IH N D AH K EY T; indulge IH N D AH L JH; inform IH N F AO R M
+initiated IH N IH SH IY EY T AH D; innocent IH N AH S AH N T; install IH N S T AO L
+interpreting IH N T ER P R AH T IH NG; intervention IH N T ER V EH N SH AH N; introduce IH N T R AH D UW S
+involving IH N V AA L V IH NG; isn't IH Z AH N T; itching IH CH IH NG; item AY T AH M; its IH T S
+justice JH AH S T AH S; kimball K IH M B AH L; kind K AY N D; knowing N OW IH NG; known N OW N; knows N OW Z
+ladies L EY D IY Z; larceny L AA R S AH N IY; law L AO; laws L AO Z; leave L IY V; less L EH S; lesson L EH S AH N
+level L EH V AH L; limits L IH M AH T S; lodging L AA JH IH NG; loitering L OY T ER IH NG; longer L AO NG G ER
+lost L AO S T; lounges L AW N JH AH Z; madam M AE D AH M; manager M AE N IH JH ER; matching M AE CH IH NG
+mccarran M AH K EH R AH N; men M EH N; mental M EH N T AH L; message M EH S AH JH; metal M EH T AH L
+minimum M IH N AH M AH M; mitchell M IH CH AH L; monorail M AA N AH R EY L; moral M AO R AH L; much M AH CH
+murder M ER D ER; murderer M ER D ER ER; must M AH S T; myself M AY S EH L F; near N IH R; nearest N IH R AH S T
+needed N IY D AH D; nervous N ER V AH S; non N AA N; noted N OW T AH D; obedience OW B IY D IY AH N S; obey OW B EY
+obitiuaries OW B IH CH UW EH R IY Z; obituaries OW B IH CH UW EH R IY Z; observe AH B Z ER V; offers AO F ER Z
+officer AO F AH S ER; officers AO F AH S ER Z; official AH F IH SH AH L; ol OW L; operations AA P ER EY SH AH N Z
+ours AW ER Z; over OW V ER; own OW N; partner P AA R T N ER; pass P AE S; passport P AE S P AO R T; patrol P AH T R OW L
+patronize P EY T R AH N AY Z; penny P EH N IY; permanent P ER M AH N AH N T; permitted P ER M IH T AH D
+perpetrated P ER P AH T R EY T AH D; perpetrator P ER P AH T R EY T ER; persons P ER S AH N Z; piece P IY S
+please P L IY Z; pleasure P L EH ZH ER; point P OY N T; policies P AA L AH S IY Z; possible P AA S AH B AH L
+potential P AH T EH N SH AH L; power P AW ER; practice P R AE K T AH S; predecessor's P R EH D AH S EH S ER Z
+present P R EH Z AH N T; prevent P R IH V EH N T; previous P R IY V IY AH S; private P R AY V AH T
+proceed P R AH S IY D; proceeding P R AH S IY D IH NG; processing P R AA S EH S IH NG
+professional P R AH F EH SH AH N AH L; progress P R AA G R EH S; proof P R UW F; proprietor P R AH P R AY AH T ER
+protect P R AH T EH K T; proximity P R AA K S IH M AH T IY; punished P AH N IH SH T; punishment P AH N IH SH M AH N T
+purchased P ER CH AH S T; purview P ER V Y UW; quickly K W IH K L IY; reacquire R IY AH K W AY ER
+reacquired R IY AH K W AY ER D; reason R IY Z AH N; recent R IY S AH N T; recently R IY S AH N T L IY
+records R EH K ER D Z; relocating R IY L OW K EY T IH NG; remain R IH M EY N; remove R IH M UW V; report R IH P AO R T
+reporting R IH P AO R T IH NG; republic R IH P AH B L IH K; reputable R EH P Y AH T AH B AH L
+reputation R EH P Y AH T EY SH AH N; requested R IH K W EH S T AH D; required R IY K W AY ER D
+requirement R IH K W AY ER M AH N T; requires R IY K W AY ER Z; resolved R IY Z AA L V D; response R IH S P AA N S
+responsibly R IH S P AA N S AH B L IY; restricted R IY S T R IH K T AH D; rests R EH S T S; returning R IH T ER N IH NG
+robots R OW B AA T S; room R UW M; roulette R UW L EH T; rules R UW L Z; safe S EY F; sapients S EY P IY AH N T S
+scuffles S K AH F AH L Z; search S ER CH; searching S ER CH IH NG; secret S IY K R AH T; secure S IH K Y UH R
+seemed S IY M D; select S AH L EH K T; self S EH L F; sense S EH N S; serious S IH R IY AH S; serve S ER V
+service S ER V AH S; servicing S ER V AH S IH NG; shame SH EY M; shaped SH EY P T; shortcuts SH AO R T K AH T S
+shot SH AA T; shucks SH AH K S; sir S ER; sixth S IH K S TH; slash S L AE SH; sleep S L IY P; snap S N AE P
+snubbing S N AH B IH NG; soldier S OW L JH ER; sole S OW L; someone S AH M W AH N; sorrow S AA R OW; sorrows S AA R OW Z
+sounder S AW N D ER; source S AO R S; sovereignty S AA V R AH N T IY; speech S P IY CH; spinner S P IH N ER
+spirit S P IH R AH T; stand S T AE N D; state S T EY T; strip S T R IH P; struck S T R AH K; struggles S T R AH G AH L Z
+stuck S T AH K; submit S AH B M IH T; subroutine S AH B R UW T IY N; successful S AH K S EH S F AH L; such S AH CH
+sufficient S AH F IH SH AH N T; surface S ER F AH S; survived S ER V AY V D; suspended S AH S P EH N D AH D
+suspending S AH S P EH N D IH NG; suspicious S AH S P IH SH AH S; swift S W IH F T; target T AA R G AH T
+targeting T AA R G AH T IH NG; taught T AO T; ted T EH D; thanks TH AE NG K S; theft TH EH F T; threat TH R EH T
+thrown TH R OW N; today T AH D EY; tolerated T AA L ER EY T AH D; tough T AH F; tower T AW ER; trade T R EY D
+transferred T R AE N S F ER D; transfers T R AE N S F ER Z; transit T R AE N Z AH T
+transmitting T R AE N Z M IH T IH NG; trespassers T R EH S P AE S ER Z; tresspassers T R EH S P AE S ER Z
+trick T R IH K; tripping T R IH P IH NG; trivet T R IH V AH T; true T R UW; tussles T AH S AH L Z; uh AH
+unable AH N EY B AH L; unacceptable AH N AH K S EH P T AH B AH L; unauthorized AH N AO TH ER AY Z D
+unconfirmed AH N K AH N F ER M D; under AH N D ER; unfortunate AH N F AO R CH AH N AH T; uniform Y UW N AH F AO R M
+unit Y UW N AH T; upon AH P AA N; vacate V EY K EY T; value V AE L Y UW; vaporization V EY P ER AH Z EY SH AH N
+vegas's V EY G AH S AH Z; venom V EH N AH M; vicinity V AH S IH N AH T IY; victimless V IH K T AH M L AH S
+vigilant V IH JH AH L AH N T; violence V AY AH L AH N S; vip V IY AY P IY; virtue V ER CH UW; virtuous V ER CH UW AH S
+visiting V IH Z AH T IH NG; visitors V IH Z AH T ER Z; voluntarily V AA L AH N T EH R AH L IY; wagon W AE G AH N
+warned W AO R N D; watching W AA CH IH NG; watson W AA T S AH N; ways W EY Z; we'll W IY L; weapon W EH P AH N
+wearing W EH R IH NG; welcome W EH L K AH M; who HH UW; who's HH UW Z; wishes W IH SH AH Z; woman W UH M AH N
+women W IH M AH N; wonder W AH N D ER; words W ER D Z; woudn't W UH D AH N T; wounded W UW N D AH D; yet Y EH T
+yours Y UH R Z; yourselves Y ER S EH L V Z

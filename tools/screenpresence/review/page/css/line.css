@@ -1,0 +1,106 @@
+/* SPDX-License-Identifier: GPL-3.0-or-later */
+/* Copyright (C) 2026 Screen Presence contributors */
+/* Everything about the line but its film: its words, the verdict, the note, and what can be asked for. */
+
+/* In a window that is wide enough, the words and the note are beside the film. What can be asked for is below them, or
+   below the film if that is wide and not high */
+.one { display: grid; gap: 14px 22px; align-content: start }
+@media (min-width: 640px) {
+    .one:not(.large, .pair) { grid-template: "seen said" auto "seen wishes" 1fr / minmax(0, 1fr) minmax(0, 1fr) }
+    .one.wide-picture:not(.large, .pair) {
+        grid-template: "seen said" auto "wishes said" 1fr / minmax(0, 3fr) minmax(0, 2fr);
+    }
+    .one:not(.large, .pair) .seen { grid-area: seen }
+    .one:not(.large, .pair) .said { grid-area: said }
+    .one:not(.large, .pair) .wishes { grid-area: wishes }
+}
+@media (max-width: 639px) {
+    #large { display: none }        /* it is as large as it can be */
+}
+.pair .seen { width: 100%; max-width: 900px; justify-self: center }
+
+.said { display: flex; flex-direction: column; gap: 12px }
+.cue { margin: 0; color: var(--soft) }
+.cue strong { margin-right: 8px; color: var(--ink); font-weight: 600 }
+
+.words {
+    margin: 0;
+    font: 600 25px/1.3 var(--slab);
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: pan-y;        /* a finger that goes up or down scrolls, one that goes across selects */
+}
+.words.long { font-size: 21px }
+.words span { border-radius: 3px; margin: 0 -2px; padding: 0 2px; cursor: pointer }
+.words span:hover { background: var(--sunk) }
+.words span.changed { text-decoration: underline 3px var(--accent); text-underline-offset: 4px }
+.words span.now { background: var(--accent); color: var(--on-accent) }
+.words span.selected { background: var(--ink); color: var(--ground) }
+.words span.selected:has(+ .selected) { box-shadow: 4px 0 var(--ink) }
+.words span.selected.now { background: linear-gradient(var(--accent) 0 0) bottom / 100% 4px no-repeat var(--ink) }
+@media (max-width: 639px) {
+    .words { font-size: 22px }
+}
+
+.answer { margin: 0; border-radius: 6px; background: var(--panel); padding: 9px 12px; font-size: 15px }
+.remarks { margin: 0; padding: 0; list-style: none; font-size: 15px }
+.remake { margin: 0; color: var(--soft); font-size: 14px }
+
+.verdicts { display: flex; flex-wrap: wrap; gap: 6px }
+.verdicts button {
+    --tone: var(--flaw);
+    flex: 1 1 auto;
+    min-height: 46px;
+    border: 2px solid var(--tone);
+    border-radius: 6px;
+    background: var(--panel);
+    color: var(--tone);
+    padding: 6px 10px;
+    font-weight: 600;
+}
+.verdicts .good { --tone: var(--right) }
+.verdicts .fix { --tone: var(--fix) }
+.verdicts button[aria-checked=true] { background: var(--tone); color: var(--panel) }
+
+.earlier { font-size: 15px }
+.earlier summary { min-height: 32px; color: var(--soft); cursor: pointer }
+.earlier p { margin: 4px 0 8px; white-space: pre-wrap; overflow-wrap: anywhere }
+
+.wishes p { margin: 0 0 6px; font-weight: 600; font-size: 15px }
+.wishes p span { color: var(--soft); font-weight: 400 }
+.wishes .flaws { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 10px }
+.wishes .flaws:empty { display: none }
+.wishes .flaws button { border-style: dashed }
+.wishes .moods { display: flex; flex-wrap: wrap; gap: 5px }
+.wishes button {
+    min-height: 36px;
+    border: 1px solid var(--edge);
+    border-radius: 6px;
+    background: none;
+    padding: 4px 9px;
+    font-size: 14px;
+}
+.wishes button:hover { border-color: var(--ink) }
+
+/* With faces, the moods are a grid of small pictures */
+.wishes .moods.faces { display: grid; grid-template-columns: repeat(auto-fill, minmax(74px, 1fr)); gap: 6px }
+.wishes .faces button {
+    display: block;
+    border: 2px solid transparent;
+    background: var(--panel);
+    padding: 0;
+    font-weight: 500;
+    line-height: 24px;
+    overflow: hidden;
+}
+.wishes .faces i {
+    display: block;
+    aspect-ratio: 1;
+    background: var(--sunk) var(--mood-faces) 0 0 / auto 100% no-repeat;
+}
+.wishes .faces button.now { background: var(--accent); color: var(--on-accent); border-color: var(--accent) }
+.wishes button[aria-pressed=true], .wishes .faces button[aria-pressed=true] {
+    background: var(--ink);
+    color: var(--ground);
+    border-color: var(--ink);
+}

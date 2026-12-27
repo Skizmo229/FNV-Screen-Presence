@@ -1,0 +1,20 @@
+prid 1164FA
+enable
+moveto 17B673
+set VMQYesManSupport.iYesManLoc to 0
+set VMQYesMan01.YesManL38 to 0
+set VMQYesMan01.bUploaded to 0
+set VMQTops.YesManJustKilled to 0
+set VMQTops.showchip to 0
+set VMQTops.AskedAboutPlan to 0
+set VStoryEventBennyFled to 0
+set VStoryEventBennyKilledCasino to 0
+set VStoryEventBennyKilledFort to 0
+set VStoryEventMrHouseNeutralized to 0
+set VStoryEventSecuritronsFort to 0
+set VStoryEventBoomers to 1
+set VStoryEventKhans to 3
+set VStoryEventBoS to 1
+set VStoryEventRacket to 2
+set VMS18.bSupportingCaesar to 1
+player.moveto 17B673 113 -65 0

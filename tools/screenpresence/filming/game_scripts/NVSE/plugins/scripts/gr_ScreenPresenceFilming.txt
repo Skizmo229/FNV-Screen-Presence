@@ -1,0 +1,10 @@
+; SPDX-License-Identifier: GPL-3.0-or-later
+; Copyright (C) 2026 Screen Presence contributors
+;
+; JIP LN's script runner runs this once each time the game is started (gr_). It belongs to the helper mod with which
+; Screen Presence is filmed (tools/screenpresence/filming), and is never part of Screen Presence itself.
+if eval GetPluginVersion "JohnnyGuitarNVSE" < 1
+	PrintC "Screen Presence Filming: needs JohnnyGuitar NVSE"
+	return
+endif
+Call (CompileScript "ScreenPresenceFilming\Start.gek")
