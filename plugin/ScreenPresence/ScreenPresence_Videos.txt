@@ -1,0 +1,5 @@
+Mr. House's videos for the mod Screen Presence are in the folder ScreenPresence, beside NVSE. The mod itself is a
+download of its own; without it, the videos do nothing.
+
+This file does nothing either. It is here because mod managers look for a folder that they know, like NVSE, and would
+say that the videos aren't a mod.

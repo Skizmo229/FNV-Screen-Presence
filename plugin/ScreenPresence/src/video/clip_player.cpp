@@ -22,11 +22,14 @@ namespace
 	constexpr double kNearlyFinishedSeconds = 0.3;
 	constexpr double kNearlyFinishedBeforeRestSeconds = 0.1;
 
+	// A clip goes on for at most this long after its voice. (Those from Hoover Dam: 0.2 to 0.75 s.)
+	constexpr double kClipGoesOnSeconds = 0.75;
+
 	// A voice that starts this much before its time is worth hurrying for.
 	constexpr MediaTime kMuchSooner = FromMilliseconds(40);
 
-	// If the next line begins with his eyes shut, nothing of it is seen before its voice starts. So the last one plays
-	// on for this long before he sets off: it has to close his mouth itself.
+	// If the next line begins with his eyes shut, the last one plays on for this long before he sets off, and closes his
+	// mouth itself.
 	constexpr MediaTime kMouthCloses = FromMilliseconds(130);
 
 	// Usually a cut comes PlayerTuning::cutLeadMs before the voice. If the line begins with his eyes shut, he isn't to
@@ -37,6 +40,9 @@ namespace
 
 	// So long a glitch that has begun waits for the voice, at most, before the cut comes.
 	constexpr MediaTime kLongestGlitchBeforeCut = FromMilliseconds(450);
+
+	// So far into a line it is looked how fast he moves at its beginning.
+	constexpr MediaTime kLookAhead = FromMilliseconds(120);
 
 	constexpr double kShortestWaySeconds = 0.05;  // so that no speed is infinite
 }
@@ -64,9 +70,8 @@ void ClipPlayer::Cue(const std::wstring& clip, MediaTime now)
 	Arrival& arrival = next->arrival;
 	arrival.blendMs = tuning.lineBlendMs;
 	arrival.voiceAt = leadMs ? now + FromMilliseconds(leadMs) : 0;
-	arrival.look = eyesShut && !context.cutOff ? Arrival::Look::kAtVoice :
-	               context.hasSpoken           ? Arrival::Look::kSoon :
-	                                             Arrival::Look::kWithMovement;
+	arrival.look = context.hasSpoken ? Arrival::Look::kSoon : Arrival::Look::kWithMovement;
+	arrival.eyesWait = eyesShut && !context.cutOff;
 
 	// If it isn't known when the voice starts, that first picture is held until then. With shut eyes he would look
 	// asleep: he stays as he is. Not within a speech, where that picture is just what follows.
@@ -80,8 +85,8 @@ void ClipPlayer::Cue(const std::wstring& clip, MediaTime now)
 		return;
 	if (context.cutOff || glitch_.AwaitsCut())
 		JumpToNext(now);
-	else  // is there time enough for the way? No question within a speech: that is one piece of footage
-		weighing_ = !(context.hasSpoken && context.sameSpeech);
+	else  // he was waiting: is there time enough for the way? When he goes on talking by himself, he always moves.
+		weighing_ = !context.hasSpoken;
 }
 
 ClipPlayer::Context ClipPlayer::ContextOf(const std::wstring& line, MediaTime now) const
@@ -92,10 +97,7 @@ ClipPlayer::Context ClipPlayer::ContextOf(const std::wstring& line, MediaTime no
 		return context;
 	context.sameSpeech = library_.LineAfter(current->name) == line;
 	context.hasSpoken = !current->Held();
-	if (context.hasSpoken && library_.VoiceSeconds(current->name) > 0)
-		context.cutOff = HasWordsLeft(*current, now, kNearlyFinishedSeconds);
-	else if (context.hasSpoken)  // how long his voice is isn't known: until the video ends
-		context.cutOff = !current->decoder.Finished();
+	context.cutOff = context.hasSpoken && HasWordsLeft(*current, now, kNearlyFinishedSeconds);
 	return context;
 }
 
@@ -106,7 +108,7 @@ MediaTime ClipPlayer::WhenToSetOff(const Arrival& arrival, bool hasSpoken, Media
 		return 0;
 	if (!hasSpoken)
 		return arrival.voiceAt - FromMilliseconds(tuning.leadMs);
-	return arrival.look == Arrival::Look::kAtVoice ? now + kMouthCloses : 0;
+	return arrival.eyesWait ? now + kMouthCloses : 0;
 }
 
 void ClipPlayer::StartLine(const std::wstring& clip, MediaTime start)
@@ -115,6 +117,7 @@ void ClipPlayer::StartLine(const std::wstring& clip, MediaTime start)
 	if (current && current->Held() && current->name == clip)
 	{
 		current->start = start;
+		change_.ClipMoves(start);
 		Arrival& arrival = current->arrival;
 		if (arrival.voiceAt && start < arrival.voiceAt - kMuchSooner && change_.OnTheWay())
 			change_.Hurry(start, arrival);
@@ -328,7 +331,7 @@ void ClipPlayer::JumpToNext(MediaTime now)
 	next.cut = true;
 	next.arrival.blendMs = 0;
 	const MediaTime voiceAt = next.arrival.voiceAt;
-	const bool eyesShut = next.arrival.look == Arrival::Look::kAtVoice;
+	const bool eyesShut = next.arrival.eyesWait;
 	const OpenClip* const current = clips_.Current();
 	if (current && current->Loops() && voiceAt)
 	{
@@ -437,7 +440,10 @@ void ClipPlayer::ShowNext(MediaTime start)
 	holding_ = false;
 	OpenClip& clip = clips_.ShowNext();
 	clip.start = start;
-	change_.Expect(clip.arrival.blendMs);
+	VideoFrame later;
+	if (clip.arrival.blendMs && clip.IsLine() && clip.Held())
+		clip.decoder.PeekAt(kLookAhead, later);
+	change_.Expect(clip.arrival.blendMs, std::move(later));
 	Log("player: %s%s", Narrow(clip.name).c_str(), clip.Loops() ? " (looping)" : "");
 	if (clip.Loops())
 		return;
@@ -461,9 +467,18 @@ void ClipPlayer::OpenFollowing(const std::wstring& line)
 }
 
 // Whether the voice of a line that plays has more to say than this.
+double ClipPlayer::VoiceSeconds(const std::wstring& line) const
+{
+	const double known = library_.VoiceSeconds(line);
+	const OpenClip* const current = clips_.Current();
+	if (known > 0 || !current || current->name != line)
+		return known;
+	return std::max(0.0, ToSeconds(current->decoder.Length()) - kClipGoesOnSeconds);
+}
+
 bool ClipPlayer::HasWordsLeft(const OpenClip& line, MediaTime now, double toleranceSeconds) const
 {
-	const double voiceSeconds = library_.VoiceSeconds(line.name);
+	const double voiceSeconds = VoiceSeconds(line.name);
 	return voiceSeconds > 0 && now < line.start + FromSeconds(voiceSeconds - toleranceSeconds);
 }
 

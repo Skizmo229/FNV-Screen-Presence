@@ -9,6 +9,7 @@
 
 #include <algorithm>
 #include <cmath>
+#include <utility>
 
 namespace
 {
@@ -21,9 +22,14 @@ namespace
 	// How long the new clip takes to be seen.
 	constexpr MediaTime kSoonIntoRest = FromMilliseconds(300);
 	constexpr MediaTime kSoonIntoLine = FromMilliseconds(250);
-	constexpr MediaTime kEyesShutting = FromMilliseconds(150);     // when it begins with his eyes shut: they do that,
+	constexpr MediaTime kEyesShutting = FromMilliseconds(150);     // his eyes, if they wait: so long they take to shut,
 	constexpr MediaTime kEyesBeforeVoice = FromMilliseconds(130);  // beginning this long before the voice,
 	constexpr MediaTime kEyesNeed = FromMilliseconds(170);         // or if that is there already, so long after it
+
+	// If the clip begins with a movement of his head, he begins with it so long before, and the clip has caught up with
+	// him so long after. With the same time on both sides he is never faster than half as fast as the clip.
+	constexpr MediaTime kGetsAhead = FromMilliseconds(300);
+	constexpr MediaTime kIsCaughtUp = FromMilliseconds(300);
 
 	// A slow movement doesn't need a new picture every time.
 	constexpr float kLeastPixels = 0.3f;
@@ -32,16 +38,24 @@ namespace
 
 void Arrival::HurryTo(MediaTime voiceStart)
 {
-	voiceAt = voiceStart + (look == Look::kAtVoice ? kEyesNeed : 0);
+	voiceAt = voiceStart + (eyesWait ? kEyesNeed : 0);
+}
+
+void ClipChange::Expect(int blendMs, VideoFrame later)
+{
+	expectedMs_ = blendMs;
+	later_ = std::move(later);
 }
 
 void ClipChange::Begin(const PixelBuffer& from, const PixelBuffer& to, int width, int height, int blendMs)
 {
-	morph_.Begin(from, to, width, height);
+	morph_.Begin(from, to, width, height, std::move(later_.pixels));
 	expectedMs_ = 0;
 	running_ = true;
 	beganAt_ = 0;
 	cameFrom_ = 0;
+	mostAhead_ = 0;
+	clipMoves_ = false;
 	asked_ = Progress();
 	length_ = FromMilliseconds(blendMs);
 }
@@ -54,7 +68,10 @@ bool ClipChange::Update(MediaTime now, const Arrival& arrival, bool fresh, int w
 	else if (fresh && expectedMs_)
 		Begin(shown, newest, width, height, expectedMs_);
 	if (fresh)
+	{
 		expectedMs_ = 0;
+		newestAt_ = now;
+	}
 	if (!running_)
 	{
 		if (fresh)
@@ -66,7 +83,7 @@ bool ClipChange::Update(MediaTime now, const Arrival& arrival, bool fresh, int w
 		SetOff(now, arrival);
 	if (!beganAt_ || morph_.Busy())
 		return drawn;
-	if (now >= endAt_)
+	if (now >= endAt_ && !AheadAt(now))
 	{
 		shown = newest;
 		running_ = false;
@@ -76,7 +93,7 @@ bool ClipChange::Update(MediaTime now, const Arrival& arrival, bool fresh, int w
 	if (fresh || IsWorthDrawing(progress))
 	{
 		asked_ = progress;
-		morph_.Ask(newest, progress.way, progress.share);
+		morph_.Ask(newest, progress.way, progress.seen, progress.ahead);
 	}
 	return drawn;
 }
@@ -99,7 +116,40 @@ void ClipChange::SetOff(MediaTime now, const Arrival& arrival)
 	endAt_ = now + length_;
 	if (arrival.voiceAt)
 		endAt_ = std::max(endAt_, arrival.voiceAt + FromMilliseconds(tuning_.arrivalMs));
-	Log("player: moves %.0f pixels in %.0f ms", farthest, ToMilliseconds(endAt_ - now));
+	PlanAhead(now, arrival);
+	Log("player: moves %.0f pixels in %.0f ms, his head at most %.0f ahead", farthest, ToMilliseconds(endAt_ - now),
+	    mostAhead_ * morph_.MeanPixelsAfter());
+}
+
+// The clip will begin to move at once, at full speed. Before that he speeds up in its direction, and after it he falls
+// back until he is where the clip is. Both are parabolas, and he is as fast at the end of the one as at the beginning of
+// the other, together with the clip.
+void ClipChange::PlanAhead(MediaTime now, const Arrival& arrival)
+{
+	if (calm_ || clipMoves_ || !later_.time || arrival.voiceAt <= now)
+		return;
+	clipMovesAt_ = arrival.voiceAt;
+	getsAheadFor_ = std::min(kGetsAhead, arrival.voiceAt - now);
+	const double before = ToSeconds(getsAheadFor_);
+	const double after = ToSeconds(kIsCaughtUp);
+	mostAhead_ = static_cast<float>(before * after / (before + after) / 2 / ToSeconds(later_.time));
+}
+
+float ClipChange::AheadAt(MediaTime now) const
+{
+	if (!mostAhead_)
+		return 0;
+	const double away = static_cast<double>(now - clipMovesAt_) /
+	                    static_cast<double>(now < clipMovesAt_ ? -getsAheadFor_ : kIsCaughtUp);
+	const double left = now >= clipMovesAt_ && !clipMoves_ ? 1 : std::max(0.0, 1 - away);
+	return mostAhead_ * static_cast<float>(left * left);
+}
+
+void ClipChange::ClipMoves(MediaTime now)
+{
+	mostAhead_ = AheadAt(now);
+	clipMovesAt_ = now;
+	clipMoves_ = true;
 }
 
 // How much longer than restBlendMs he takes to come to rest.
@@ -123,35 +173,42 @@ ClipChange::Progress ClipChange::ProgressAt(MediaTime now, const Arrival& arriva
 	}
 	Progress progress;
 	progress.way = cameFrom_ + (1 - cameFrom_) * static_cast<float>(way);
-	progress.share = ShareAt(now, arrival, progress.way);
+	// He falls back only when the clip has gone on: between two of its pictures he would move backwards.
+	progress.ahead = AheadAt(clipMoves_ ? std::max(clipMovesAt_, newestAt_) : now);
+	progress.seen = SeenAt(now, arrival, progress.way);
 	return progress;
 }
 
-float ClipChange::ShareAt(MediaTime now, const Arrival& arrival, float way) const
+FaceMorph::Seen ClipChange::SeenAt(MediaTime now, const Arrival& arrival, float way) const
 {
-	const double sinceBegin = static_cast<double>(now - beganAt_);
-	switch (arrival.look)
+	FaceMorph::Seen seen{way, way};
+	if (arrival.look == Arrival::Look::kSoon)
 	{
-	case Arrival::Look::kSoon:
+		const double sinceBegin = static_cast<double>(now - beganAt_);
 		if (calm_)
-			way = std::max(way, Ease(sinceBegin / kSoonIntoRest));
+			seen.face = std::max(seen.face, Ease(sinceBegin / kSoonIntoRest));
 		if (arrival.voiceAt)
-			way = std::max(way, Ease(sinceBegin / kSoonIntoLine));
-		return way;
-	case Arrival::Look::kAtVoice:
-		if (arrival.voiceAt)
-			way = Ease(static_cast<double>(now - (arrival.voiceAt - kEyesBeforeVoice)) / kEyesShutting);
-		return way;
-	case Arrival::Look::kWithMovement:
-		break;
+			seen.face = std::max(seen.face, Ease(sinceBegin / kSoonIntoLine));
+		seen.eyes = seen.face;
 	}
-	return way;
+	if (arrival.eyesWait && arrival.voiceAt)
+		seen.eyes = Ease(static_cast<double>(now - (arrival.voiceAt - kEyesBeforeVoice)) / kEyesShutting);
+	return seen;
+}
+
+FaceMorph::Seen ClipChange::Seen() const
+{
+	if (expectedMs_)
+		return {0, 0};
+	return running_ ? asked_.seen : FaceMorph::Seen{1, 1};
 }
 
 bool ClipChange::IsWorthDrawing(const Progress& progress) const
 {
 	return std::fabs(progress.way - asked_.way) * morph_.FarthestPixels() >= kLeastPixels ||
-	       std::fabs(progress.share - asked_.share) >= kLeastShare;
+	       std::fabs(progress.ahead - asked_.ahead) * morph_.MeanPixelsAfter() >= kLeastPixels ||
+	       std::fabs(progress.seen.face - asked_.seen.face) >= kLeastShare ||
+	       std::fabs(progress.seen.eyes - asked_.seen.eyes) >= kLeastShare;
 }
 
 void ClipChange::Hurry(MediaTime voiceStart, Arrival& arrival)
@@ -166,6 +223,6 @@ void ClipChange::Hurry(MediaTime voiceStart, Arrival& arrival)
 void ClipChange::Stop()
 {
 	morph_.Close();
-	expectedMs_ = 0;
+	Expect(0);
 	running_ = false;
 }

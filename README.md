@@ -9,7 +9,8 @@ the police and the army talk in time with their voices, show what they feel, and
 It is an [xNVSE](https://github.com/xNVSE/NVSE) plugin. There is no .esp: it takes no slot in your load order, edits no
 records, and stores nothing in your saves.
 
-**Status:** finished and tested, not released yet.
+**Download:** [Screen Presence on Nexus Mods](https://www.nexusmods.com/newvegas/mods/101292). What is new is in
+[CHANGELOG.md](CHANGELOG.md).
 
 ## What it does
 

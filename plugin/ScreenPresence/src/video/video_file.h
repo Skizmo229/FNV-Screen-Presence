@@ -40,6 +40,9 @@ public:
 	// Goes back to the beginning.
 	bool Rewind();
 
+	// How long the video is. 0 if the file doesn't say.
+	MediaTime Length() const;
+
 	// The size of the video, and how long each picture is shown.
 	UINT32 Width() const { return width_; }
 	UINT32 Height() const { return height_; }

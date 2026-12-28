@@ -21,6 +21,7 @@ namespace
 	constexpr int kWindow = 2;             // how far around a point the pictures are compared
 	constexpr int kSmoothing = 1;          // so far a point takes its neighbours along
 	constexpr float kStillness = 4;        // where there is nothing to see, nothing moves
+	constexpr int kLips = 6;               // cells: what is smaller than about twice that isn't the head
 
 	using Pyramid = std::vector<NumberPlane>;  // the largest copy comes first
 
@@ -228,6 +229,13 @@ namespace
 		movement.farthestPixels = *std::max_element(lengths.begin(), end);
 		movement.meanPixels = std::accumulate(lengths.begin(), end, 0.f) / tenth;
 	}
+}
+
+void KeepOnlyTheHead(FaceMovement& movement)
+{
+	Blur(movement.right, kLips);
+	Blur(movement.down, kLips);
+	MeasureLength(movement);
 }
 
 FaceMovement FindFaceMovement(const PixelBuffer& from, const PixelBuffer& to, int width, int height)

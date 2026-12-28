@@ -13,6 +13,7 @@ the save again before the next one.
 | `bat sp_yesman_screen_army` | after that: other news for him to tell | |
 | `bat sp_yesman_screen_finale` | after that: the talks before the battle | |
 | `bat sp_dam` | the control panels at Hoover Dam, with Mr. House on their screens | he moves on all twelve of them |
+| `bat sp_house_robot` | the robot through which Mr. House speaks at Hoover Dam, in front of you; go outside first, and load the save again before his last line, which ends the game's story | talk to him: one line goes over into the next without a glitch; skip one: a glitch |
 
 Without a file: `player.moveto 156BDE` stands in front of Mr. House, `player.moveto 13BB18` beside Victor at the Lucky
 38. The penthouse has the police, Jane and the security cameras in one room.

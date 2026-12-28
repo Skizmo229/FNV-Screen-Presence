@@ -30,8 +30,6 @@ namespace
 
 		int sounds = 0;  // so many crackles have been heard
 
-		int Glitches() const { return player.counts.glitches; }
-
 		// Lets time go by until the picture is clear, but at most so long. Returns how long it took.
 		double RunUntilClear(double most)
 		{

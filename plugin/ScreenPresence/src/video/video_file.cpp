@@ -21,6 +21,7 @@ namespace
 {
 	constexpr DWORD kVideo = static_cast<DWORD>(MF_SOURCE_READER_FIRST_VIDEO_STREAM);
 	constexpr DWORD kAllStreams = static_cast<DWORD>(MF_SOURCE_READER_ALL_STREAMS);
+	constexpr DWORD kWholeFile = static_cast<DWORD>(MF_SOURCE_READER_MEDIASOURCE);
 
 	// Access to the bytes of a decoded picture, for as long as this object lives.
 	class LockedBuffer
@@ -150,6 +151,14 @@ void VideoFile::FindVisiblePart(IMFMediaType* format)
 	top_ = visible.OffsetY.value;
 	width_ = visible.Area.cx;
 	height_ = visible.Area.cy;
+}
+
+MediaTime VideoFile::Length() const
+{
+	PROPVARIANT length = {};
+	if (FAILED(reader_->GetPresentationAttribute(kWholeFile, MF_PD_DURATION, &length)))
+		return 0;
+	return length.vt == VT_UI8 ? static_cast<MediaTime>(length.uhVal.QuadPart) : 0;
 }
 
 VideoFile::Step VideoFile::Advance(MediaTime& time)

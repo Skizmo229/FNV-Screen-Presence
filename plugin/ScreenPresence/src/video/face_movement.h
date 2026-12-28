@@ -62,3 +62,6 @@ struct FaceMovement
 // Both pictures have this size. Takes a few tens of milliseconds for a picture of 1728 x 1080: not for the game's
 // thread.
 FaceMovement FindFaceMovement(const PixelBuffer& from, const PixelBuffer& to, int width, int height);
+
+// Leaves only what large parts of the picture do together: the head moves, but not the lips by themselves.
+void KeepOnlyTheHead(FaceMovement& movement);

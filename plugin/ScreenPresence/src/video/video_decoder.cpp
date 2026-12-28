@@ -87,6 +87,18 @@ bool VideoDecoder::Peek(PixelBuffer& pixels) const
 	return true;
 }
 
+bool VideoDecoder::PeekAt(MediaTime time, VideoFrame& frame) const
+{
+	std::lock_guard<std::mutex> lock(mutex_);
+	const VideoFrame* last = nullptr;
+	for (const VideoFrame& each : frames_)
+		if (each.time <= time)
+			last = &each;
+	if (last)
+		frame = *last;
+	return last != nullptr;
+}
+
 void VideoDecoder::Recycle(PixelBuffer&& pixels)
 {
 	std::lock_guard<std::mutex> lock(mutex_);
@@ -116,6 +128,7 @@ MediaTime VideoDecoder::DecodeAll(VideoFile& file)
 {
 	width_ = file.Width();
 	height_ = file.Height();
+	length_ = file.Length();
 	MediaTime firstTime = 0;   // of the first picture, as the file has it
 	MediaTime roundBegan = 0;  // where this round of a loop begins
 	MediaTime lastTime = 0;

@@ -34,6 +34,9 @@ constexpr const char* kThirdLine = "VDialogueM_VDialogueMrHous_00116B56_3";
 // A speech of one line. Its video begins with his eyes shut, and it takes a second until its voice is heard.
 constexpr const char* kLineWithShutEyes = "VDialogueM_VDialogueMrHous_00116B4F_2";
 
+// The question with which he goes back to his topics. Its video begins in the middle of a nod, and with his eyes shut.
+constexpr const char* kLineWithANod = "VDialogueMrHouse_GREETING_0011D995_1";
+
 // The name of a line's clip: that of its voice file, in lower case.
 std::wstring ClipOf(const std::string& line);
 
@@ -96,6 +99,9 @@ public:
 	bool ShowsRestOf(const std::string& line) const;
 	bool ShowsAnyRest() const;
 	bool ShowsIdle() const;
+
+	// How many glitches there have been.
+	int Glitches() const { return player.counts.glitches; }
 
 	// How far the clip that plays is ahead of the last voice or behind it, in milliseconds.
 	double MsOutOfStep() const;

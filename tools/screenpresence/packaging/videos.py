@@ -13,14 +13,18 @@ from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
 from pathlib import Path
 
+from .. import config
 from ..house import folders
 from ..house.clip_names import ORDER_FILE, is_line_clip
 from ..house.small_copies import AS_IT_IS, CLIP_FOLDERS, RECORD, SMALLER_FOLDER, has_sound
-from . import NotReady
+from . import NotReady, mod_folder
 
 IN_THE_MOD = Path("ScreenPresence")         # as the usual settings say, see ScreenPresence.ini
 LEADS = "_lead.txt"                         # how long the game waits before each line
 NOTES = (ORDER_FILE, "_late.txt", LEADS, "_portrait.bmp")   # what the plugin reads besides, see house/clip_names.py
+# Mod managers look for a folder of the game that they know, and don't know IN_THE_MOD: without this file, which lies in
+# one, they say that the videos aren't a mod.
+SIGN = "ScreenPresence_Videos.txt"
 PROBES_AT_ONCE = 4
 EXAMPLES = 3                                # so many names a message shows
 
@@ -52,7 +56,7 @@ def _clip_names(folder: Path) -> set[str]:
 
 def files(small: Path) -> dict[Path, Path]:
     """{its place in the mod: where it is} of every file of the download."""
-    found = {}
+    found = {mod_folder.PLUGINS / SIGN: config.PLUGIN / SIGN}
     for name in CLIP_FOLDERS:
         folder = small / name
         for file in sorted(_clip_names(folder)) + [note for note in NOTES if (folder / note).exists()]:

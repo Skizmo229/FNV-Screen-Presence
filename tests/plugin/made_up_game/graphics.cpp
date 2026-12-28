@@ -62,8 +62,11 @@ namespace made_up_game
 	GameTexture::GameTexture(const Graphics& graphics, const char* path, const TextureSize& size) :
 		NiObject(engine::kVtbl_NiSourceTexture)
 	{
-		graphics.Device()->CreateTexture(size.width, size.height, size.levels, 0, D3DFMT_DXT1, D3DPOOL_MANAGED,
-		                                 &original_, nullptr);
+		const HRESULT result = graphics.Device()->CreateTexture(size.width, size.height, size.levels, 0, D3DFMT_DXT1,
+		                                                        D3DPOOL_MANAGED, &original_, nullptr);
+		if (FAILED(result))  // the other kind of device can't do it
+			throw std::runtime_error("Windows gives no ordinary Direct3D device now, so nothing can be tested. Does a"
+			                         " game fill the screen? Try again later");
 		data_.Class() = engine::kVtbl_NiDX9SourceTextureData;
 		data_.At<void*>(engine::kTextureData_Picture) = original_;
 		At<void*>(engine::kTexture_Data) = &data_;

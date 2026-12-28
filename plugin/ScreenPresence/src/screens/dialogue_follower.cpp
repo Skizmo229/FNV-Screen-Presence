@@ -144,7 +144,7 @@ void DialogueFollower::EndLine(MediaTime now)
 	if (!line.goneAt)
 	{
 		line.goneAt = now;
-		const double length = player_.Library().VoiceSeconds(line.clip);
+		const double length = player_.VoiceSeconds(line.clip);
 		const double played = line.started ? ToSeconds(now - line.startedAt) : 0;
 		line.cutOff = !line.started || (length > 0 && played < length - kNearlyFinishedSeconds);
 		Log("voice: ended after %.2f s of %.2f%s", played, length, line.cutOff ? ", cut off" : "");

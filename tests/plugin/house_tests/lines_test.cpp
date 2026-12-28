@@ -98,12 +98,13 @@ namespace
 		const double lead = talk.LeadSeconds(kLineWithShutEyes);
 		talk.Announce(kLineWithShutEyes);
 		talk.Run(lead - 0.25);
-		Check(lead > 0.8 && talk.Shows(kLineWithShutEyes) && talk.player.ShareSeen() == 0,
-		      "a line that starts with shut eyes: he's on his way, with his eyes open");
+		const FaceMorph::Seen onHisWay = talk.player.Seen();
+		Check(lead > 0.8 && talk.Shows(kLineWithShutEyes) && onHisWay.eyes == 0 && onHisWay.face > 0.3f,
+		      "a line that starts with shut eyes: he's on his way, his face as well, but with his eyes open");
 		talk.Run(0.25);
 		talk.StartVoice();
 		talk.Run(0.1);
-		Check(talk.Shows(kLineWithShutEyes) && talk.InStep() && talk.player.ShareSeen() == 1,
+		Check(talk.Shows(kLineWithShutEyes) && talk.InStep() && talk.player.Seen().eyes == 1,
 		      "they shut just as the voice starts");
 	}
 
@@ -113,9 +114,9 @@ namespace
 		talk.BeginWithHimResting(kLineWithShutEyes);
 		talk.Say(kLineWithShutEyes, 0.13);  // instead of a second
 		talk.Run(0.03);
-		const float seenAtFirst = talk.player.ShareSeen();
+		const float seenAtFirst = talk.player.Seen().face;
 		talk.Run(0.32);
-		Check(talk.Shows(kLineWithShutEyes) && talk.InStep() && seenAtFirst < 0.3f && talk.player.ShareSeen() == 1,
+		Check(talk.Shows(kLineWithShutEyes) && talk.InStep() && seenAtFirst < 0.3f && talk.player.Seen().eyes == 1,
 		      "the voice comes much sooner than expected: he hurries, without a jump");
 	}
 
@@ -128,6 +129,40 @@ namespace
 		for (size_t i = 0; i < before.size(); i += kStep)
 			difference += std::abs(before[i] - after[i]);
 		return difference > before.size() / kStep / kBytesPerChange;
+	}
+
+	// Lets so much time go by. Returns how much the picture has changed from its beginning to its end, 0 to 255.
+	double ChangeWithin(Conversation& talk, double seconds)
+	{
+		constexpr size_t kStep = 101;  // it is enough to look at some of the bytes
+		const PixelBuffer before = talk.player.Pixels();
+		talk.Run(seconds);
+		const PixelBuffer& after = talk.player.Pixels();
+		double difference = 0;
+		for (size_t i = 0; i < before.size(); i += kStep)
+			difference += std::abs(before[i] - after[i]);
+		return difference * kStep / before.size();
+	}
+
+	// The clip is at full speed from its first picture on. If he came to a stop just before it, it would look as if
+	// somebody had pulled him.
+	void ALineThatStartsWithANod(const std::wstring& clips)
+	{
+		constexpr double kMoment = 0.1;
+		constexpr double kLeastPart = 0.3;  // of what happens just after the voice has started
+		Conversation talk(clips);
+		talk.BeginWithHimWaiting();
+		talk.Announce(kLineWithANod);
+		talk.Run(talk.LeadSeconds(kLineWithANod) - kMoment);
+		const double before = ChangeWithin(talk, kMoment);
+		talk.StartVoice();
+		const double after = ChangeWithin(talk, kMoment);
+		Tell("(in the tenth of a second before the voice the picture changes by %.1f, in the one after it by %.1f)", before,
+		     after);
+		Check(talk.Shows(kLineWithANod) && talk.InStep() && before > kLeastPart * after,
+		      "a line that starts with a nod: he's nodding before the voice starts");
+		talk.Run(0.4);
+		Check(talk.InStep() && talk.player.Seen().face == 1 && !talk.player.Changing(), "and goes on with the clip");
 	}
 
 	// Lets so much time go by. Returns for how long the picture stood still in it, at the longest.
@@ -329,6 +364,7 @@ void TestLines(const std::wstring& clips)
 	SkippedLines(clips);
 	AVoiceThatStartsLate(clips);
 	ALineThatStartsWithShutEyes(clips);
+	ALineThatStartsWithANod(clips);
 	AVoiceThatStartsEarly(clips);
 	ASpeechWithTheGamesPauses(clips);
 	ALineWithoutAVideo(clips);

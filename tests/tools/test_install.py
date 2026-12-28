@@ -14,7 +14,7 @@ from unittest import mock
 from screenpresence import config
 from screenpresence.packaging import NotReady, install, mod_folder, mod_organizer, package
 
-MODLIST = ["# made by Mod Organizer", "+Some Mod", "-An Unused Mod", "+Screen Presence 1.0", "*DLC: Something"]
+MODLIST = ["# made by Mod Organizer", "+Some Mod", "-An Unused Mod", f"+{install.RELEASE_MOD}", "*DLC: Something"]
 PLUGINS = ["# made by Mod Organizer", "Game.esm", "Some Mod.esp"]
 SETTINGS = ["[General]", "LocalSaves=false", "LocalSettings=true", "", "[custom_overwrites]", "GECK=Some Mod"]
 PLUGIN_IN_MOD = mod_folder.PLUGINS / mod_folder.PLUGIN
@@ -116,7 +116,7 @@ class Install(unittest.TestCase):
         """The same mods and Screen Presence above them, its own saves, and nothing of the backups."""
         self.install("--apply", "--profile", "Test", "--copy-of", "Default", "--without", "Some Mod")
         profile = self.organizer.profile("Test")
-        mods = [f"+{install.DEVELOPMENT_MOD}", "-Some Mod", "-An Unused Mod", "-Screen Presence 1.0"]
+        mods = [f"+{install.DEVELOPMENT_MOD}", "-Some Mod", "-An Unused Mod", f"-{install.RELEASE_MOD}"]
         self.assertEqual(
             mod_organizer.read_lines(profile / mod_organizer.MODLIST), [MODLIST[0], *mods, MODLIST[4]]
         )

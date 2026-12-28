@@ -61,6 +61,9 @@ public:
 	UINT32 Width() const { return width_; }
 	UINT32 Height() const { return height_; }
 
+	// How long the video is. 0 while it isn't open yet, and if the file doesn't say.
+	MediaTime Length() const { return length_; }
+
 	// When the time of the last picture is over. Known once Finished() is true.
 	MediaTime EndTime() const;
 
@@ -69,6 +72,9 @@ public:
 
 	// Copies the next picture without taking it. False if there is none yet.
 	bool Peek(PixelBuffer& pixels) const;
+
+	// Copies the last picture that is ready and due at that time, without taking any. False if there is none.
+	bool PeekAt(MediaTime time, VideoFrame& frame) const;
 
 	// Gives back a buffer that isn't needed any more, so that the next picture finds one.
 	void Recycle(PixelBuffer&& pixels);
@@ -85,6 +91,7 @@ private:
 	DecoderOptions options_;
 	std::atomic<bool> stopped_{false};
 	std::atomic<bool> failed_{false};
+	std::atomic<MediaTime> length_{0};
 	UINT32 width_ = 0;
 	UINT32 height_ = 0;
 	int decoded_ = 0;  // pictures so far; only for the thread itself

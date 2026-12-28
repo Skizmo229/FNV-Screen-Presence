@@ -85,7 +85,7 @@ thread takes the result in a later frame.
 |---|---|---|---|
 | the game's own | everything that isn't named below | 1 | the game's memory, Direct3D, the settings, all objects of `screens/`, `robots/`, `effects/` |
 | decoder | `video/video_decoder` | one for each clip that is open | the video file; it keeps a few pictures ready |
-| morph | `video/face_morph` | one or two for each player, while he moves | copies of the two pictures |
+| morph | `video/face_morph` | one or two for each player, while he moves | copies of the pictures between which he moves |
 | glass | `glass/glass_worker` | one for each screen with videos that has curved glass | a copy of the picture |
 | painter | `faces/face_painter` | one for each face that is drawn live | the face file and its drawing |
 | finished drawings, smoke | `robots/` | one for each set, until it is done | the face file |
@@ -117,7 +117,8 @@ The rules:
    name of the clip.
 3. `video/clip_player` opens the clip; a `VideoDecoder` begins to decode it. `clip_library` knows how long this voice
    takes to begin (the lead), so `clip_change` moves him into the first picture in just that time. `face_morph` draws
-   the pictures between. If he can't get there in time, `jump_glitch` hides a cut.
+   the pictures between. Many clips begin in the middle of a nod: he begins with it before the voice does. If a clip
+   begins with his eyes shut, they are the last to change. If he is cut off, or was waiting and can't get there in time, `jump_glitch` hides a cut.
 4. The game marks the voice as heard: `StartLine`. From now on each frame `ClipPlayer::Tick` takes the picture that is
    due. The time comes from `engine/voice_clock` and stands still while the voice is paused.
 5. `screens/video_picture` hands the picture to the `GlassWorker` and takes back what is ready. How the player stands to

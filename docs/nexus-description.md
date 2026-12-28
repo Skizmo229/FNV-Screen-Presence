@@ -1,12 +1,12 @@
 # Screen Presence - Animated Mr. House and Securitrons
 
-> The text of the page on Nexus Mods. `{{ }}` marks what is still open. Every paragraph is one line, because the site keeps line breaks.
+> The text for [the page on Nexus Mods](https://www.nexusmods.com/newvegas/mods/101292), from which it may differ by now. Every paragraph is one line, because the site keeps line breaks.
 
 Mr. House finally talks to you. The still picture on his big screen is now a video portrait with moving lips for every line he says there: 555 of them, and while he waits for your answer he watches you and blinks.
 
 The Securitrons came along. Victor, Jane, Yes Man, the police, the army and Muggy have living faces: they talk in time with their voices, show what they feel, look at you, and narrow their eyes when something is wrong.
 
-{{the trailer's YouTube link}}
+https://www.youtube.com/watch?v=Elr5DfQiwnI
 
 ## Features
 
@@ -89,7 +89,5 @@ A title picture (16:9), a wide banner, and screenshots of every face. They show 
 | field | value |
 |---|---|
 | AI tag | AI-Generated Content |
-| Category | {{suggestion: Visuals and Graphics; the other choice is Immersion}} |
 | Brief overview | Mr. House and every Securitron face come alive: lip-synced video for all of his lines, animated faces for Victor, Jane, Yes Man, Muggy, the police and the army. No plugin file. |
 | Adult content | No |
-| AI training / forks | {{suggestion: leave both on "Ask Me", the site's default}} |

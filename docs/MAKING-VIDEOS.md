@@ -164,8 +164,8 @@ over the piece's, because it is newer. To make only one line again, put it into 
 1. New clips go into `house/clips_new`. When a line is good, move its clip into `house/clips`, and its `_rest` clip with
    it. If the line has no `_rest` clip any more, delete the old one there.
 2. `late <workspace>/house/clips` writes `_late.txt`: lines that begin with his eyes shut. The generator often lets him
-   blink as he starts to talk. The plugin takes a line's first picture a moment before its voice and holds it, but not
-   for these.
+   blink as he starts to talk. The plugin moves him into a line's first picture before its voice, but with these, his
+   eyes stay open until the voice starts.
 3. `leads` writes `_lead.txt`: how long the game waits before each voice. The plugin uses that time to move him into the
    line's first pose.
 4. `small-copies` makes the copies for the download in `release/`, and copies the lists. It compares every copy with its

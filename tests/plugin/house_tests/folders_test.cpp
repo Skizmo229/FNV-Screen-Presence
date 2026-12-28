@@ -16,6 +16,7 @@
 #include <fstream>
 #include <functional>
 #include <future>
+#include <iterator>
 #include <string>
 #include <thread>
 #include <utility>
@@ -88,6 +89,73 @@ namespace
 		Check(talk.ShowsIdle(), "and he waits in his idle");
 	}
 
+	// A line at Hoover Dam: how long its voice is, and how long it took in the game until it was heard.
+	struct DamLine
+	{
+		const char* name;
+		double voiceSeconds;
+		double leadSeconds;
+	};
+
+	// He says all of them himself, one after the other, as in the game.
+	constexpr DamLine kSpeechAtTheDam[] = {
+		{"VFreeformH_VFreeformHoover_0015A0BB_1", 7.79, 0.17}, {"VFreeformH_VFreeformHoover_00159B36_1", 10.01, 0.18},
+		{"VFreeformH_VFreeformHoover_00159B37_1", 7.37, 0.26}, {"VFreeformH_VFreeformHoover_00159B37_2", 6.82, 0.57},
+		{"VFreeformH_VFreeformHoover_00159B38_1", 10.28, 0.27}, {"VFreeformH_VFreeformHoover_00159B38_2", 8.31, 0.24},
+		{"VFreeformH_VFreeformHoover_00159B3A_1", 9.51, 0.23}, {"VFreeformH_VFreeformHoover_00159B3C_1", 9.03, 0.19},
+		{"VFreeformH_VFreeformHoover_00159B3D_1", 5.55, 0.17},
+	};
+
+	// No list says how long those voices are, and each video goes on for a moment after its voice. That a line is over
+	// is not to be taken for a line that was cut off.
+	void WithoutLengths(const std::wstring& damClips)
+	{
+		constexpr double kUntilTheNextLine = 0.05;
+		Conversation talk(damClips);
+		talk.player.tuning.hideJumps = true;
+		talk.BeginWithHimWaiting();
+		int linesInStep = 0;
+		int glitchesBefore = 0;
+		for (const DamLine& line : kSpeechAtTheDam)
+		{
+			talk.Say(line.name, line.leadSeconds);
+			if (!glitchesBefore)
+				glitchesBefore = talk.Glitches();  // into the first line he may jump: he was waiting
+			talk.Run(line.voiceSeconds - 1);
+			linesInStep += talk.Shows(line.name) && talk.InStep();
+			talk.Run(1);
+			talk.EndVoice();
+			talk.Run(kUntilTheNextLine);
+		}
+		Tell("(%d glitches between nine lines)", talk.Glitches() - glitchesBefore);
+		Check(linesInStep == static_cast<int>(std::size(kSpeechAtTheDam)) && talk.Glitches() == glitchesBefore,
+		      "Hoover Dam: he says one line after the other, in step with his voice, and without a glitch");
+	}
+
+	// One that really is cut off is still seen as such.
+	void SkippedWithoutLengths(const std::wstring& damClips)
+	{
+		const DamLine& first = kSpeechAtTheDam[1];
+		const DamLine& second = kSpeechAtTheDam[2];
+		Conversation talk(damClips);
+		talk.player.tuning.hideJumps = true;
+		talk.Say(first.name, first.leadSeconds);
+		talk.Run(3);
+		talk.EndVoice();
+		talk.Run(0.05);
+		const bool isHidden = talk.Glitches() == 1 && talk.player.Glitching();
+		talk.Say(second.name, second.leadSeconds);
+		talk.Run(1);
+		Check(isHidden && talk.Glitches() == 1 && talk.Shows(second.name) && talk.InStep(),
+		      "Hoover Dam: a line is skipped, and a glitch hides the jump into the next one");
+
+		talk.Run(second.voiceSeconds - 3);
+		talk.EndVoice();
+		talk.Run(1);
+		Check(talk.Glitches() == 2 && talk.ShowsIdle() && !talk.player.Glitching(),
+		      "Hoover Dam: the last line is skipped, and he waits instead of speaking on without a voice");
+	}
+
 	// Lets time go by. Returns whether the picture was always as large as the player says, or there was none.
 	bool IsWholeWhile(Conversation& talk, double seconds)
 	{
@@ -152,6 +220,8 @@ namespace
 void TestFolders(const std::wstring& clips, const std::wstring& smallerClips)
 {
 	WithoutAnOrder(clips);
+	WithoutLengths(smallerClips);
+	SkippedWithoutLengths(smallerClips);
 	ClipsOfTwoSizes(clips, smallerClips, false);
 	ClipsOfTwoSizes(clips, smallerClips, true);
 }

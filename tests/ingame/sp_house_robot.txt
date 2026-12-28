@@ -1,0 +1,3 @@
+prid 15A0BC
+enable
+moveto player 0 150 0

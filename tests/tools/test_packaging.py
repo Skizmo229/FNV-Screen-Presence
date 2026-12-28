@@ -143,8 +143,14 @@ class Videos(TemporaryFolder):
         """Nothing is wrong; the list has the videos and their notes, but not the record."""
         videos.check(self.where)
         files = videos.files(self.where.small)
-        self.assertEqual(len(files), 12)
+        self.assertEqual(len(files), 13)
         self.assertIn(Path("ScreenPresence/dam/screens/_lead.txt"), files)
+
+    def test_mod_managers_know_it(self) -> None:
+        """There is a folder that Mod Organizer looks for; without one it says that the mod may be broken."""
+        files = videos.files(self.where.small)
+        self.assertIn("NVSE", {place.parts[0] for place in files})
+        self.assertTrue(all(source.exists() for source in files.values()))
 
     def test_a_missing_clip(self) -> None:
         """A clip without a small copy."""

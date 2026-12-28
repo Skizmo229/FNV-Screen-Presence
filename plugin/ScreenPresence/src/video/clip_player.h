@@ -10,8 +10,8 @@
 //     nothing to do.
 //   - He moves (clip_change.h). Into a line that takes just as long as the game takes before a voice is heard, so that
 //     he never stands still and arrives with the first word. Into a rest it takes the longer, the further he has to go.
-//   - He jumps, and a short glitch hides it (jump_glitch.h): when he is cut off in the middle of a line, or would have
-//     to go too far in too short a time.
+//   - He jumps, and a short glitch hides it (jump_glitch.h): when he is cut off in the middle of a line, or is
+//     interrupted while he waits and would have to go too far in too short a time. Never when he goes on by himself.
 // clip_library.h knows which clips there are, and open_clips.h decodes them.
 //
 // All times given to it come from one clock, which may stand still while the game is paused.
@@ -92,6 +92,10 @@ public:
 	UINT Width() const { return width_; }
 	UINT Height() const { return height_; }
 
+	// How long the voice of this line is. If the lists don't say so and its clip plays: about how long it must be at
+	// least. 0 = not known.
+	double VoiceSeconds(const std::wstring& line) const;
+
 	// Whether there is anything to show. If not, the screen is the game's.
 	bool Active() const { return clips_.Current() || clips_.Next() || leaving_ || holding_; }
 
@@ -106,7 +110,7 @@ public:
 	MediaTime CurrentStart() const { return clips_.Current() ? clips_.Current()->start : 0; }
 	// Whether he is on his way into the clip, and how much of it is seen, 0 to 1.
 	bool Changing() const { return change_.Pending(); }
-	float ShareSeen() const { return change_.ShareSeen(); }
+	FaceMorph::Seen Seen() const { return change_.Seen(); }
 	// Whether a glitch is going on, and which kind the last one was.
 	bool Glitching() const { return glitch_.Running(); }
 	TornPicture::Kind GlitchKind() const { return glitch_.Kind(); }
