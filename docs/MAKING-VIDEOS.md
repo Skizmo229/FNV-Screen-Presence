@@ -168,9 +168,12 @@ over the piece's, because it is newer. To make only one line again, put it into 
    eyes stay open until the voice starts.
 3. `leads` writes `_lead.txt`: how long the game waits before each voice. The plugin uses that time to move him into the
    line's first pose.
-4. `small-copies` makes the copies for the download in `release/`, and copies the lists. It compares every copy with its
+4. `pauses <workspace>/house/clips` writes `_pause.txt`: at which moment he may rest between two sentences of a speech.
+   The game pauses for longer there than he does in the videos, so the plugin slows him down around that moment. The
+   list is packed with the mod, not with the videos.
+5. `small-copies` makes the copies for the download in `release/`, and copies the lists. It compares every copy with its
    clip. It takes its time, but it can be stopped, and goes on where it was.
-5. `python tools/sp.py package` packs them.
+6. `python tools/sp.py package` packs them.
 
 `cut` also writes `_order.txt`, which says which clips follow each other in a speech.
 

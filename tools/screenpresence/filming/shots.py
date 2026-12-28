@@ -23,6 +23,7 @@ FIRST_WORD_S = 1.1              # when somebody starts to speak, if nothing else
 AFTER_LAST_WORD_S = 1.6         # how long the camera goes on after the last word
 
 VICTOR_AT_HOME = SECURITRON_VOICE + "vfreeformg_vfreeformgoodsp_0010b199_1.ogg"
+QUIET_PLACES = (BENNYS_WORKSHOP, SINK)
 HOUSE_GREETING = HOUSE_VOICE + "vdialoguemrhouse_greeting_00116b50_"         # its two sentences: with "1.ogg", "2.ogg"
 
 
@@ -71,6 +72,7 @@ class Shot(Scene):
     after_s: float = AFTER_LAST_WORD_S
     speaks_by_himself: bool = False                     # a cue makes the game say the lines: they are not played
     reload_afterwards: bool = False                     # somebody has died, or the weather is another one
+    is_quiet_place: bool = False                        # nothing is heard there but the lines, and a hum
     expected_log: ExpectedLog | None = None
     cut: Cut = field(default_factory=Cut)
 
@@ -109,7 +111,8 @@ def _robot(
     name: str, title: str, place: RobotPlace, camera: Camera, voice: str, hour: float | None = None, cut: Cut = Cut()
 ) -> Shot:
     """A robot that says one line, and nothing else happens."""
-    return Shot(name, title, place, camera, hour, (Line(FIRST_WORD_S, voice),), cut=cut)
+    line = Line(FIRST_WORD_S, voice)
+    return Shot(name, title, place, camera, hour, (line,), is_quiet_place=place in QUIET_PLACES, cut=cut)
 
 
 def _hat() -> Shot:

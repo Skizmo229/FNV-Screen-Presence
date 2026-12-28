@@ -34,7 +34,8 @@ class Attempt(NamedTuple):
     """A take, and how it compares with the others of its shot."""
 
     take: Take
-    repeated: float | None          # which share of the pictures comes twice; None: something is missing in the take
+    repeated: float | None          # which share of the pictures comes twice; None: something is wrong with the take
+    is_disturbed: bool = False      # somebody else speaks in it
 
 
 def script_of_line(place: Place, voice: str) -> list[str]:
@@ -158,7 +159,8 @@ def _judge(shot: Shot, file: Path, seconds: float, voice_files: dict[str, Path],
     """Checks a recording, and writes what was found and a few pictures beside it."""
     heard = take_check.hear_voices(file, shot, voice_files)
     new_log = tuple(line.rstrip() for line in log.text().splitlines())
-    complete = _is_complete(shot, heard, new_log)
+    is_disturbed = shot.is_quiet_place and take_check.hears_somebody_else(voices.samples(file), heard, voices.RATE)
+    complete = _is_complete(shot, heard, new_log) and not is_disturbed
     stutter = take_check.measure_stutter(file, shot, heard) if complete else take_check.WORST
     take = Take(
         file=file,
@@ -174,7 +176,7 @@ def _judge(shot: Shot, file: Path, seconds: float, voice_files: dict[str, Path],
     take.write()
     middles = [voice.at_s + voice.seconds * 0.5 for voice in heard][:2]
     media.contact_sheet([Moment(file, second) for second in (FIRST_PICTURE_S, *middles, seconds)], take.sheet)
-    return Attempt(take, stutter.repeated if complete else None)
+    return Attempt(take, stutter.repeated if complete else None, is_disturbed)
 
 
 def _rounded(view: View) -> tuple[float, ...]:
@@ -195,6 +197,8 @@ def _report_take(attempt: Attempt) -> None:
     take = attempt.take
     if take.good:
         verdict = "good"
+    elif attempt.is_disturbed:
+        verdict = "SOMEBODY ELSE SPEAKS"
     elif attempt.repeated is not None:
         verdict = "STUTTERS"
     else:

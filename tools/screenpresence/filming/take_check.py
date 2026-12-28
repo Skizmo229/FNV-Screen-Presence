@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 # Copyright (C) 2026 Screen Presence contributors
-"""Checks a recording: is every voice in it, and does the picture stutter?
+"""Checks a recording: is every voice in it, does nobody else speak, and does the picture stutter?
 
 A script can ask the game to play a voice, but the game doesn't say whether it did. So the voice is looked for in the
 recording itself. That also tells exactly when it starts, and the trailer is cut at those times.
@@ -31,6 +31,13 @@ NOT_BLACK = 3
 MOST_REPEATED = 0.01
 LONGEST_HANG = 2
 
+# Somebody else is heard if, right before or after the lines, it is so much louder than it usually is in the recording
+# while nobody speaks.
+SOUND_WINDOW_S = 0.1
+LOUDER_DB = 5.0
+LETS_VOICE_FADE_S = 0.15                    # after the last word
+BESIDE_S = 0.8                              # so far before and after the lines it is listened to
+
 
 class Stutter(NamedTuple):
     """How a picture stutters."""
@@ -57,6 +64,19 @@ def hear_voices(file: Path, shot: Shot, voice_files: Mapping[str, Path]) -> tupl
         seconds = round(voices.seconds_of(voice), 3)
         heard.append(HeardVoice(voices.name_of(line.voice), round(at_s, 3), seconds, round(sure, 2)))
     return tuple(heard)
+
+
+def hears_somebody_else(sound: np.ndarray, heard: Sequence[HeardVoice], rate: int) -> bool:
+    """Whether there is more than the lines and a hum in the part of a recording that the trailer uses."""
+    size = round(SOUND_WINDOW_S * rate)
+    windows = sound[:len(sound) // size * size].reshape(-1, size)
+    levels = 20 * np.log10(np.sqrt((windows.astype(float) ** 2).mean(1)) + 1e-9)
+    begins = np.arange(len(levels)) * SOUND_WINDOW_S
+    first, last = heard[0].at_s, heard[-1].end_s
+    before = begins + SOUND_WINDOW_S < first
+    after = begins > last + LETS_VOICE_FADE_S
+    near = (before & (begins > first - BESIDE_S)) | (after & (begins < last + BESIDE_S))
+    return bool(near.any() and levels[near].max() > np.median(levels[before | after]) + LOUDER_DB)
 
 
 def measure_stutter(file: Path, shot: Shot, heard: Sequence[HeardVoice]) -> Stutter:

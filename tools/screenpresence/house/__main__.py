@@ -18,6 +18,7 @@ After it:
     still           the still pictures that belong to the idle
     late            finds the clips that begin with his eyes shut
     leads           finds out how long the game waits before each voice
+    pauses          finds the moments at which he may rest between two sentences
     small-copies    the copies for the download
 
 Checks, and what is needed only once:
@@ -195,6 +196,14 @@ def _add_steps_after(steps: _Steps) -> None:
         lambda options: _part("leads").run(options.clips),
     )
     step.add_argument("clips", nargs="*", type=Path, help="folders of clips; without them all three of the workspace")
+
+    step = steps.add(
+        "pauses",
+        "Writes _pause.txt: when he may rest between two sentences.",
+        lambda options: _part("pauses").run(options.clips, EYES[options.eyes]),
+    )
+    step.add_argument("clips", type=Path, help="the folder of clips")
+    step.add_argument("--eyes", choices=list(EYES), default="house", help="whose eyes; house-square: at Hoover Dam")
 
     step = steps.add(
         "small-copies",

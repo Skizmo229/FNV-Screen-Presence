@@ -175,10 +175,7 @@ void FaceMorph::Run()
 	after_ = FaceMovement();
 	std::thread helper;
 	if (later_.size() == to_.size())
-		helper = std::thread([this] {
-			after_ = FindFaceMovement(to_, later_, width_, height_);
-			KeepOnlyTheHead(after_);
-		});
+		helper = std::thread([this] { after_ = FindHeadMovement(to_, later_, width_, height_); });
 	movement_ = FindFaceMovement(from_, to_, width_, height_);
 	if (helper.joinable())
 		helper.join();

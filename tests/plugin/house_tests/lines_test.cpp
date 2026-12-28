@@ -23,6 +23,13 @@
 
 namespace
 {
+	// The two sentences with which he welcomes the player. With the second one begins a movement of his whole face.
+	constexpr const char* kFirstSentence = "VDialogueMrHouse_GREETING_00116B50_1";
+	constexpr const char* kNextSentence = "VDialogueMrHouse_GREETING_00116B50_2";
+
+	// Between two lines of a speech he may rest for a moment, as people do, but not for longer.
+	constexpr double kLongestRestSeconds = 0.5;
+
 	// From when the game lists the next line of a speech until it is heard, if a test has no reason for another time.
 	constexpr double kUsualLeadSeconds = 0.35;
 
@@ -179,7 +186,7 @@ namespace
 		return longest;
 	}
 
-	// A whole speech with the pauses that the game really makes: he never stands still between two lines.
+	// A whole speech with the pauses that the game really makes: he doesn't stand still for long between two lines.
 	void ASpeechWithTheGamesPauses(const std::wstring& clips)
 	{
 		constexpr const char* kSpeech[] = {
@@ -205,8 +212,31 @@ namespace
 			talk.Run(0.03);
 		}
 		Tell("(he stands still for at most %.2f s; the lines are at most %.0f ms off)", stoodStill, outOfStep);
-		Check(stoodStill < 0.2 && outOfStep < Conversation::kMostMsOutOfStep,
-		      "with the game's pauses he moves on between the lines, and each starts with its voice");
+		Check(stoodStill < kLongestRestSeconds && outOfStep < Conversation::kMostMsOutOfStep,
+		      "with the game's pauses he rests only for a moment between the lines, and each starts with its voice");
+	}
+
+	// Between two sentences he comes to rest for a moment, and has begun to move when the next voice starts.
+	void TheNextSentenceComesSmoothly(const std::wstring& clips)
+	{
+		constexpr double kMoment = 0.1;
+		constexpr double kLeastPart = 0.15;  // of what happens just after the voice has started
+		Conversation talk(clips);
+		talk.Say(kFirstSentence, talk.LeadSeconds(kFirstSentence));
+		talk.Run(talk.VoiceSeconds(kFirstSentence));
+		talk.EndVoice();
+		double stoodStill = LongestStandstill(talk, 0.43);
+		talk.Announce(kNextSentence);
+		stoodStill = std::max(stoodStill, LongestStandstill(talk, talk.LeadSeconds(kNextSentence) - kMoment));
+		const bool isStillThere = talk.Shows(kFirstSentence);
+		const double before = ChangeWithin(talk, kMoment);
+		talk.StartVoice();
+		const double after = ChangeWithin(talk, kMoment);
+		Tell("(he stands still for at most %.2f s; the picture changes by %.1f before the voice and by %.1f after it)",
+		     stoodStill, before, after);
+		Check(isStillThere && stoodStill < kLongestRestSeconds && before > kLeastPart * after,
+		      "between two sentences he rests only for a moment, and moves before the voice starts");
+		Check(talk.Shows(kNextSentence) && talk.InStep() && talk.Glitches() == 0, "and the next one starts with its voice");
 	}
 
 	// The first line in _order.txt that has no clip: some of his lines are never seen on this screen.
@@ -366,6 +396,7 @@ void TestLines(const std::wstring& clips)
 	ALineThatStartsWithShutEyes(clips);
 	ALineThatStartsWithANod(clips);
 	AVoiceThatStartsEarly(clips);
+	TheNextSentenceComesSmoothly(clips);
 	ASpeechWithTheGamesPauses(clips);
 	ALineWithoutAVideo(clips);
 	ThePausedGame(clips);

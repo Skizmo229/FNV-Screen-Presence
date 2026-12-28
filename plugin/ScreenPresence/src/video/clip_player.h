@@ -7,7 +7,8 @@
 //
 // The next clip is opened while the current one plays, so there is no gap. There are three ways from one to the next:
 //   - They are one piece of footage: a line and the next one of the same speech, or the rest after it. There is
-//     nothing to do.
+//     nothing to do, except that the game takes longer between two sentences than he does in the footage: there he is
+//     slowed down (sentence_pause.h).
 //   - He moves (clip_change.h). Into a line that takes just as long as the game takes before a voice is heard, so that
 //     he never stands still and arrives with the first word. Into a rest it takes the longer, the further he has to go.
 //   - He jumps, and a short glitch hides it (jump_glitch.h): when he is cut off in the middle of a line, or is
@@ -25,6 +26,7 @@
 #include "open_clips.h"
 #include "pixels.h"
 #include "player_tuning.h"
+#include "sentence_pause.h"
 
 #include <windows.h>
 
@@ -136,6 +138,8 @@ private:
 	void OpenFollowing(const std::wstring& line);
 	void ShowNext(MediaTime start);
 	void ReturnToStill();
+	void PlanPause(MediaTime start);
+	void GoOnAfterPause(OpenClip& next, MediaTime voiceAt, MediaTime now);
 
 	Context ContextOf(const std::wstring& line, MediaTime now) const;
 	MediaTime WhenToSetOff(const Arrival& arrival, bool hasSpoken, MediaTime now) const;
@@ -150,6 +154,8 @@ private:
 	OpenClips clips_;
 	ClipChange change_{tuning};
 	JumpGlitch glitch_{tuning, onGlitch};
+
+	SentencePause pause_;  // what he does until the next sentence, if this one is followed by one
 
 	// How far it would be into the next clip, to find out whether that is a jump.
 	FaceMorph distance_;

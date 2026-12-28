@@ -3,10 +3,15 @@
 """The settings files of the profile in which it is filmed."""
 from __future__ import annotations
 
+import tempfile
 import unittest
+import unittest.mock
+from pathlib import Path
 
+from screenpresence.filming import profile
 from screenpresence.filming.profile import with_switches, with_values
-from screenpresence.packaging import NotReady
+from screenpresence.packaging import NotReady, settings_file
+from screenpresence.packaging.mod_organizer import ModOrganizer
 
 
 class GameSettings(unittest.TestCase):
@@ -38,6 +43,41 @@ class ModSettings(unittest.TestCase):
         """Then the filming doesn't know this version of the mod."""
         with self.assertRaisesRegex(NotReady, "One is 0 times"):
             with_switches(["Two=1"], ("One",), "0")
+
+    def test_everything_but_the_glitches_is_as_usual(self) -> None:
+        """What somebody has chosen in the menu doesn't get into the trailer."""
+        files = profile.usual_settings()
+        in_plugin = settings_file.values_in(files[profile.PLUGIN_SETTINGS])
+        usual = settings_file.usual_values()
+        self.assertGreater(len(in_plugin), 50)
+        for key, value in in_plugin.items():
+            self.assertEqual(value, "0" if key in profile.OWN_GLITCHES else usual[key], key)
+        self.assertIn(f"\nScanLines = {usual['ScanLines']}\n", files[profile.MENU_SETTINGS])
+        self.assertIn("\nScreenGlitches = 0\n", files[profile.MENU_SETTINGS])
+
+
+class InstalledMod(unittest.TestCase):
+    """check_installed: is Screen Presence there at all?"""
+
+    def _check(self, *mods: str) -> None:
+        """Two mods; only "My mod 12 (2)" has the plugin."""
+        with tempfile.TemporaryDirectory() as folder:
+            organizer = ModOrganizer(Path(folder))
+            organizer.mod("Screen Presence Videos").mkdir(parents=True)
+            plugin = organizer.mod("My mod 12 (2)") / profile.PLUGIN
+            plugin.parent.mkdir(parents=True)
+            plugin.touch()
+            with unittest.mock.patch.object(profile.settings, "profile", lambda: "Mine"):
+                profile.check_installed(organizer, list(mods))
+
+    def test_any_name_will_do(self) -> None:
+        """People install it from an archive, whose name has numbers in it."""
+        self._check("# a comment", "+Screen Presence Videos", "+My mod 12 (2)")
+
+    def test_it_has_to_be_on(self) -> None:
+        """The videos alone aren't enough."""
+        with self.assertRaisesRegex(NotReady, "Mine"):
+            self._check("+Screen Presence Videos", "-My mod 12 (2)")
 
 
 if __name__ == "__main__":

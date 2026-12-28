@@ -28,6 +28,7 @@ namespace
 		folder.Write("_order.txt", "a_1_2:3.5 a_1_1:4.25 a_1_3:5\nb_1_1:6\n");
 		folder.Write("_lead.txt", "a_1_2 350\na_1_1 1000\n");
 		folder.Write("_late.txt", "a_1_1\n");
+		folder.Write("_pause.txt", "a_1_2 2100\n");
 		ClipLibrary library;
 		ReadClips(folder, {"a_1_1", "a_1_2", "a_1_3_rest", "b_1_1", "_idle"}, library);
 		Check(library.Has(L"a_1_1") && library.Has(L"_idle") && !library.Has(L"a_1_3") && !library.Has(L""),
@@ -42,6 +43,8 @@ namespace
 		      "how long voices and their leads are; 0 if it isn't known");
 		Check(library.BeginsWithShutEyes(L"a_1_1") && !library.BeginsWithShutEyes(L"a_1_2"),
 		      "the clips in _late.txt begin with shut eyes");
+		Check(library.RestsAtMs(L"a_1_2") == 2100 && library.RestsAtMs(L"a_1_1") == 0,
+		      "_pause.txt says when he may rest before the next line");
 		Check(library.RestAfterSpeech(L"a_1_2") == L"a_1_3_rest" && library.RestAfterSpeech(L"b_1_1") == L"_idle" &&
 		          library.OwnRest(L"b_1_1").empty(),
 		      "after a speech comes the rest of its last line, else the idle");

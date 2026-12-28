@@ -16,6 +16,8 @@ int main()
 	TestShuffleBag();
 	TestConfig();
 	TestClipLibrary();
+	TestSentencePause();
+	TestHeadMovement();
 	TestPictureView();
 	TestScreenColoursOfGreys();
 	return FinishChecks();

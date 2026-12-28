@@ -37,6 +37,16 @@ namespace
 		return lines;
 	}
 
+	// {the first word of each line: the number behind it} of a text file.
+	std::map<std::wstring, int> ReadNumbers(const std::wstring& path)
+	{
+		std::map<std::wstring, int> numbers;
+		for (const Words& line : ReadWords(path))
+			if (line.size() > 1)
+				numbers[line[0]] = _wtoi(line[1].c_str());
+		return numbers;
+	}
+
 	bool EndsWith(const std::wstring& text, std::wstring_view ending)
 	{
 		return text.size() >= ending.size() && text.compare(text.size() - ending.size(), ending.size(), ending) == 0;
@@ -67,7 +77,8 @@ void ClipLibrary::Read(const std::wstring& folder)
 	eyesShut_.clear();
 	for (const Words& line : ReadWords(folder_ + L"\\_late.txt"))
 		eyesShut_.push_back(line[0]);
-	ReadLeads();
+	leadMs_ = ReadNumbers(folder_ + L"\\_lead.txt");
+	restsAtMs_ = ReadNumbers(folder_ + L"\\_pause.txt");
 	ReadOrder();
 	ListFiles();
 	FindSpeeches();
@@ -75,14 +86,6 @@ void ClipLibrary::Read(const std::wstring& folder)
 		still_.pixels.clear();
 	Log("player: %zu speeches, %zu files, idle loop %s, still portrait %s", speeches_.size(), names_.size(),
 	    Has(kIdle) ? "yes" : "no", still_.pixels.empty() ? "no" : "yes");
-}
-
-void ClipLibrary::ReadLeads()
-{
-	leadMs_.clear();
-	for (const Words& line : ReadWords(folder_ + L"\\_lead.txt"))
-		if (line.size() > 1)
-			leadMs_[line[0]] = _wtoi(line[1].c_str());
 }
 
 void ClipLibrary::ReadOrder()
@@ -188,6 +191,11 @@ double ClipLibrary::VoiceSeconds(const std::wstring& name) const
 int ClipLibrary::LeadMs(const std::wstring& name) const
 {
 	return Find(leadMs_, name);
+}
+
+int ClipLibrary::RestsAtMs(const std::wstring& name) const
+{
+	return Find(restsAtMs_, name);
 }
 
 bool ClipLibrary::BeginsWithShutEyes(const std::wstring& name) const

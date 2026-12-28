@@ -5,6 +5,7 @@
     NVSE/Plugins/   the plugin, its settings, the face files and the camera pictures
     MCM/, Config/   the settings menu; its scripts are in NVSE/user_defined_functions/
     textures/       the two still pictures of Mr. House that are seen where no video plays
+    ScreenPresence/ when he may rest between two sentences; his videos, which are a download of their own, go there, too
 
 A mod manager can use the folder as it is (install.py links it into Mod Organizer), so putting it together again leaves
 the settings alone that were changed in there. package.py makes a clean one in a folder of its own.
@@ -24,11 +25,13 @@ from pathlib import Path
 from .. import config
 from ..faces.characters import CHARACTERS
 from ..house import folders
+from ..house.clip_names import PAUSE_FILE
 from . import NotReady, cameras, menu, settings_file
 
 PLUGINS = Path("NVSE") / "Plugins"
 PLUGIN = "ScreenPresence.dll"
 TEXTURES = Path("textures")
+PAUSES = Path("ScreenPresence") / "clips" / PAUSE_FILE
 PICTURES = (            # where the game has what they replace
     Path("creatures/securitron/mrhouse_neutral.dds"),
     Path("dungeons/nvlucky38/nvpenthousemetalconsolescreenhouse.dds"),
@@ -43,6 +46,7 @@ class Sources:
     plugin: Path        # the .dll itself
     face_files: Path    # their folder
     pictures: Path      # the folder that has what goes into textures/
+    pauses: Path        # the list of Mr. House's pauses
 
     def parts(self) -> Iterator[tuple[Path, Path, str]]:
         """(where it is, where it goes in the mod, how to make it) of every file that is only copied."""
@@ -52,11 +56,13 @@ class Sources:
             yield self.face_files / name, PLUGINS / name, f"python tools/sp.py {command}"
         for picture in PICTURES:
             yield self.pictures / picture, TEXTURES / picture, "see docs/WORKSPACE.md"
+        yield self.pauses, PAUSES, "python tools/sp.py house pauses"
 
 
 def built() -> Sources:
     """What the other tools have made."""
-    return Sources(config.BUILD / "plugin" / PLUGIN, config.FACE_FILES, folders.mod_textures())
+    plugin = config.BUILD / "plugin" / PLUGIN
+    return Sources(plugin, config.FACE_FILES, folders.mod_textures(), folders.clips() / PAUSE_FILE)
 
 
 def put_together(mod: Path, sources: Sources, settings: str | None) -> None:

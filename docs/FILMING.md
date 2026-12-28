@@ -48,8 +48,9 @@ python tools/sp.py film cut            puts the trailer together
 ```
 
 Close the game and Mod Organizer before `install` and `all`. `install` makes a mod and a profile "Screen Presence
-Filming" in Mod Organizer; the profile is a copy of the one that `local.toml` names, with the game in a window and
-with the mod's own glitches off, so that every take looks the same.
+Filming" in Mod Organizer. The profile is a copy of the one that `local.toml` names, with the game in a window. The mod
+has its usual settings there, whatever you have chosen in the menu, but its own glitches are off: so every take looks
+the same.
 
 Everything is written into the folder `filming` of the workspace: `takes` has the recordings, `trailer` the finished
 film and a picture of every shot for the mod's page.
@@ -123,7 +124,8 @@ game itself, so no other window is ever in it, and only the game's sound.
 
 **The check of a take.** A script can't tell whether a voice was really played. So the voice is looked for in the
 recording. If it is there, its likeness is between 0.65 and 1, otherwise below 0.1. A take also must not stutter:
-fewer than 1 % of its pictures are repeated, and none stands still for longer than two. A take that isn't good is
+fewer than 1 % of its pictures are repeated, and none stands still for longer than two. And in quiet places nobody else
+may speak right before or after the line: sometimes somebody in the next room does. A take that isn't good is
 filmed again; after three takes the best one counts.
 
 **The cut** lies at the voices that were found. Nothing is set by hand.

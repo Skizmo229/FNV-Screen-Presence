@@ -29,7 +29,7 @@ from .. import config
 from ..faces.characters import CHARACTERS
 from . import NotReady, mod_folder, private_names, settings_file, videos
 
-VERSION = "1.0.3"       # of the downloads; the plugin writes the same into its log
+VERSION = "1.0.4"       # of the downloads; the plugin writes the same into its log
 MAIN_ARCHIVE = config.DIST / f"ScreenPresence-{VERSION}.zip"
 VIDEO_ARCHIVE = config.DIST / f"ScreenPresence-MrHouseVideos-{VERSION}.zip"
 CLEAN_COPY = config.BUILD / "package" / "mod"

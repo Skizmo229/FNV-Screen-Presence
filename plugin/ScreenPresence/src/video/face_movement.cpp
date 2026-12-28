@@ -7,6 +7,9 @@
 // picture m/2 before it and the second one m/2 behind it look the same.
 #include "face_movement.h"
 
+#include "easing.h"
+
+#include <array>
 #include <cstdint>
 #include <functional>
 #include <numeric>
@@ -21,7 +24,39 @@ namespace
 	constexpr int kWindow = 2;             // how far around a point the pictures are compared
 	constexpr int kSmoothing = 1;          // so far a point takes its neighbours along
 	constexpr float kStillness = 4;        // where there is nothing to see, nothing moves
-	constexpr int kLips = 6;               // cells: what is smaller than about twice that isn't the head
+
+	// Where Mr. House's head is in his videos, as parts of the width or height: an ellipse.
+	struct Ellipse
+	{
+		float middleX;
+		float middleY;
+		float halfWidth;
+		float halfHeight;
+
+		// How far a place is from the middle: 1 = on the edge.
+		float AwayFromMiddle(float x, float y) const
+		{
+			const float across = (x - middleX) / halfWidth;
+			const float along = (y - middleY) / halfHeight;
+			return sqrtf(across * across + along * along);
+		}
+	};
+	constexpr Ellipse kHead = {0.486f, 0.42f, 0.19f, 0.42f};
+	constexpr Ellipse kFace = {0.486f, 0.42f, 0.15f, 0.42f};  // without his ears
+	constexpr float kHeadEndsAt = 1.35f;  // the edge of his head is soft: from there on, nothing goes with it any more
+
+	// The parts of it that move by themselves: his brows and eyes, and everything from his lips down.
+	struct Box
+	{
+		float left;
+		float top;
+		float right;
+		float bottom;
+	};
+	constexpr Box kBrowsAndEyes = {0.37f, 0.3f, 0.6f, 0.5f};
+	constexpr float kLipsBegin = 0.6f;
+
+	constexpr double kLeastDoubt = 1;     // grey values: smaller differences than this say nothing against a point
 
 	using Pyramid = std::vector<NumberPlane>;  // the largest copy comes first
 
@@ -127,6 +162,35 @@ namespace
 		return large;
 	}
 
+	// Both pictures as they look half way, if the movement is right.
+	void BendBoth(const NumberPlane& from, const NumberPlane& to, const Flow& flow, NumberPlane& bentFrom,
+	              NumberPlane& bentTo)
+	{
+		for (int y = 0; y < from.Height(); ++y)
+			for (int x = 0; x < from.Width(); ++x)
+			{
+				const float right = flow.right.At(x, y) / 2;
+				const float down = flow.down.At(x, y) / 2;
+				bentFrom.At(x, y) = from.Between(x - right, y - down);
+				bentTo.At(x, y) = to.Between(x + right, y + down);
+			}
+	}
+
+	// How the brightness changes at a point: from left to right, from top to bottom, and from one picture to the other.
+	struct Slopes
+	{
+		float x;
+		float y;
+		float difference;
+	};
+
+	Slopes SlopesAt(const NumberPlane& from, const NumberPlane& to, int x, int y)
+	{
+		return {(from.Near(x + 1, y) - from.Near(x - 1, y) + to.Near(x + 1, y) - to.Near(x - 1, y)) / 4,
+		        (from.Near(x, y + 1) - from.Near(x, y - 1) + to.Near(x, y + 1) - to.Near(x, y - 1)) / 4,
+		        to.At(x, y) - from.At(x, y)};
+	}
+
 	// Refines the movement on one level of the pyramids.
 	class LevelRefiner
 	{
@@ -140,7 +204,7 @@ namespace
 
 		void Refine()
 		{
-			BendBoth();
+			BendBoth(from_, to_, flow_, bentFrom_, bentTo_);
 			Compare();
 			for (NumberPlane* products : {&xx_, &xy_, &yy_, &xt_, &yt_})
 				Blur(*products, kWindow);
@@ -150,36 +214,19 @@ namespace
 		}
 
 	private:
-		// Both pictures as they look half way, if the movement is right.
-		void BendBoth()
-		{
-			for (int y = 0; y < height_; ++y)
-				for (int x = 0; x < width_; ++x)
-				{
-					const float right = flow_.right.At(x, y) / 2;
-					const float down = flow_.down.At(x, y) / 2;
-					bentFrom_.At(x, y) = from_.Between(x - right, y - down);
-					bentTo_.At(x, y) = to_.Between(x + right, y + down);
-				}
-		}
-
-		// How the brightness changes from left to right (x), from top to bottom (y) and from one picture to the other
-		// (t), each multiplied with each.
+		// The slopes from left to right (x), from top to bottom (y) and from one picture to the other (t), each multiplied
+		// with each.
 		void Compare()
 		{
 			for (int y = 0; y < height_; ++y)
 				for (int x = 0; x < width_; ++x)
 				{
-					const float slopeX = (bentFrom_.Near(x + 1, y) - bentFrom_.Near(x - 1, y) + bentTo_.Near(x + 1, y) -
-					                      bentTo_.Near(x - 1, y)) / 4;
-					const float slopeY = (bentFrom_.Near(x, y + 1) - bentFrom_.Near(x, y - 1) + bentTo_.Near(x, y + 1) -
-					                      bentTo_.Near(x, y - 1)) / 4;
-					const float difference = bentTo_.At(x, y) - bentFrom_.At(x, y);
-					xx_.At(x, y) = slopeX * slopeX;
-					xy_.At(x, y) = slopeX * slopeY;
-					yy_.At(x, y) = slopeY * slopeY;
-					xt_.At(x, y) = slopeX * difference;
-					yt_.At(x, y) = slopeY * difference;
+					const Slopes slopes = SlopesAt(bentFrom_, bentTo_, x, y);
+					xx_.At(x, y) = slopes.x * slopes.x;
+					xy_.At(x, y) = slopes.x * slopes.y;
+					yy_.At(x, y) = slopes.y * slopes.y;
+					xt_.At(x, y) = slopes.x * slopes.difference;
+					yt_.At(x, y) = slopes.y * slopes.difference;
 				}
 		}
 
@@ -216,6 +263,162 @@ namespace
 		NumberPlane yt_;
 	};
 
+	// Whether it can be seen there how his head moves: at his hair, ears and nose, and at the outline.
+	bool ShowsTheHead(float x, float y)
+	{
+		const Box& box = kBrowsAndEyes;
+		const bool movesByItself = y > kLipsBegin || (x > box.left && x < box.right && y > box.top && y < box.bottom);
+		return !movesByItself && kHead.AwayFromMiddle(x, y) < kHeadEndsAt;
+	}
+
+	// How a head moves that isn't bent. It has six ways to do that, and each is a movement of the whole picture. That it
+	// is round matters most: when he nods, his nose goes down, but his ears and the outline of his head hardly do.
+	class HeadMovement
+	{
+	public:
+		// Finds out what is still missing, on one level of the pyramids.
+		void Refine(const NumberPlane& from, const NumberPlane& to)
+		{
+			NumberPlane bentFrom(from.Width(), from.Height());
+			NumberPlane bentTo(from.Width(), from.Height());
+			BendBoth(from, to, AsFlow(from.Width(), from.Height()), bentFrom, bentTo);
+
+			std::vector<Witness> witnesses;
+			for (int y = 0; y < from.Height(); ++y)
+				for (int x = 0; x < from.Width(); ++x)
+					if (ShowsTheHead((x + .5f) / from.Width(), (y + .5f) / from.Height()))
+						witnesses.push_back(Ask(SlopesAt(bentFrom, bentTo, x, y), WaysAt(x, y, from.Width(), from.Height())));
+			if (!witnesses.empty())
+				Believe(witnesses, from.Height() < kFinestHeight);
+		}
+
+		// The movement of every point, in points of a picture of this size.
+		Flow AsFlow(int width, int height) const
+		{
+			Flow flow{NumberPlane(width, height), NumberPlane(width, height)};
+			for (int y = 0; y < height; ++y)
+				for (int x = 0; x < width; ++x)
+				{
+					const Ways ways = WaysAt(x, y, width, height);
+					for (int way = 0; way < kWays; ++way)
+					{
+						flow.right.At(x, y) += static_cast<float>(amounts_[way] * ways[way].right);
+						flow.down.At(x, y) += static_cast<float>(amounts_[way] * ways[way].down);
+					}
+				}
+			return flow;
+		}
+
+	private:
+		static constexpr int kWays = 6;
+		static constexpr int kFinestHeight = 100;  // only the largest copy is higher
+
+		struct Step
+		{
+			double right;
+			double down;
+		};
+		using Ways = std::array<Step, kWays>;
+		using Amounts = std::array<double, kWays>;
+
+		// What one point says: how much brighter it gets with each of the ways, and how much brighter it is.
+		struct Witness
+		{
+			Amounts changes;
+			double difference;
+		};
+
+		// Where a point goes with each of the ways, for an amount of 1: that is the height of the picture.
+		static Ways WaysAt(int x, int y, int width, int height)
+		{
+			const float placeX = (x + .5f) / width;
+			const float placeY = (y + .5f) / height;
+			const double right = (placeX - kHead.middleX) * width;
+			const double down = (placeY - kHead.middleY) * height;
+			const double part = Ease((kHeadEndsAt - kHead.AwayFromMiddle(placeX, placeY)) / (kHeadEndsAt - 1));
+			const double fromMiddle = kFace.AwayFromMiddle(placeX, placeY);
+			const double depth = height * sqrt(std::max(0.0, 1 - fromMiddle * fromMiddle));
+			return {{
+				{part * height, 0},             // he moves to the side,
+				{0, part * height},             // up or down,
+				{part * right, part * down},    // or closer;
+				{-part * down, part * right},   // he tilts his head,
+				{depth, 0},                     // turns it,
+				{0, depth},                     // or nods
+			}};
+		}
+
+		static Witness Ask(const Slopes& slopes, const Ways& ways)
+		{
+			Witness witness = {{}, slopes.difference};
+			for (int way = 0; way < kWays; ++way)
+				witness.changes[way] = slopes.x * ways[way].right + slopes.y * ways[way].down;
+			return witness;
+		}
+
+		// The movement that explains most of them best. Those that contradict it count little, unless all are to count the
+		// same: something else moves there.
+		void Believe(const std::vector<Witness>& witnesses, bool allCountTheSame)
+		{
+			std::vector<double> doubts;
+			for (const Witness& witness : witnesses)
+				doubts.push_back(std::fabs(witness.difference));
+			const auto middle = doubts.begin() + doubts.size() / 2;
+			std::nth_element(doubts.begin(), middle, doubts.end());
+			const double usualDoubt = std::max(kLeastDoubt, 2 * *middle);
+
+			std::array<Amounts, kWays> products = {};
+			Amounts results = {};
+			for (const Witness& witness : witnesses)
+			{
+				const double doubt = allCountTheSame ? 0 : witness.difference / usualDoubt;
+				const double trust = 1 / ((1 + doubt * doubt) * (1 + doubt * doubt));
+				for (int row = 0; row < kWays; ++row)
+				{
+					for (int column = 0; column < kWays; ++column)
+						products[row][column] += trust * witness.changes[row] * witness.changes[column];
+					results[row] -= trust * witness.changes[row] * witness.difference;
+				}
+			}
+			const Amounts missing = Solve(products, results);
+			for (int way = 0; way < kWays; ++way)
+				amounts_[way] += missing[way];
+		}
+
+		// As many equations as unknowns, one after the other. If there is nothing to see, nothing moves.
+		static Amounts Solve(std::array<Amounts, kWays> products, Amounts results)
+		{
+			for (int i = 0; i < kWays; ++i)
+				products[i][i] = products[i][i] * 1.001 + 1;
+			for (int row = 0; row < kWays; ++row)
+				for (int below = row + 1; below < kWays; ++below)
+				{
+					const double factor = products[below][row] / products[row][row];
+					for (int column = row; column < kWays; ++column)
+						products[below][column] -= factor * products[row][column];
+					results[below] -= factor * results[row];
+				}
+			for (int row = kWays - 1; row >= 0; --row)
+			{
+				for (int column = row + 1; column < kWays; ++column)
+					results[row] -= products[row][column] * results[column];
+				results[row] /= products[row][row];
+			}
+			return results;
+		}
+
+		Amounts amounts_ = {};
+	};
+
+	FaceMovement InPixels(Flow&& flow)
+	{
+		FaceMovement movement{std::move(flow.right), std::move(flow.down)};
+		for (NumberPlane* direction : {&movement.right, &movement.down})
+			for (float& distance : direction->Values())
+				distance *= FaceMovement::kCell;
+		return movement;
+	}
+
 	void MeasureLength(FaceMovement& movement)
 	{
 		const std::vector<float>& right = movement.right.Values();
@@ -231,11 +434,17 @@ namespace
 	}
 }
 
-void KeepOnlyTheHead(FaceMovement& movement)
+FaceMovement FindHeadMovement(const PixelBuffer& from, const PixelBuffer& to, int width, int height)
 {
-	Blur(movement.right, kLips);
-	Blur(movement.down, kLips);
+	const Pyramid fromLevels = BuildPyramid(from, width, height);
+	const Pyramid toLevels = BuildPyramid(to, width, height);
+	HeadMovement head;
+	for (size_t level = fromLevels.size() - 1; level-- > 0;)  // too little of a head is left on the smallest one
+		for (int round = 0; round < kRounds; ++round)
+			head.Refine(fromLevels[level], toLevels[level]);
+	FaceMovement movement = InPixels(head.AsFlow(fromLevels[0].Width(), fromLevels[0].Height()));
 	MeasureLength(movement);
+	return movement;
 }
 
 FaceMovement FindFaceMovement(const PixelBuffer& from, const PixelBuffer& to, int width, int height)
@@ -253,10 +462,7 @@ FaceMovement FindFaceMovement(const PixelBuffer& from, const PixelBuffer& to, in
 		for (int round = 0; round < kRounds; ++round)
 			refiner.Refine();
 	}
-	FaceMovement movement{std::move(flow.right), std::move(flow.down)};
-	for (NumberPlane* direction : {&movement.right, &movement.down})
-		for (float& distance : direction->Values())
-			distance *= FaceMovement::kCell;
+	FaceMovement movement = InPixels(std::move(flow));
 	MeasureLength(movement);
 	return movement;
 }

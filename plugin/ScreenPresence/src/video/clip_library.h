@@ -10,6 +10,8 @@
 //   - _late.txt lists the clips that begin with his eyes shut.
 //   - _lead.txt has, for each clip, how many milliseconds pass from when the game lists its voice until it can be
 //     heard.
+//   - _pause.txt lists the clips after which the next line of the speech goes on in the same piece of footage, each
+//     with the moment in it at which he may rest before that, in milliseconds: he is quiet then, and his eyes are open.
 //   - _scene.txt, if there is one, lists the first clips of the speeches to offer, in order.
 //   - <name>_rest.mp4 is what he does after a speech while he waits for an answer: a loop that goes on from the clip's
 //     last picture.
@@ -71,6 +73,9 @@ public:
 	// How long it takes from when the game lists its voice until it is heard. 0 = not known.
 	int LeadMs(const std::wstring& name) const;
 
+	// The moment of the clip at which he may rest before the next line, in milliseconds. 0 = there is none.
+	int RestsAtMs(const std::wstring& name) const;
+
 	// Whether the clip begins with his eyes shut.
 	bool BeginsWithShutEyes(const std::wstring& name) const;
 
@@ -78,7 +83,6 @@ public:
 
 private:
 	void ReadOrder();
-	void ReadLeads();
 	void ListFiles();
 	void FindSpeeches();
 	std::wstring Neighbour(const std::wstring& name, int step) const;
@@ -91,6 +95,7 @@ private:
 	std::map<std::wstring, std::wstring> before_;
 	std::map<std::wstring, double> voiceSeconds_;
 	std::map<std::wstring, int> leadMs_;
+	std::map<std::wstring, int> restsAtMs_;
 	std::vector<std::wstring> eyesShut_;
 	StillPicture still_;
 };

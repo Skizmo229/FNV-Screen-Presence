@@ -13,6 +13,7 @@ engine one has to know. Each has the file where it is at home. Paths of the plug
 | **speech** | lines that follow each other without an answer in between: the responses of one record of the game | `video/clip_library.h` |
 | **piece** | several speeches in one recording for the video generator, up to about a minute | `house/screens.py` |
 | **lead** | the time from the moment when the game lists a voice until it can be heard. He uses it to get into the first pose of the line | `video/clip_library.h`, `house/leads.py` |
+| **sentence pause** | what he does between two lines of a speech: he is slowed down, and speeds up again for the next word | `video/sentence_pause.h`, `house/pauses.py` |
 | **rest** | what he does after a line while he waits for an answer: a short loop that begins where the line ends, `<name>_rest.mp4` | `video/clip_library.h`, `house/rests.py` |
 | **wait** | a rest that was made lively, with blinks and a gentle movement of his head | `house/waits.py` |
 | **idle** | the longer loop for when nobody talks to him, `_idle.mp4`. The game has idles, too, see below | `video/clip_library.h`, `house/idle.py` |

@@ -39,7 +39,8 @@ class ModFolder(TemporaryFolder):
     def setUp(self) -> None:
         super().setUp()
         self.sources = mod_folder.Sources(
-            self.write("built/ScreenPresence.dll", b"plugin"), self.folder / "faces", self.folder / "pictures"
+            self.write("built/ScreenPresence.dll", b"plugin"), self.folder / "faces", self.folder / "pictures",
+            self.write("clips/_pause.txt", b"a_line_1 2100\n"),
         )
         for name in mod_folder.FACE_FILES:
             self.write(f"faces/{name}", name.encode())
@@ -48,7 +49,7 @@ class ModFolder(TemporaryFolder):
         self.mod = self.folder / "mod"
 
     def test_everything_is_in_it(self) -> None:
-        """The plugin with its settings, nine files of pictures, the menu with two scripts, two textures."""
+        """The plugin with its settings, nine files of pictures, the menu with two scripts, two textures, one list."""
         mod_folder.put_together(self.mod, self.sources, "[ScreenPresence]\n")
         files = {path.relative_to(self.mod).as_posix() for path in self.mod.rglob("*") if path.is_file()}
         plugins = "NVSE/Plugins/"
@@ -56,10 +57,10 @@ class ModFolder(TemporaryFolder):
         self.assertLessEqual(
             {plugins + "ScreenPresence.dll", plugins + "ScreenPresence.ini", "MCM/ScreenPresence.json",
              "Config/ScreenPresenceMenu.ini", "NVSE/user_defined_functions/ScreenPresence/OnMenu.gek",
-             "textures/creatures/securitron/mrhouse_neutral.dds"},
+             "textures/creatures/securitron/mrhouse_neutral.dds", "ScreenPresence/clips/_pause.txt"},
             files,
         )
-        self.assertEqual(len(files), 17)
+        self.assertEqual(len(files), 18)
 
     def test_settings_can_stay(self) -> None:
         """Putting the mod together again doesn't undo what was changed in the game."""

@@ -81,12 +81,28 @@ void ClipPlayer::Cue(const std::wstring& clip, MediaTime now)
 	next->start = OpenClip::kHeld;
 
 	StopWeighing();
+	if (context.sameSpeech && context.hasSpoken && !context.cutOff && arrival.voiceAt && pause_.Planned())
+	{
+		GoOnAfterPause(*next, arrival.voiceAt, now);
+		return;
+	}
 	if (!tuning.hideJumps || !clips_.Current())
 		return;
 	if (context.cutOff || glitch_.AwaitsCut())
 		JumpToNext(now);
 	else  // he was waiting: is there time enough for the way? When he goes on talking by himself, he always moves.
 		weighing_ = !context.hasSpoken;
+}
+
+// The next line is the same piece of footage: the clip goes on to its end by the time when that voice starts.
+void ClipPlayer::GoOnAfterPause(OpenClip& next, MediaTime voiceAt, MediaTime now)
+{
+	pause_.Announce(now, voiceAt);
+	next.arrival = Arrival();
+	next.arrival.voiceAt = voiceAt;
+	next.waitsForVoice = false;
+	next.wanted = true;
+	next.notBefore = voiceAt;
 }
 
 ClipPlayer::Context ClipPlayer::ContextOf(const std::wstring& line, MediaTime now) const
@@ -117,6 +133,7 @@ void ClipPlayer::StartLine(const std::wstring& clip, MediaTime start)
 	if (current && current->Held() && current->name == clip)
 	{
 		current->start = start;
+		PlanPause(start);
 		change_.ClipMoves(start);
 		Arrival& arrival = current->arrival;
 		if (arrival.voiceAt && start < arrival.voiceAt - kMuchSooner && change_.OnTheWay())
@@ -131,6 +148,8 @@ void ClipPlayer::StartLine(const std::wstring& clip, MediaTime start)
 	OpenClip& next = *clips_.Next();
 	if (next.arrival.voiceAt)
 		next.arrival.HurryTo(start);
+	if (pause_.Planned() && !next.arrival.blendMs && !next.cut && !pause_.NearlyOver(start))
+		next.arrival.blendMs = tuning.lineBlendMs;  // the voice is much too soon: he has to move there after all
 	next.notBefore = 0;
 	next.wanted = true;
 	next.start = start;
@@ -193,6 +212,7 @@ void ClipPlayer::Stop()
 void ClipPlayer::ReturnToStill()
 {
 	clips_.CloseCurrent();
+	pause_.Clear();
 	holding_ = false;
 	Log("player: back to the still picture");
 	const StillPicture& still = library_.Still();
@@ -213,6 +233,7 @@ void ClipPlayer::Hold()
 	clips_.CloseNext();
 	clips_.CloseCurrent();
 	change_.Expect(0);
+	pause_.Clear();
 	holding_ = true;
 	Log("player: holding this frame");
 }
@@ -220,6 +241,7 @@ void ClipPlayer::Hold()
 void ClipPlayer::Reset()
 {
 	clips_.CloseAllAndWait();
+	pause_.Clear();
 	change_.Stop();
 	distance_.Close();
 	StopWeighing();
@@ -383,7 +405,9 @@ void ClipPlayer::EndLine(const OpenClip& line, MediaTime now, bool nextReady)
 {
 	const OpenClip* const next = clips_.Next();
 	const double voiceSeconds = library_.VoiceSeconds(line.name);
-	if (followsGame_ && next && next->IsLine() && !next->wanted && voiceSeconds > 0)
+	if (followsGame_ && next && next->wanted)  // it comes at its own time
+		return;
+	if (followsGame_ && next && next->IsLine() && voiceSeconds > 0)
 	{
 		// His last picture stays until the next line is announced, but not for long.
 		const MediaTime voiceEnds = line.start + FromSeconds(voiceSeconds);
@@ -408,8 +432,9 @@ bool ClipPlayer::TakePicture(MediaTime now)
 	OpenClip* const current = clips_.Current();
 	if (!current)
 		return false;
+	const MediaTime played = pause_.Planned() ? pause_.MomentAt(now) : now - current->start;
 	VideoFrame frame;
-	const int taken = current->decoder.PopUpTo(current->Held() ? 0 : now - current->start - DelayOf(*current), frame);
+	const int taken = current->decoder.PopUpTo(current->Held() ? 0 : played - DelayOf(*current), frame);
 	if (!taken)
 		return false;
 	++counts.shown;
@@ -417,6 +442,17 @@ bool ClipPlayer::TakePicture(MediaTime now)
 	newest_.swap(frame.pixels);
 	current->decoder.Recycle(std::move(frame.pixels));
 	return true;
+}
+
+// He speaks: if the next line is the same piece of footage, it is known at which moment he may rest before it.
+void ClipPlayer::PlanPause(MediaTime start)
+{
+	pause_.Clear();
+	const OpenClip& line = *clips_.Current();
+	const int restsAtMs = library_.RestsAtMs(line.name);
+	const MediaTime length = line.decoder.Length();
+	if (followsGame_ && line.IsLine() && restsAtMs && length && library_.Has(library_.LineAfter(line.name)))
+		pause_.Plan(start, FromSeconds(library_.VoiceSeconds(line.name)), FromMilliseconds(restsAtMs), length);
 }
 
 OpenClip& ClipPlayer::Open(const std::wstring& name, ClipKind kind, int blendMs)
@@ -440,6 +476,9 @@ void ClipPlayer::ShowNext(MediaTime start)
 	holding_ = false;
 	OpenClip& clip = clips_.ShowNext();
 	clip.start = start;
+	pause_.Clear();
+	if (!clip.Held())
+		PlanPause(start);
 	VideoFrame later;
 	if (clip.arrival.blendMs && clip.IsLine() && clip.Held())
 		clip.decoder.PeekAt(kLookAhead, later);

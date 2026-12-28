@@ -63,5 +63,6 @@ struct FaceMovement
 // thread.
 FaceMovement FindFaceMovement(const PixelBuffer& from, const PixelBuffer& to, int width, int height);
 
-// Leaves only what large parts of the picture do together: the head moves, but not the lips by themselves.
-void KeepOnlyTheHead(FaceMovement& movement);
+// The same for his head alone, as a whole: it is shifted, turned or gets larger, but never bent. What his brows, eyes and
+// lips do meanwhile isn't in it. For the videos of Mr. House only: it is known where in them his head is.
+FaceMovement FindHeadMovement(const PixelBuffer& from, const PixelBuffer& to, int width, int height);

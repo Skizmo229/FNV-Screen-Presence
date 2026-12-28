@@ -2,6 +2,15 @@
 
 What players notice, newest first.
 
+## 1.0.4 - 2026-12-28
+
+Fixed: just before Mr. House began to speak, his brows and his open eyes could slide down or together (since 1.0.1).
+
+Better: Mr. House between two sentences. The game pauses there for about a second, longer than he does in his videos. Now
+he slows down after his last word, rests for a moment, and is on the move again when the next one begins.
+
+Only the main download is new. The videos of 1.0 and 1.0.1 stay as they are.
+
 ## 1.0.3 - 2026-12-28
 
 New: colored screens. The Securitrons can have one color for their whole picture, as on an old monitor: amber, green,

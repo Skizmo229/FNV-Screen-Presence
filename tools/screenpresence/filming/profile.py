@@ -3,9 +3,9 @@
 """Makes the Mod Organizer profile in which it is filmed, as a copy of the one that local.toml names.
 
 What is different in it: the helper mod is on, the game runs in a window of the trailer's size and goes on while another
-window is in front, and Screen Presence plays no glitches of its own accord, so that every take looks the same. What
-comes from an alarm, a hit or a death stays. The profile and the mod in Mod Organizer are both called NAME; they are
-made anew each time, and nothing else is touched.
+window is in front, and Screen Presence has its usual settings, whatever somebody has chosen in the menu, except that it
+plays no glitches of its own accord. So every take looks the same. What comes from an alarm, a hit or a death stays. The
+profile and the mod in Mod Organizer are both called NAME; they are made anew each time, and nothing else is touched.
 """
 from __future__ import annotations
 
@@ -24,10 +24,10 @@ START_SAVE = "FilmingStart"                         # what the save is called in
 SAVE_FILES = (".fos", ".nvse")                      # the save, and what xNVSE keeps beside it
 GAME_SETTINGS = ("fallout.ini", "falloutprefs.ini", "falloutcustom.ini")
 HELPER_MOD = Path(__file__).with_name("game_scripts")
-SCREEN_PRESENCE = "Screen Presence "                # how the mod's name in Mod Organizer begins
 
 # Switched off for filming, in the plugin's own settings and in those of its menu.
 OWN_GLITCHES = ("ScreenGlitches", "BigScreenRolls", "JumpGlitches")
+PLUGIN = mod_folder.PLUGINS / mod_folder.PLUGIN
 PLUGIN_SETTINGS = mod_folder.PLUGINS / settings_file.NAME
 MENU_SETTINGS = menu.VALUES_FILE
 
@@ -66,26 +66,35 @@ def _organizer() -> ModOrganizer:
     return organizer
 
 
-def _installed_mod(organizer: ModOrganizer, mods: list[str]) -> Path:
-    """The Screen Presence that is on in the profile."""
-    for line in mods:
-        if line.startswith(mod_organizer.ON + SCREEN_PRESENCE) and line[1:] != NAME:
-            return organizer.mod(line[1:])
-    raise NotReady(f'the profile "{settings.profile()}" has no Screen Presence that is on')
+def check_installed(organizer: ModOrganizer, mods: list[str]) -> None:
+    """Whether Screen Presence is on in the profile. The mod may have any name: people install it from an archive."""
+    names = [line[1:] for line in mods if line.startswith(mod_organizer.ON) and line[1:] != NAME]
+    if not any((organizer.mod(name) / PLUGIN).is_file() for name in names):
+        raise NotReady(f'the profile "{settings.profile()}" has no Screen Presence that is on')
 
 
-def _install_mod(organizer: ModOrganizer, screen_presence: Path) -> None:
-    """The helper mod, with the settings of Screen Presence in it. It stands above that mod, so its files count."""
+def usual_settings() -> dict[Path, str]:
+    """{file in the mod: its text}: the usual settings of Screen Presence and of its menu, without its own glitches."""
+    files = {
+        PLUGIN_SETTINGS: settings_file.for_players(settings_file.read_text()),
+        MENU_SETTINGS: menu.menu_values(settings_file.usual_values()),
+    }
+    return {
+        file: "\n".join(with_switches(text.splitlines(), OWN_GLITCHES, "0")) + "\n" for file, text in files.items()
+    }
+
+
+def _install_mod(organizer: ModOrganizer) -> None:
+    """The helper mod, with settings for Screen Presence in it. It stands above that mod, so its files count."""
     mod = organizer.mod(NAME)
     if mod.exists():
         shutil.rmtree(mod)
     shutil.copytree(HELPER_MOD, mod)
     about = "[General]\nmodid=0\nversion=\ncomments=Only for filming (tools/screenpresence/filming)\n"
     (mod / "meta.ini").write_text(about, encoding="utf-8")
-    for file in (PLUGIN_SETTINGS, MENU_SETTINGS):
-        lines = with_switches(mod_organizer.read_lines(screen_presence / file), OWN_GLITCHES, "0")
+    for file, text in usual_settings().items():
         (mod / file).parent.mkdir(parents=True, exist_ok=True)
-        mod_organizer.write_lines(mod / file, lines)
+        mod_organizer.write_lines(mod / file, text.splitlines())
 
 
 def _install_profile(source: Path, target: Path, mods: list[str]) -> None:
@@ -116,7 +125,8 @@ def install() -> None:
     if not (source / mod_organizer.MODLIST).is_file():
         raise NotReady(f'there is no profile "{settings.profile()}": set profile under [filming] in local.toml')
     mods = mod_organizer.read_lines(source / mod_organizer.MODLIST)
-    _install_mod(organizer, _installed_mod(organizer, mods))
+    check_installed(organizer, mods)
+    _install_mod(organizer)
     _install_profile(source, organizer.profile(NAME), mods)
     report(f'installed: mod and profile "{NAME}", from "{settings.profile()}"')
 

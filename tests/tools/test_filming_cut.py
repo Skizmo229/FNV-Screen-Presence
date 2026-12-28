@@ -185,6 +185,34 @@ class Stuttering(unittest.TestCase):
         self.assertEqual(take_check.stutter_of(still).repeated, 0)
 
 
+class SomebodyElse(unittest.TestCase):
+    """take_check.hears_somebody_else."""
+
+    HEARD = (HeardVoice("a_line_1", 2.0, 3.0, 0.9),)
+    HZ = 1000
+
+    def hears(self, *noises: tuple[float, float]) -> bool:
+        """noises: from when to when something else can be heard in a recording of 7 s, with a line from 2 s to 5 s."""
+        sound = np.full(7 * self.HZ, 0.001)
+        for begin_s, end_s in ((2.0, 5.0), *noises):
+            sound[round(begin_s * self.HZ):round(end_s * self.HZ)] = 0.1
+        return take_check.hears_somebody_else(sound, self.HEARD, self.HZ)
+
+    def test_only_the_line(self) -> None:
+        """It isn't somebody else, not even while it fades."""
+        self.assertFalse(self.hears())
+        self.assertFalse(self.hears((5.0, 5.1)))
+
+    def test_beside_the_line(self) -> None:
+        """Right before it or after it."""
+        self.assertTrue(self.hears((1.5, 1.7)))
+        self.assertTrue(self.hears((5.3, 5.6)))
+
+    def test_far_from_the_line(self) -> None:
+        """That isn't in the trailer."""
+        self.assertFalse(self.hears((0.2, 0.6), (6.4, 6.6)))
+
+
 class Mixing(unittest.TestCase):
     """trailer_sound.py."""
 

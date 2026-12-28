@@ -8,6 +8,7 @@
     _order.txt              which clips follow each other in a speech (script.py)
     _late.txt               clips that begin with his eyes shut (eyes.py)
     _lead.txt               how long the game waits before each voice (leads.py)
+    _pause.txt              when he may rest between two sentences (pauses.py)
     _portrait.bmp           the first picture of the idle (still_picture.py)
 """
 from __future__ import annotations
@@ -16,6 +17,7 @@ from pathlib import Path
 
 IDLE = "_idle.mp4"
 ORDER_FILE = "_order.txt"
+PAUSE_FILE = "_pause.txt"
 REST_ENDING = "_rest"
 
 
