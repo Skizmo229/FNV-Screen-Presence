@@ -32,12 +32,31 @@ namespace
 		return what.compare(0, strlen(beginning), beginning) == 0;
 	}
 
-	std::unique_ptr<face::FaceDrawing> Load(const std::wstring& faceFile)
+	std::unique_ptr<face::FaceDrawing> Load(const std::wstring& faceFile, const face::FaceLook& look = {})
 	{
 		auto drawing = std::make_unique<face::FaceDrawing>();
-		if (!drawing->Load(faceFile, 1))
+		if (!drawing->Load(faceFile, look))
 			throw std::runtime_error("can't use this face file");
 		return drawing;
+	}
+
+	// "usual", "amber", "green", "blue", or six hexadecimal digits such as FF8800.
+	face::ScreenColour ColourWithName(const std::string& name)
+	{
+		if (name == "usual")
+			return face::kUsualScreen;
+		if (name == "amber")
+			return face::kAmberScreen;
+		if (name == "green")
+			return face::kGreenScreen;
+		if (name == "blue")
+			return face::kBlueScreen;
+		char* end = nullptr;
+		const unsigned long number = strtoul(name.c_str(), &end, 16);
+		if (name.size() != 6 || *end)
+			throw std::runtime_error("there is no such colour");
+		return {false, static_cast<uint8_t>(number >> 16), static_cast<uint8_t>(number >> 8),
+		        static_cast<uint8_t>(number)};
 	}
 
 	// The snow so many seconds after a robot has been given another face: size x size points.
@@ -47,7 +66,8 @@ namespace
 		constexpr uint32_t kSomeRobot = 2;
 		const int smallSize = size / kPart;
 		std::vector<uint32_t> snow(static_cast<size_t>(smallSize) * smallSize);
-		FacelessPictures::Draw(FaceChanges::PictureAt(seconds, false, kSomeRobot), smallSize, snow.data());
+		FacelessPictures::Draw(FaceChanges::PictureAt(seconds, false, kSomeRobot), smallSize, snow.data(),
+		                       face::kUsualScreen);
 		picture.resize(static_cast<size_t>(size) * size * face::kBytesPerPoint);
 		uint32_t* point = reinterpret_cast<uint32_t*>(picture.data());
 		for (int y = 0; y < size; ++y)
@@ -59,8 +79,7 @@ namespace
 }
 
 FacePerformance::FacePerformance(const std::wstring& faceFile, bool isBigScreen) :
-	folder_(faceFile.substr(0, faceFile.find_last_of(L"\\/") + 1)), isBigScreen_(isBigScreen), drawing_(Load(faceFile)),
-	faceChangedAt_(kNever)
+	faceFile_(faceFile), isBigScreen_(isBigScreen), drawing_(Load(faceFile)), faceChangedAt_(kNever)
 {
 	if (isBigScreen && !Face().hasBigScreen)
 		throw std::runtime_error("this face has no big screen");
@@ -89,6 +108,8 @@ void FacePerformance::Perform(const Cue& cue, double now)
 	}
 	else if (BeginsWith(cue.what, "boot:"))
 		ChangeFace(cue.what.substr(strlen("boot:")), now);
+	else if (BeginsWith(cue.what, "colour:"))
+		ChangeColour(cue.what.substr(strlen("colour:")));
 	else if (!PerformOnScreen(cue.what) && !PerformLook(cue.what))
 	{
 		const face::SpokenLine* line = Face().FindLine(cue.what.c_str());
@@ -143,10 +164,24 @@ bool FacePerformance::PerformLook(const std::string& what)
 
 void FacePerformance::ChangeFace(const std::string& name, double now)
 {
-	drawing_ = Load(folder_ + L"ScreenPresence_" + std::wstring(name.begin(), name.end()) + L".dat");
+	const std::wstring folder = faceFile_.substr(0, faceFile_.find_last_of(L"\\/") + 1);
+	faceFile_ = folder + L"ScreenPresence_" + std::wstring(name.begin(), name.end()) + L".dat";
+	drawing_ = Load(faceFile_);
+	BeginAnew();
+	faceChangedAt_ = now;
+}
+
+void FacePerformance::ChangeColour(const std::string& name)
+{
+	drawing_ = Load(faceFile_, {1, ColourWithName(name)});
+	BeginAnew();
+}
+
+// The lines of the last drawing are gone with it.
+void FacePerformance::BeginAnew()
+{
 	acting_ = face::FaceActing{};
 	acting_.UseManners(*Face().manners);
-	faceChangedAt_ = now;
 }
 
 FacePerformance::Result FacePerformance::DrawNext(double now, std::vector<uint8_t>& picture)

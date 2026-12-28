@@ -12,12 +12,13 @@ namespace crt_glass
 	{
 		// The places and the roundness are measured in the game's models; the rim is chosen by eye.
 		constexpr Shape kShapes[kKinds] = {
-			// middle        half the size   round  rim: width, brightness, full shine at
-			{0.507f, 0.481f, 0.479f, 0.375f, 3.3f, 0.095f, 122, 60},  // kRobotScreen
-			{0.495f, 0.499f, 0.476f, 0.486f, 9, 0.05f, 250, 45},      // kBigScreen
+			// middle        half the size   round  rim: width, brightness, full shine at; scan lines
+			{0.507f, 0.481f, 0.479f, 0.375f, 3.3f, 0.095f, 122, 60, 1024 / 6.0f},  // kRobotScreen
+			{0.495f, 0.499f, 0.476f, 0.486f, 9, 0.05f, 250, 45, 180},              // kBigScreen
 		};
 
-		std::atomic<int> g_strengthPercent[kKinds];
+		std::atomic<int> g_curves[kKinds];
+		std::atomic<int> g_scanLines[kKinds];
 	}
 
 	const Shape& ShapeOf(Kind kind)
@@ -25,13 +26,14 @@ namespace crt_glass
 		return kShapes[kind];
 	}
 
-	int StrengthPercent(Kind kind)
+	Look LookOf(Kind kind)
 	{
-		return g_strengthPercent[kind];
+		return {g_curves[kind], g_scanLines[kind]};
 	}
 
-	void SetStrengthPercent(Kind kind, int percent)
+	void SetLook(Kind kind, const Look& look)
 	{
-		g_strengthPercent[kind] = percent;
+		g_curves[kind] = look.curve;
+		g_scanLines[kind] = look.scanLines;
 	}
 }

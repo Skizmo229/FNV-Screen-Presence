@@ -35,6 +35,7 @@ struct SoloRobot
 	const wchar_t* faceFile = nullptr;   // of a robot that waits with other mouths than a shut one
 	int bigScreenLeft = 0;               // it is a big screen: its picture is wider, and is looked at from here on
 	uint32_t besideId = 0;               // the one beside it has a face of its own as well
+	ColourChoice Config::*colour = nullptr;  // the setting of the colour of its screen
 
 	bool IsBigScreen() const { return bigScreenLeft > 0; }
 };

@@ -44,7 +44,7 @@ namespace
 		Picture even(width, height);
 		std::fill(even.points.begin(), even.points.end(), kBrightness);
 		Picture seen(width, height);
-		crt_glass::Lens(width, height, kind, kUsualStrength).Draw(even.points.data(), seen.points.data());
+		crt_glass::Lens(width, height, kind, {kUsualStrength}).Draw(even.points.data(), seen.points.data());
 		const int step = BiggestStep(seen, crt_glass::ShapeOf(kind));
 		Tell("%s: from one point to the next the light changes by %d of 200 at most", name, step);
 		Check(step <= 3, "the light falls off softly, without an outline");
@@ -53,9 +53,9 @@ namespace
 		crt_glass::View view;
 		view.roll = {0, 0.4f, 1.4f, 0.7f};
 		Picture rolling(width, height);
-		crt_glass::SetStrengthPercent(kind, kUsualStrength);
+		crt_glass::SetLook(kind, {kUsualStrength});
 		crt_glass::PutBehindGlass(even.points, rolling.points.data(), width, height, kind, view);
-		crt_glass::SetStrengthPercent(kind, 0);
+		crt_glass::SetLook(kind, {});
 		Check(view.roll.ChangesPicture() && rolling == seen,
 		      "while the picture rolls the glass stays where it is: its edge, its shade and its light");
 	}

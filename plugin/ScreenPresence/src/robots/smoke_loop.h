@@ -7,6 +7,7 @@
 #pragma once
 
 #include "../faces/drawing/smoke_drawing.h"
+#include "../faces/face_look.h"
 #include "../faces/geometry.h"
 #include "../faces/pose.h"
 #include "../util/busy_mark.h"
@@ -50,7 +51,7 @@ public:
 	~SmokeLoop() { Free(); }
 
 	// Begins to draw it for a face. usual: how that robot looks most of the time.
-	void Start(const std::wstring& faceFile, double brightness, const face::Pose& usual);
+	void Start(const std::wstring& faceFile, const face::FaceLook& look, const face::Pose& usual);
 
 	// Whether it can be used. Never, if this face has no smoke.
 	bool IsReady() const { return isReady_; }
@@ -72,7 +73,7 @@ public:
 	void Free();
 
 private:
-	void Draw(const std::wstring& faceFile, double brightness, const face::Pose& usual);
+	void Draw(const std::wstring& faceFile, const face::FaceLook& look, const face::Pose& usual);
 	void Blend(const PlacedSmoke& smoke, const RECT& area);
 	void WriteWithCopies(IDirect3DTexture9* texture, const RECT& area);
 

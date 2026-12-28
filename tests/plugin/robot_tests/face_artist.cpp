@@ -20,9 +20,9 @@ namespace
 	}
 }
 
-FaceArtist::FaceArtist(const std::wstring& faceFile)
+FaceArtist::FaceArtist(const std::wstring& faceFile, const face::FaceLook& look)
 {
-	if (!drawing_.Load(BesideProgram(faceFile), 1))
+	if (!drawing_.Load(BesideProgram(faceFile), look))
 		throw std::runtime_error("a face file beside the program can't be used");
 }
 

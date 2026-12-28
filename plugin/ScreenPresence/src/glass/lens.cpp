@@ -50,6 +50,7 @@ namespace crt_glass
 		// along a row counts each of those in 65536 steps.
 		constexpr int kWhole = 256;
 		constexpr int kMostLight = 287;
+		constexpr int kMostLightWithGain = static_cast<int>(kMostLight * kMostGain) + 1;
 		constexpr int kFineBits = 16;
 		constexpr int kFine = 1 << kFineBits;
 
@@ -58,11 +59,11 @@ namespace crt_glass
 		// For each number up to the greatest light: the number in all eight places of a register.
 		struct Multipliers
 		{
-			alignas(16) __m128i of[kMostLight + 1];
+			alignas(16) __m128i of[kMostLightWithGain + 1];
 
 			Multipliers()
 			{
-				for (int i = 0; i <= kMostLight; ++i)
+				for (int i = 0; i <= kMostLightWithGain; ++i)
 					of[i] = _mm_set1_epi16(static_cast<short>(i));
 			}
 		};
@@ -110,18 +111,18 @@ namespace crt_glass
 		int lightStep;       // how much lighter each pair of points is than the last one, in 1/kFine of 1/256
 	};
 
-	Lens::Lens(int width, int height, Kind kind, int strengthPercent) :
+	Lens::Lens(int width, int height, Kind kind, const Look& look) :
 		width_(width),
 		height_(height),
 		kind_(kind),
-		strengthPercent_(strengthPercent),
-		tables_(MakeLensTables(width, height, kind, strengthPercent))
+		look_(look),
+		tables_(MakeLensTables(width, height, kind, look))
 	{
 	}
 
-	bool Lens::Fits(int width, int height, Kind kind, int strengthPercent) const
+	bool Lens::Fits(int width, int height, Kind kind, const Look& look) const
 	{
-		return width == width_ && height == height_ && kind == kind_ && strengthPercent == strengthPercent_;
+		return width == width_ && height == height_ && kind == kind_ && look == look_;
 	}
 
 	void Lens::Draw(const uint8_t* picture, uint8_t* result, View view) const
@@ -135,7 +136,7 @@ namespace crt_glass
 	Lens::Slant Lens::SlantOf(const View& view) const
 	{
 		const Shape& shape = ShapeOf(kind_);
-		const float strength = (std::min)(kSlantStrengthLimit, strengthPercent_ / 100.0f);
+		const float strength = (std::min)(kSlantStrengthLimit, look_.curve / 100.0f);
 		Slant slant;
 		slant.shiftRight =
 			static_cast<int>(-kPictureShift * strength * view.fromRight * shape.halfWidth * width_ * kSteps);
@@ -143,7 +144,8 @@ namespace crt_glass
 			static_cast<int>(kPictureShift * strength * view.fromAbove * shape.halfHeight * height_ * kSteps);
 		slant.lighterRight = kSlantShade * strength * view.fromRight;
 		slant.lighterDown = -kSlantShade * strength * view.fromAbove;
-		slant.lightStep = static_cast<int>(slant.lighterRight * 2 / width_ / shape.halfWidth * kWhole * kFine);
+		slant.lightStep =
+			static_cast<int>(slant.lighterRight * 2 / width_ / shape.halfWidth * tables_.gain * kWhole * kFine);
 		return slant;
 	}
 
@@ -170,6 +172,7 @@ namespace crt_glass
 		const size_t rowBytes = static_cast<size_t>(width_) * 4;
 		const int lastX = (width_ - kPointsReadAcross) * kSteps;
 		const int lastY = (height_ - kRowsRead) * kSteps;
+		const int mostLight = static_cast<int>(kMostLight * tables_.gain);
 		for (int y = firstRow; y < endRow; ++y)
 		{
 			const Source* sources = &tables_.sources[static_cast<size_t>(y) * (width_ / 2)];
@@ -179,7 +182,7 @@ namespace crt_glass
 			// how light the slant makes this place; 1 at the middle of the glass
 			const float rowLight = 1 + slant.lighterRight * (0.5f / width_ - shape.middleX) / shape.halfWidth +
 			                       slant.lighterDown * ((y + 0.5f) / height_ - shape.middleY) / shape.halfHeight;
-			int slantLight = static_cast<int>(rowLight * kWhole * kFine) + firstPair * slant.lightStep;
+			int slantLight = static_cast<int>(rowLight * tables_.gain * kWhole * kFine) + firstPair * slant.lightStep;
 			uint8_t* to = result + static_cast<size_t>(y) * rowBytes;
 			memset(to, 0, rowBytes);  // beyond the glass it's black
 			to += static_cast<size_t>(firstPair) * 8;
@@ -190,7 +193,7 @@ namespace crt_glass
 				const size_t from = static_cast<size_t>(fromY >> kStepBits) * width_ + (fromX >> kStepBits);
 				const __m128i colors =
 					PairAt(picture + from * 4, rowBytes, fromX & (kSteps - 1), fromY & (kSteps - 1), times);
-				const int light = (std::min)((std::max)(slantLight >> kFineBits, 0), kMostLight) * Whole(border[from]);
+				const int light = (std::min)((std::max)(slantLight >> kFineBits, 0), mostLight) * Whole(border[from]);
 				const int first = Whole(glassLight[pair * 2]) * light >> kFineBits;
 				const int second = Whole(glassLight[pair * 2 + 1]) * light >> kFineBits;
 				const __m128i lit = _mm_mulhi_epu16(colors, _mm_unpacklo_epi64(times.of[first], times.of[second]));

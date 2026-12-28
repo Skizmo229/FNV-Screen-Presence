@@ -14,10 +14,10 @@ namespace crt_glass
 	{
 		using Lenses = std::vector<std::shared_ptr<const Lens>>;
 
-		std::shared_ptr<const Lens> Find(const Lenses& lenses, int width, int height, Kind kind, int strengthPercent)
+		std::shared_ptr<const Lens> Find(const Lenses& lenses, int width, int height, Kind kind, const Look& look)
 		{
 			for (const auto& lens : lenses)
-				if (lens->Fits(width, height, kind, strengthPercent))
+				if (lens->Fits(width, height, kind, look))
 					return lens;
 			return nullptr;
 		}
@@ -27,23 +27,23 @@ namespace crt_glass
 	{
 		static std::mutex mutex;
 		static Lenses lenses;
-		const int strengthPercent = StrengthPercent(kind);
-		if (strengthPercent <= 0 || width % 2 || width > kMostPoints || height > kMostPoints)
+		const Look look = LookOf(kind);
+		if (!look.ChangesPicture() || width % 2 || width > kMostPoints || height > kMostPoints)
 			return nullptr;
 		{
 			std::lock_guard<std::mutex> lock(mutex);
-			if (auto lens = Find(lenses, width, height, kind, strengthPercent))
+			if (auto lens = Find(lenses, width, height, kind, look))
 				return lens;
 		}
 		// Not under the lock, because the game's thread asks for lenses, too, and would wait. If two threads make the
 		// same one, that of the first is kept.
-		auto made = std::make_shared<const Lens>(width, height, kind, strengthPercent);
+		auto made = std::make_shared<const Lens>(width, height, kind, look);
 		std::lock_guard<std::mutex> lock(mutex);
-		if (auto lens = Find(lenses, width, height, kind, strengthPercent))
+		if (auto lens = Find(lenses, width, height, kind, look))
 			return lens;
-		// those of another strength aren't wanted any more; who still looks through one keeps it that long
+		// those with another look aren't wanted any more; who still looks through one keeps it that long
 		const auto isOutdated = [&](const std::shared_ptr<const Lens>& lens) {
-			return lens->GlassKind() == kind && lens->StrengthPercent() != strengthPercent;
+			return lens->GlassKind() == kind && !(lens->GlassLook() == look);
 		};
 		lenses.erase(std::remove_if(lenses.begin(), lenses.end(), isOutdated), lenses.end());
 		lenses.push_back(made);

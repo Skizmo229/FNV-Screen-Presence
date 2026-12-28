@@ -19,14 +19,14 @@
 103dfc_1: approved; worried; happy @2.200s; wink @3.229s
 10722d_1: approved; happy; friendly @1.440s; curious @2.400s
 10722e_1: approved; worried; happy @1.640s; wink @2.143s
-1132ee_1: happy; nod @1.35s; friendly @Boss; up @upstairs; amazed @get
+1132ee_1: happy; nod @1.35s; friendly @Boss; up @4.580s; amazed @get
 1650ff_1: suspicious
 1650ff_2: sly; suspicious @Benny; stern @Come
 165101_1: happy; nod @Good
 165102_1: amazed; proud @The; happy @High; nod @Suite
 165102_2: happy; amazed @Be; wink @gang
 165102_3: worried; proud @you're; friendly @Any; nod @wait
-165102_4: happy; proud @They're; wink @fancy
+165102_4: happy; proud @=2.360s; wink @fancy
 165103_1: curious; nod @floor
 165104_1: curious; nod @to
 165106_1: proud; nod
@@ -35,7 +35,7 @@
 165109_1: happy; nod
 16510a_1: friendly; curious @Physical
 16510c_1: sorry; friendly @if; stern @you @gotta
-16510d_1: angry; nod @snake; furious @left; nod @rot
+16510d_1: angry; nod @1.720s; furious @left; nod @rot
 16510d_2: fierce
 117b13_1: happy; nod @soon
 157256_1: happy; wink @soon
@@ -50,21 +50,21 @@
 1650f1_1: happy; nod
 16510e_1: happy; wink @visit
 165114_1: friendly; up @boss; proud @waiting
-1650f3_1: happy; amazed @skedaddle; sly @Got; wink @show
+1650f3_1: happy; amazed @1.520s; sly @Got; wink @show
 1650f4_1: friendly; right @top; happy @ridge
 1650f5_1: proud; happy @New; nod @pretty
-1650f6_1: happy; amazed @royal; proud @beats; fierce @So
-1650f7_1: happy; amazed @royal; proud @beats; fierce @So
+1650f6_1: happy; amazed @royal; proud @2.660s; fierce @So
+1650f7_1: happy; amazed @royal; proud @2.840s; fierce @So
 1650f8_1: amazed; nod @4; nod @2; fierce @1
 1650f9_1: fierce; laugh @=1.44s; fierce @Ain't
 1650fa_1: worried; stern @Legion's; nod @move
 1650fb_1: friendly; nod @boss; happy @hear; wink @Evening
-15ffe4_1: amazed; happy @if; nod @friend
+15ffe4_1: amazed; happy @3.020s; nod @friend
 15ffe6_1: happy; nod
 15ffe9_1: surprised; worried @you; nod @bad
 1673d0_1: friendly; wink @seeing
 15ffd5_1: thinking; curious @notion; happy @New; friendly @Reckon; nod @there
-15ffd6_1: thinking; friendly @Nice; suspicious @but; left @but; worried @skin; stern @Watch; nod @yourself
+15ffd6_1: thinking; friendly @Nice; suspicious @3.280s; left @3.280s; worried @skin; stern @Watch; nod @yourself
 15ffd7_1: friendly; sly @this; happy @but; left @office; nod @front
 15ffd8_1: happy; sorry @but; proud @if
 15ffd8_2: sorry; nod @fine
@@ -72,7 +72,7 @@
 15ffda_1: happy; nod @likewise; curious @Is
 15ffdb_1: stern; worried @seeing
 15ffdc_1: worried; curious @that; happy @bucked; friendly @We're; nod @friends
-15ffdd_1: thinking; friendly @but; curious @ask; nod @Novac
+15ffdd_1: thinking; friendly @=2.640s; curious @ask; nod @Novac
 15ffde_1: friendly; curious @road; surprised @surprised; happy @run; nod @time
 15ffeb_1: amazed; happy @here
 1600bf_1: worried; sly @it; happy @Tin; sly @is
@@ -88,12 +88,12 @@
 15553c_1: sly; friendly @friend
 15553d_1: happy; sly @We; suspicious @happen; sly @is
 15553e_1: happy; wink @mentioned
-15553f_1: happy; wink @buckaroo
+15553f_1: happy; wink @1.220s
 155540_1: happy; nod @trails
 155541_1: friendly; proud @trails; wink @pardner
 155542_1: proud; nod @smell; suspicious @trouble; happy @mile
 155543_1: friendly; nod @can; curious @but; friendly @Maybe; wink @favor
-126e0e_1: stern; friendly @since; nod @in
+126e0e_1: stern; friendly @since; nod @2.240s
 126dd9_1: suspicious; left @heard
 126dda_1: suspicious; right @what
 126ddb_1: worried; left
@@ -122,7 +122,7 @@
 126e2d_1: amazed
 126e2e_1: amazed
 151d0b_1: approved; happy; nod @0.360s
-10777c_1: happy; nod @pardner; sly @Might; amazed @fit
+10777c_1: happy; nod @0.560s; sly @Might; amazed @fit
 10777d_1: approved; happy; nod @0.720s
 10b1a3_1: happy; curious @So
 126dc0_1: stern; angry @pucker
@@ -139,14 +139,14 @@
 126e58_1: proud; nod @off
 126eb0_1: surprised; angry @samhill
 126eb1_1: surprised; angry @thinkin'
-126eb2_1: angry; furious @scallywag
+126eb2_1: angry; furious @1.360s
 126e65_1: surprised
 126e66_1: surprised; sorry @goner
 126e67_1: worried; stern @that
 126ea1_1: suspicious; left @outlaw; right @skulking
 126ea2_1: suspicious; stern @Best; nod @lively
 126ea3_1: suspicious; worried @right
-126e74_1: fierce; nod @Hill
+126e74_1: fierce; nod @1.500s
 126e75_1: fierce; laugh @1.55s
 126e76_1: fierce; laugh @1.7s
 126db5_1: surprised; curious @ruckus
@@ -154,7 +154,7 @@
 126ebe_1: stern; angry @quick; nod @it
 126ebf_1: stern; nod @iron
 126dab_1: stern; suspicious @want
-126dac_1: stern; angry @let; nod @fly
+126dac_1: stern; angry @2.080s; nod @fly
 126e14_1: surprised; angry @put; stern @there
 126e15_1: worried
 126dce_1: surprised
@@ -166,7 +166,7 @@
 107776_1: approved; happy; friendly @1.420s; nod @2.620s; proud @3.540s
 10777a_1: thinking; friendly @that; surprised @commotion; worried @Saw; sly @laid
 10777a_2: approved; friendly; worried @2.200s; curious @3.340s; amazed @4.520s; proud @6.280s; happy @7.270s; nod @7.660s
-1083d5_1: friendly; thinking @oh; curious @fifteen; friendly @Before; thinking @hmmm; worried @I; surprised @Odd; worried
+1083d5_1: friendly; thinking @1.640s; curious @fifteen; friendly @Before; thinking @hmmm; worried @I; surprised @Odd; worried
 1083d5_2: approved; friendly; happy @1.904s; proud @4.024s; nod @5.700s
 1083d8_1: thinking; suspicious @rascals; friendly @Some; happy @help; nod @that
 109c9e_1: proud; nod @RobCo; curious @If; happy @brothers; amazed @Victor; wink @howdy
@@ -203,9 +203,9 @@
 11cd1c_2: friendly; happy @It's; up @tower
 11cd1d_1: friendly; happy @Lucky; curious @See; up @tower
 11cd1d_2: proud; happy @And
-11cd1f_1: friendly; sly @I; friendly @but; nod @first
-11cd1f_2: proud; happy @itching; sly @He'll; wink @chilly
-11cd20_1: sorry; sly @I; friendly @but; nod @first
+11cd1f_1: friendly; sly @I; friendly @but; nod @8.660s
+11cd1f_2: proud; happy @itching; sly @He'll; wink @8.540s
+11cd20_1: sorry; sly @I; friendly @4.660s; nod @first
 11cd20_2: proud; happy @itching; sly @He'll; wink @chilly
 11cd21_1: friendly; proud @it; friendly @Seems; sly @Don't
 11cd22_1: worried; suspicious @That; sly @Think

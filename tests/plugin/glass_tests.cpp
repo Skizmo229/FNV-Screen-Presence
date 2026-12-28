@@ -27,6 +27,7 @@ int wmain(int argc, wchar_t** argv)
 	{
 		TestRobotScreen(argv[1]);
 		TestPlainPictures();
+		TestScanLines();
 		TestVideos(argv[2]);
 	}
 	catch (const std::exception& problem)

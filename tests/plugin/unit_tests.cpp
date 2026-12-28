@@ -17,5 +17,6 @@ int main()
 	TestConfig();
 	TestClipLibrary();
 	TestPictureView();
+	TestScreenColoursOfGreys();
 	return FinishChecks();
 }

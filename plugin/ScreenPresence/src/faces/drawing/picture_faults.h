@@ -5,6 +5,7 @@
 // to a line and a dot when the screen goes off.
 #pragma once
 
+#include "../face_look.h"
 #include "../pose.h"
 
 #include <cstdint>
@@ -26,10 +27,10 @@ struct RowFault
 RowFault FaultOfRow(const PictureState& picture, int row);
 
 // Makes a finished picture (BGRX, kPictureSize on each side) lower and brighter, as it is in the first kFacelessStep
-// steps of going off. offStep: which of them; brightness: that of the face, 1 is as the game's own picture.
-void ShrinkPicture(std::vector<uint8_t>& picture, int offStep, double brightness);
+// steps of going off. offStep: which of them; look: that of the face.
+void ShrinkPicture(std::vector<uint8_t>& picture, int offStep, const FaceLook& look);
 
 // A screen on which the picture is only a line, that gets shorter, then a dot, then nothing. offStep: kFacelessStep to
 // kOffSteps - 1; picture: gets size x size points, BGRX. Any thread.
-void DrawFacelessScreen(int offStep, int size, uint32_t* picture, double brightness);
+void DrawFacelessScreen(int offStep, int size, uint32_t* picture, const FaceLook& look);
 }

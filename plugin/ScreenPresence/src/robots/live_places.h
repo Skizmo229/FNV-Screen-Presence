@@ -7,6 +7,7 @@
 // A robot that talks keeps its place until its line is over, and one that dies until its screen has gone off.
 #pragma once
 
+#include "../faces/face_look.h"
 #include "../faces/manners.h"
 #include "grouped_robot.h"
 #include "live_face.h"
@@ -37,7 +38,7 @@ public:
 
 	// Loads the face for the first place; the others are only made when they are needed. kind: for the log; manners:
 	// how this kind of robot behaves. Both have to live as long as this.
-	void Open(const std::wstring& faceFile, double brightness, const char* kind, const face::Manners& manners);
+	void Open(const std::wstring& faceFile, const face::FaceLook& look, const char* kind, const face::Manners& manners);
 
 	// Gives back everything.
 	void Close();
@@ -78,7 +79,7 @@ private:
 
 	LivePlace places_[kPlaces];
 	std::wstring faceFile_;
-	double brightness_ = 1;
+	face::FaceLook look_;
 	const char* kind_ = "";
 	const face::Manners* manners_ = &face::kFriendly;
 };

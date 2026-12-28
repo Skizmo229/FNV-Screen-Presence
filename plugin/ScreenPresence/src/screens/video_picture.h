@@ -59,7 +59,7 @@ public:
 
 private:
 	bool LayGlassOver(const ClipPlayer& player, bool isNew, const Glass& glass);
-	bool Fill(const PixelBuffer& pixels, UINT width, UINT height);
+	bool Fill(const PixelBuffer& pixels, UINT width, UINT height, UINT levels);
 	bool FillRightHalf(const PixelBuffer& pixels, UINT width, UINT height);
 
 	ScreenTexture texture_;

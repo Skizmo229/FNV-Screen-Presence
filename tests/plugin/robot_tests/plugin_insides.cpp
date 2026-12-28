@@ -9,19 +9,34 @@
 #include "glass/picture_view.h"
 #include "robots/faceless_pictures.h"
 
+#include <algorithm>
+#include <vector>
+
+namespace
+{
+	bool IsOneOf(const FacelessPictures& pictures, const IDirect3DTexture9* texture)
+	{
+		for (int i = 0; i < FacelessPictures::kPictures; ++i)
+		{
+			if (texture && texture == pictures.At(i))
+				return true;
+		}
+		return false;
+	}
+}
+
 bool insides::IsSnowOrDarkGlass(const IDirect3DTexture9* texture)
 {
-	for (int i = 0; i < FacelessPictures::kSnow; ++i)
-	{
-		if (texture == g_facelessPictures.Snow(i))
-			return true;
-	}
-	for (int step = face::kFacelessStep; step < face::kOffSteps; ++step)
-	{
-		if (texture == g_facelessPictures.Off(step))
-			return true;
-	}
-	return false;
+	const std::vector<FacelessPictures*>& all = AllFacelessPictures();
+	return std::any_of(all.begin(), all.end(), [=](const auto* pictures) { return IsOneOf(*pictures, texture); });
+}
+
+bool insides::IsSnowOrDarkGlass(const IDirect3DTexture9* texture, const face::ScreenColour& colour)
+{
+	const std::vector<FacelessPictures*>& all = AllFacelessPictures();
+	return std::any_of(all.begin(), all.end(), [&](const auto* pictures) {
+		return pictures->Colour() == colour && pictures->AreReady() && IsOneOf(*pictures, texture);
+	});
 }
 
 bool insides::ShouldSlip(uint32_t robot, double now)

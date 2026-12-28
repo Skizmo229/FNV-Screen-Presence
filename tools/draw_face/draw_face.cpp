@@ -23,6 +23,8 @@
 //             dies                 something kills it; the screen goes off with "off" 0.6 s later
 //             off, on              the screen goes off, or on again
 //             boot:<Name>          a script gives it the face in ScreenPresence_<Name>.dat, from the same folder
+//             colour:<name>        its screen is usual, amber, green or blue from now on, or has a colour such as
+//                                  FF8800; it stops what it is saying
 #include "face_performance.h"
 #include "picture_output.h"
 

@@ -15,8 +15,11 @@
 
 #include <windows.h>
 
+#include <algorithm>
+#include <cmath>
 #include <memory>
 #include <stdexcept>
+#include <string>
 #include <vector>
 
 namespace
@@ -55,6 +58,35 @@ namespace
 		return result;
 	}
 
+	void WithScanLines(const Picture& video)
+	{
+		constexpr int kLevels = 4;
+		for (const int percent : {50, 100, 200})
+		{
+			const crt_glass::Lens lens(video.width, video.height, kBigScreen, {kUsualStrength, percent});
+			SavePicture("house_lines_" + std::to_string(percent) + ".png", SeenThrough(lens, video, {}));
+		}
+		crt_glass::SetLook(kBigScreen, {kUsualStrength, 100});
+		crt_glass::GlassWorker worker;
+		worker.SetPicture(video.points, video.width, video.height, kBigScreen, kLevels);
+		const std::vector<uint8_t> result = WaitForResult(worker);
+		size_t expected = 0;
+		for (int level = 0; level < kLevels; ++level)
+			expected += static_cast<size_t>(video.width >> level) * (video.height >> level) * kPointBytes;
+		// the smallest copy is about as light as the picture
+		Picture smallest(video.width >> 3, video.height >> 3);
+		Picture largest(video.width, video.height);
+		const bool isComplete = result.size() == expected;
+		if (isComplete)
+		{
+			std::copy(result.end() - smallest.points.size(), result.end(), smallest.points.begin());
+			std::copy_n(result.begin(), largest.points.size(), largest.points.begin());
+		}
+		Check(isComplete && std::fabs(MeanBrightness(smallest, kGreen) - MeanBrightness(largest, kGreen)) < 2,
+		      "with scan lines his videos get smaller copies, for when he's further away");
+		crt_glass::SetLook(kBigScreen, {kUsualStrength});
+	}
+
 	void TheThread(const crt_glass::Lens& lens, const Picture& video)
 	{
 		crt_glass::GlassWorker worker;
@@ -90,14 +122,15 @@ void TestVideos(const std::wstring& clip)
 {
 	StartMediaFoundation();
 	const Picture video = FirstPictureOf(clip);
-	crt_glass::SetStrengthPercent(kBigScreen, kUsualStrength);
+	crt_glass::SetLook(kBigScreen, {kUsualStrength});
 	const std::shared_ptr<const crt_glass::Lens> lens = crt_glass::SharedLens(video.width, video.height, kBigScreen);
 	SavePicture("house_flat.png", video);
 	SavePicture("house_front.png", SeenThrough(*lens, video, {}));
 	SavePicture("house_right.png", SeenThrough(*lens, video, {1, 0}));
 	SavePicture("house_left.png", SeenThrough(*lens, video, {-1, 0}));
 	SavePicture("house_below.png", SeenThrough(*lens, video, {0, -0.6f}));
+	WithScanLines(video);
 	TheThread(*lens, video);
 	TheTimeForOnePicture(*lens, video);
-	crt_glass::SetStrengthPercent(kBigScreen, 0);
+	crt_glass::SetLook(kBigScreen, {});
 }

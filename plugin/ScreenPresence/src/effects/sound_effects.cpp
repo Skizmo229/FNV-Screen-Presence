@@ -39,6 +39,15 @@ namespace
 		return attenuation - 2000 * log10(volume / 100.0);
 	}
 
+	// The file of a siren. False if there is none with this number.
+	bool FindSiren(int siren, char (&file)[100])
+	{
+		if (siren < 1 || siren > kSirens)
+			return false;
+		sprintf_s(file, "fx\\npc\\robotsecuritron\\siren\\npc_securitron_siren_%02d.wav", siren);
+		return true;
+	}
+
 	bool Play(void* from, const char* file, const engine::Loudness& loudness)
 	{
 		uint32_t sound;
@@ -64,11 +73,25 @@ namespace
 
 bool sound_effects::PlaySiren(void* robot, int siren, int volume)
 {
-	if (siren < 1 || siren > kSirens || volume <= 0)
-		return false;
 	char file[100];
-	sprintf_s(file, "fx\\npc\\robotsecuritron\\siren\\npc_securitron_siren_%02d.wav", siren);
+	if (volume <= 0 || !FindSiren(siren, file))
+		return false;
 	return Play(robot, file, {AtVolume(kSirenAttenuation[siren - 1], volume), kSirenFullUntil, kSirenSilentFrom});
+}
+
+bool sound_effects::PlaySirenInMenu(int siren, int volume)
+{
+	static uint32_t s_last = engine::kNoSound;
+	if (s_last != engine::kNoSound)
+		engine::StopSound(s_last);
+	s_last = engine::kNoSound;
+	char file[100];
+	if (volume <= 0 || !FindSiren(siren, file))
+		return false;
+	const bool plays = engine::PlaySoundInMenu(file, AtVolume(kSirenAttenuation[siren - 1], volume), s_last);
+	if (s_last != engine::kNoSound)
+		MarkAsOurs(s_last);
+	return plays;
 }
 
 bool sound_effects::PlayCrackle(void* from, Crackle crackle)

@@ -85,13 +85,34 @@ namespace
 		{L"CrackleVolume", &Config::crackleVolume, 0, 200},
 		{L"BrokenGlitches", &Config::brokenGlitches, 0, 200},
 		{L"CrtGlass", &Config::crtGlass, 0, 200},
+		{L"ScanLines", &Config::scanLines, 0, 200},
 		{L"CameraNoise", &Config::cameraNoise, 0, 200},
 		{L"CameraSwitchEvery", &Config::cameraSwitchEvery, 0, 3600},
 		{L"CameraLostEvery", &Config::cameraLostEvery, 0, 3600},
 		{L"BigScreenRollEvery", &Config::bigScreenRollEvery, 0, 3600},
 		{L"BigScreenFlicker", &Config::bigScreenFlicker, 0, 400},
 		{L"BigScreenGlass", &Config::bigScreenGlass, 0, 200},
+		{L"BigScreenScanLines", &Config::bigScreenScanLines, 0, 200},
 		{L"JumpGlitchFrom", &Config::jumpGlitchFrom, 0, 1000},
+	};
+
+	// Each stands for four settings, such as VictorColor, VictorRed, VictorGreen and VictorBlue.
+	struct Colour
+	{
+		const wchar_t* whose;
+		ColourChoice Config::*member;
+		int most;  // the last one in its list
+	};
+
+	constexpr Colour kColours[] = {
+		{L"All", &Config::allColours, ColourChoice::kAllAsInGame},
+		{L"Victor", &Config::victorColour, ColourChoice::kCustom},
+		{L"Jane", &Config::janeColour, ColourChoice::kCustom},
+		{L"Police", &Config::policeColour, ColourChoice::kCustom},
+		{L"Army", &Config::armyColour, ColourChoice::kCustom},
+		{L"YesMan", &Config::yesManColour, ColourChoice::kCustom},
+		{L"Muggy", &Config::muggyColour, ColourChoice::kCustom},
+		{L"BrokenRobots", &Config::brokenRobotsColour, ColourChoice::kCustom},
 	};
 
 	std::wstring ReadText(const std::wstring& file, const wchar_t* key, const wchar_t* usual)
@@ -104,6 +125,35 @@ namespace
 	int ReadNumber(const std::wstring& file, const wchar_t* key, int usual)
 	{
 		return static_cast<int>(GetPrivateProfileIntW(kSection, key, usual, file.c_str()));
+	}
+
+	ColourChoice ReadColour(const std::wstring& file, const Colour& setting)
+	{
+		const std::wstring whose = setting.whose;
+		ColourChoice choice;
+		choice.which = std::clamp(ReadNumber(file, (whose + L"Color").c_str(), choice.which), 0, setting.most);
+		choice.red = std::clamp(ReadNumber(file, (whose + L"Red").c_str(), choice.red), 0, 255);
+		choice.green = std::clamp(ReadNumber(file, (whose + L"Green").c_str(), choice.green), 0, 255);
+		choice.blue = std::clamp(ReadNumber(file, (whose + L"Blue").c_str(), choice.blue), 0, 255);
+		return choice;
+	}
+
+	face::ScreenColour ScreenColourFor(const ColourChoice& choice)
+	{
+		switch (choice.which)
+		{
+		case ColourChoice::kAmber:
+			return face::kAmberScreen;
+		case ColourChoice::kGreen:
+			return face::kGreenScreen;
+		case ColourChoice::kBlue:
+			return face::kBlueScreen;
+		case ColourChoice::kCustom:
+			return {false, static_cast<uint8_t>(choice.red), static_cast<uint8_t>(choice.green),
+			        static_cast<uint8_t>(choice.blue)};
+		default:
+			return face::kUsualScreen;
+		}
 	}
 
 	// Which sirens may sound: the digits 1 to 8 of what the setting says.
@@ -130,6 +180,12 @@ namespace
 	}
 }
 
+face::ScreenColour ScreenColourOf(const ColourChoice& own)
+{
+	const bool hasOwn = g_config.allColours.which == ColourChoice::kNone;
+	return ScreenColourFor(hasOwn ? own : g_config.allColours);
+}
+
 void LoadConfig()
 {
 	const std::wstring file = SettingsFile();
@@ -146,6 +202,14 @@ void LoadConfig()
 		value = std::clamp(ReadNumber(file, setting.key, value), setting.least, setting.most);
 		line += " " + Narrow(setting.key) + "=" + std::to_string(value);
 	}
+	for (const Colour& setting : kColours)
+	{
+		const ColourChoice& choice = config.*setting.member = ReadColour(file, setting);
+		line += " " + Narrow(setting.whose) + "Color=" + std::to_string(choice.which);
+		if (choice.which == ColourChoice::kCustom)
+			line += "(" + std::to_string(choice.red) + "," + std::to_string(choice.green) + "," +
+			        std::to_string(choice.blue) + ")";
+	}
 	config.clipFolder = FolderFromSettings(L"ClipDir");
 	config.audioFolder = FolderFromSettings(L"AudioDir");
 	config.textureName = Narrow(ReadText(file, L"TextureName", L"nvpenthousemetalconsolescreenhouse.dds"));
@@ -157,6 +221,6 @@ void LoadConfig()
 	if (!config.screenEffects)
 		SwitchOffEffects(config);
 	g_config = config;
-	crt_glass::SetStrengthPercent(crt_glass::kRobotScreen, config.crtGlass);
-	crt_glass::SetStrengthPercent(crt_glass::kBigScreen, config.bigScreenGlass);
+	crt_glass::SetLook(crt_glass::kRobotScreen, {config.crtGlass, config.scanLines});
+	crt_glass::SetLook(crt_glass::kBigScreen, {config.bigScreenGlass, config.bigScreenScanLines});
 }

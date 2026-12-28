@@ -25,7 +25,23 @@ namespace
 	bool HasUsualGlass(const Config& read, const Config& usual)
 	{
 		return read.crtGlass == usual.crtGlass && read.bigScreenGlass == usual.bigScreenGlass &&
+		       read.scanLines == usual.scanLines && read.bigScreenScanLines == usual.bigScreenScanLines &&
 		       read.glassFollows == usual.glassFollows && read.glassShine == usual.glassShine;
+	}
+
+	bool HasUsualColours(const Config& read, const Config& usual)
+	{
+		for (ColourChoice Config::*colour :
+		     {&Config::allColours, &Config::victorColour, &Config::janeColour, &Config::policeColour,
+		      &Config::armyColour, &Config::yesManColour, &Config::muggyColour, &Config::brokenRobotsColour})
+		{
+			const ColourChoice& now = read.*colour;
+			const ColourChoice& before = usual.*colour;
+			if (now.which != before.which || now.red != before.red || now.green != before.green ||
+			    now.blue != before.blue)
+				return false;
+		}
+		return true;
 	}
 
 	bool HasUsualStates(const Config& read, const Config& usual)
@@ -62,7 +78,7 @@ void TestUsualSettings()
 		LoadConfig();
 		const Config usual;
 		Check(HasUsualGlitches(g_config, usual) && HasUsualGlass(g_config, usual) && HasUsualStates(g_config, usual) &&
-		          HasUsualPenthouse(g_config, usual) && g_config.screenEffects,
+		          HasUsualPenthouse(g_config, usual) && HasUsualColours(g_config, usual) && g_config.screenEffects,
 		      "ScreenPresence.ini has the same values as the program without it");
 		settings.Set(L"ScreenEffects", L"0");
 		LoadConfig();

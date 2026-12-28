@@ -19,7 +19,10 @@ namespace
 	constexpr wchar_t kSirens[] = L"12345678";
 	constexpr int kSirenCount = 8;
 
+	constexpr wchar_t kMenuSection[] = L"Menu";  // of the menu's file: what isn't a setting
+
 	constexpr double kLookEverySeconds = 0.5;
+	constexpr double kLookEverySecondsWhileOpen = 0.1;
 	constexpr double kMostNumber = 1e6;     // more isn't a value of any setting
 	constexpr DWORD kLongestValue = 64;     // in characters
 	constexpr DWORD kLongestSection = 16384;
@@ -108,16 +111,17 @@ void SettingsMenu::Open(const std::wstring& settingsFile, const std::wstring& va
 		const DWORD error = GetLastError();
 		Log("menu: %s can't be written (error %lu): the menu shows an older value", Narrow(valuesFile_).c_str(), error);
 	}
+	sirenChoices_ = ReadSirenChoices();
 	ReadTimeWritten(timeWritten_);
 	Log("menu: %zu settings, %d brought up to date from ScreenPresence.ini", known_.size(), updated);
 }
 
-std::vector<std::wstring> SettingsMenu::TakeChanges(double now)
+std::vector<std::wstring> SettingsMenu::TakeChanges(double now, bool isOpen)
 {
 	std::vector<std::wstring> changed;
 	if (valuesFile_.empty() || now < lookAt_)
 		return changed;
-	lookAt_ = now + kLookEverySeconds;
+	lookAt_ = now + (isOpen ? kLookEverySecondsWhileOpen : kLookEverySeconds);
 	FILETIME time;
 	if (!ReadTimeWritten(time) || CompareFileTime(&time, &timeWritten_) == 0)
 		return changed;
@@ -131,7 +135,17 @@ std::vector<std::wstring> SettingsMenu::TakeChanges(double now)
 		if (WriteSetting(key, value))
 			changed.push_back(key);
 	}
+	const int sirenChoices = ReadSirenChoices();
+	isSirenChosen_ = isSirenChosen_ || sirenChoices != sirenChoices_;
+	sirenChoices_ = sirenChoices;
 	return changed;
+}
+
+bool SettingsMenu::TakeSirenChoice()
+{
+	const bool isChosen = isSirenChosen_;
+	isSirenChosen_ = false;
+	return isChosen;
 }
 
 // Writes what the menu says into ScreenPresence.ini. False if it says so already, or if it can't be written.
@@ -166,6 +180,12 @@ std::wstring SettingsMenu::ReadSetting(const std::wstring& key) const
 	wchar_t value[kLongestValue];
 	GetPrivateProfileStringW(kSection, key.c_str(), L"", value, kLongestValue, settingsFile_.c_str());
 	return value;
+}
+
+// menu_scripts\OnSiren.gek counts them.
+int SettingsMenu::ReadSirenChoices() const
+{
+	return static_cast<int>(GetPrivateProfileIntW(kMenuSection, L"SirenChosen", 0, valuesFile_.c_str()));
 }
 
 // All values in the menu's file.

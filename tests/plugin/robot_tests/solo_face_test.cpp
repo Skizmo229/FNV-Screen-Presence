@@ -4,6 +4,8 @@
 // See solo_face_test.h. The steps follow each other in one scene: each begins where the last one ended.
 #include "solo_face_test.h"
 
+#include "screen_presence.h"
+#include "seen_colour.h"
 #include "settings/config.h"
 #include "shared/checks.h"
 #include "shared/texture_number.h"
@@ -38,6 +40,8 @@ namespace
 		void SayAnotherLine();
 		void PauseInLine();
 		void PauseBeforeLine();
+		void ChangeColour();
+		void SetColour(SeenColour colour);
 
 		void StayGreenInFight();
 		void TurnRed();
@@ -66,6 +70,7 @@ namespace
 		SayAnotherLine();
 		PauseInLine();
 		PauseBeforeLine();
+		ChangeColour();
 		if (scene_.who.IsBigScreen())
 			StayGreenInFight();
 		else
@@ -222,6 +227,40 @@ namespace
 		Check(scene_.mostOpen > wideOpen_, "and then says his line");
 		scene_.EndVoice(voice);
 		scene_.Run(1.6);
+	}
+
+	// ---------------------------------------------------------------- the colour of the screen
+
+	void SoloFaceTest::SetColour(SeenColour colour)
+	{
+		Choose(g_config.*scene_.who.colour, colour);
+		for (SoloFace* face : {&g_victor, &g_jane, &g_yesMan, &g_yesManScreen})
+			face->Changed(L"a colour");
+		scene_.Run(1.5);
+	}
+
+	void SoloFaceTest::ChangeColour()
+	{
+		// in the game the big screen is green
+		const SeenColour usual = scene_.who.IsBigScreen() ? SeenColour::kGreen : SeenColour::kGrey;
+		bool isRight = IsInColour(scene_.seen, usual);
+		for (SeenColour colour : {SeenColour::kAmber, SeenColour::kGreen, SeenColour::kViolet, SeenColour::kBlue})
+		{
+			SetColour(colour);
+			isRight = isRight && !scene_.picture.ShowsOriginal() && IsInColour(scene_.seen, colour);
+		}
+		Check(isRight, "his screen gets every colour of the menu at once");
+		if (!scene_.who.IsBigScreen())
+		{
+			scene_.robot.SetFighting(true);
+			scene_.Run(1.5);
+			const bool isRed = scene_.RednessNow() > kRed;
+			scene_.robot.SetFighting(false);
+			scene_.Run(4);
+			Check(isRed && IsInColour(scene_.seen, SeenColour::kBlue), "a blue one turns red in a fight, and blue after it");
+		}
+		SetColour(SeenColour::kGrey);
+		Check(IsInColour(scene_.seen, usual), "and it gets its usual colour back");
 	}
 
 	// ---------------------------------------------------------------- fighting

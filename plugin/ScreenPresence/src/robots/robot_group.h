@@ -16,6 +16,8 @@
 
 #include "../engine/voices.h"
 #include "../faces/manners.h"
+#include "../settings/config.h"
+#include "faceless_pictures.h"
 #include "group_drawings.h"
 #include "group_smoke.h"
 #include "grouped_robot.h"
@@ -31,6 +33,7 @@ struct RobotGroupInfo
 	GroupPictures pictures;
 	const wchar_t* faceFile;          // beside the plugin
 	const wchar_t* brightnessSetting;
+	const ColourChoice* colour;       // the setting
 	const char* voiceFolder;          // others may use it too: only the lines in the face file count
 	const bool* isOn;                 // the setting
 	const face::Manners* manners;
@@ -47,13 +50,14 @@ public:
 	// Every frame.
 	void Frame();
 
-	// This setting has been changed in the menu: if it is a part of the finished drawings, they are made anew.
+	// This setting has been changed in the menu: if the finished drawings look different now, they are made anew.
 	void Changed(const wchar_t* setting);
 
 	// Gives all of them the game's own picture back, and frees the memory. why: for the log.
 	void Leave(const char* why);
 
 private:
+	FacelessPictures& Faceless() const { return FacelessPicturesFor(*info_.colour); }
 	// ---- who is here
 	void LookAround(double now);
 	GroupedRobot& Meet(const FoundRobot& found, double now);
@@ -91,6 +95,7 @@ private:
 	GroupSmoke smoke_;
 
 	bool isAwake_ = false;     // the drawings are made, or there already
+	face::FaceLook look_;      // that they are made with
 	bool hasFailed_ = false;   // the face can't be used: the game's own picture stays
 	double lookAt_ = 0;
 	double nearestAt_ = 0;     // when to see who is nearest

@@ -10,9 +10,11 @@
 #include "effects/camera_pictures.h"
 #include "effects/death_screen.h"
 #include "effects/glass_overlays.h"
+#include "effects/light_band.h"
 #include "effects/picture_rolls.h"
 #include "effects/random_glitches.h"
 #include "engine/picture_place.h"
+#include "faces/face_look.h"
 #include "robots/crackle_watcher.h"
 
 #include <d3d9.h>
@@ -23,6 +25,8 @@ namespace insides
 {
 	// Whether a texture is one of the pictures that show no face: snow, or a screen that is off.
 	bool IsSnowOrDarkGlass(const IDirect3DTexture9* texture);
+	// And whether it is one of those for a screen of this colour.
+	bool IsSnowOrDarkGlass(const IDirect3DTexture9* texture, const face::ScreenColour& colour);
 
 	// ---- the random glitches of a robot's picture, seen from whoever draws its face live
 

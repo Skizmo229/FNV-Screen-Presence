@@ -3,7 +3,7 @@
 """Puts the mod together in build/mod, laid out as it is installed: its contents belong in the game's Data folder.
 
     NVSE/Plugins/   the plugin, its settings, the face files and the camera pictures
-    MCM/, Config/   the settings menu
+    MCM/, Config/   the settings menu; its scripts are in NVSE/user_defined_functions/
     textures/       the two still pictures of Mr. House that are seen where no video plays
 
 A mod manager can use the folder as it is (install.py links it into Mod Organizer), so putting it together again leaves

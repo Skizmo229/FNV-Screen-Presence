@@ -100,6 +100,7 @@ private:
 	double gameSeenUntil_ = kNever;  // so long what the game does is to be seen
 
 	// On a big screen.
+	int framesRolled_ = 0;  // in a row, counted up to where it is a roll for certain
 	bool gameRolls_ = false;
 	bool gameRollIsShown_ = false;
 	double lastRolledAt_ = 0;

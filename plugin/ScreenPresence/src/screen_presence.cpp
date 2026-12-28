@@ -8,8 +8,10 @@
 #include "effects/big_screen_light.h"
 #include "effects/death_screen.h"
 #include "effects/glass_overlays.h"
+#include "effects/light_band.h"
 #include "effects/picture_rolls.h"
 #include "effects/random_glitches.h"
+#include "effects/sound_effects.h"
 #include "engine/fight_lines.h"
 #include "engine/game_data.h"
 #include "engine/menus.h"
@@ -24,38 +26,41 @@
 
 namespace
 {
-	// what it is called in the log, its picture in the game, its parts, the setting of its brightness, its voices,
-	// its places in the game, and the setting that switches it on
+	// what it is called in the log, its picture in the game, its parts, the settings of its brightness and its colour,
+	// its voices, its places in the game, and the setting that switches it on
 	const SoloFaceInfo kVictor = {
-		"victor", "victor_neutral.dds", L"ScreenPresence_Victor.dat", L"VictorBrightness", "\\robotvictor\\",
-		engine::kVictors, &g_config.victor};
+		"victor", "victor_neutral.dds", L"ScreenPresence_Victor.dat", L"VictorBrightness",
+		&g_config.victorColour, "\\robotvictor\\", engine::kVictors, &g_config.victor};
 	const SoloFaceInfo kJane = {
-		"jane", "jane_neutral.dds", L"ScreenPresence_Jane.dat", L"JaneBrightness", "\\femaleadult05\\",
-		engine::kJanes, &g_config.jane};
+		"jane", "jane_neutral.dds", L"ScreenPresence_Jane.dat", L"JaneBrightness",
+		&g_config.janeColour, "\\femaleadult05\\", engine::kJanes, &g_config.jane};
 	const SoloFaceInfo kYesMan = {
-		"yes man", "yesman_neutral.dds", L"ScreenPresence_YesMan.dat", L"YesManBrightness", "\\robotyesman\\",
-		engine::kYesMen, &g_config.yesMan, false, true};
+		"yes man", "yesman_neutral.dds", L"ScreenPresence_YesMan.dat", L"YesManBrightness",
+		&g_config.yesManColour, "\\robotyesman\\", engine::kYesMen, &g_config.yesMan, false, true};
 	const SoloFaceInfo kYesManScreen = {
 		"yes man's big screen", "nvpenthousemetalconsolescreenyesman.dds", L"ScreenPresence_YesMan.dat",
-		L"YesManBrightness", "\\robotyesman\\",
+		L"YesManBrightness", &g_config.yesManColour, "\\robotyesman\\",
 		engine::kYesManScreens, &g_config.yesMan, true};
 
 	const RobotGroupInfo kPolice = {
 		"police", {"police_neutral.dds", "police_alert.dds"}, L"ScreenPresence_Police.dat", L"PoliceBrightness",
-		"\\robotvictor\\", &g_config.police, &face::kOfficial, true};
+		&g_config.policeColour, "\\robotvictor\\", &g_config.police, &face::kOfficial, true};
 	const RobotGroupInfo kArmy = {
 		"army", {"infantry_neutral.dds", "infantry_alert.dds"}, L"ScreenPresence_Army.dat", L"ArmyBrightness",
-		"\\robotvictor\\", &g_config.army, &face::kSoldier, true, true};
+		&g_config.armyColour, "\\robotvictor\\", &g_config.army, &face::kSoldier, true, true};
 	// Old World Blues
 	const RobotGroupInfo kMuggy = {
 		"muggy", {"muggy_d.dds", ""}, L"ScreenPresence_Muggy.dat", L"MuggyBrightness",
-		"\\nvdlc03muggyvoicesinkmale\\", &g_config.muggy, &face::kNeurotic, false, true};
+		&g_config.muggyColour, "\\nvdlc03muggyvoicesinkmale\\", &g_config.muggy, &face::kNeurotic,
+		false, true};
 	const RobotGroupInfo kBerserk = {
 		"berserk", {"beserksecuritron_d.dds", ""}, L"ScreenPresence_Berserk.dat", L"BrokenRobotsBrightness",
-		"\\nvdlc03berserksecuritron\\", &g_config.brokenRobots, &face::kBroken};
+		&g_config.brokenRobotsColour, "\\nvdlc03berserksecuritron\\",
+		&g_config.brokenRobots, &face::kBroken};
 	const RobotGroupInfo kNoSignal = {
 		"no signal", {"nullsecuritron_d.dds", ""}, L"ScreenPresence_Null.dat", L"BrokenRobotsBrightness",
-		"\\nvdlc03damagedsecuritron\\", &g_config.brokenRobots, &face::kBroken};
+		&g_config.brokenRobotsColour, "\\nvdlc03damagedsecuritron\\",
+		&g_config.brokenRobots, &face::kBroken};
 
 	// what it is called in the log, its picture in the game, the setting with the folder of its clips, its voices,
 	// whether only the right half of the picture is the video, the part of the dam's screens, and the setting that
@@ -146,11 +151,20 @@ namespace
 				face->Changed(setting.c_str());
 			for (RobotGroup* group : kRobotGroups)
 				group->Changed(setting.c_str());
-			if (!_wcsicmp(setting.c_str(), L"CrtGlass"))
-				g_facelessPictures.MakeAgain();
+			if (!_wcsicmp(setting.c_str(), L"CrtGlass") || !_wcsicmp(setting.c_str(), L"ScanLines"))
+				for (FacelessPictures* pictures : AllFacelessPictures())
+					pictures->MakeAgain();
 		}
 		if (s_dataLoaded && !s_fightLinesAllowed)
 			AllowFightLines();
+	}
+
+	// The siren that has just been chosen in the menu is heard there.
+	void PlayChosenSiren()
+	{
+		const int siren = g_config.sirenSounds.empty() ? 0 : g_config.sirenSounds[0] - '0';
+		if (!sound_effects::PlaySirenInMenu(siren, g_config.sirenVolume))
+			Log("menu: siren %d at %d %% can't be played", siren, g_config.sirenVolume);
 	}
 
 	// Whether a key has gone down since the last frame.
@@ -187,6 +201,9 @@ namespace
 		g_randomGlitches.Leave();
 		g_glassOverlays.Leave();
 		g_bigScreenLight.Leave();
+		g_lightBand.Leave();
+		g_houseKeeper.Leave();
+		g_yesManKeeper.Leave();
 		g_deathScreen.Leave();
 		for (RobotGroup* group : kRobotGroups)
 			group->Leave(why);
@@ -206,9 +223,11 @@ void StartScreenPresence()
 // The order matters: who is there and what the game's animations want comes before the faces, which are drawn after it.
 void RunFrame()
 {
-	const std::vector<std::wstring> changed = g_settingsMenu.TakeChanges(NowSeconds());
+	const std::vector<std::wstring> changed = g_settingsMenu.TakeChanges(NowSeconds(), engine::GamePaused());
 	if (!changed.empty())
 		ApplyChangedSettings(changed);
+	if (g_settingsMenu.TakeSirenChoice())
+		PlayChosenSiren();
 	ReadKeys();
 
 	// the big screens: is the face to be seen, and what does Mr. House say?
@@ -221,6 +240,7 @@ void RunFrame()
 	g_pictureRolls.Frame(NowSeconds());
 	g_glassOverlays.Frame(NowSeconds());
 	g_bigScreenLight.Frame(NowSeconds());
+	g_lightBand.Frame(NowSeconds());
 	g_deathScreen.Frame(NowSeconds());
 	g_crackleWatcher.Frame(NowSeconds());
 	g_faceChanges.Frame(NowSeconds());

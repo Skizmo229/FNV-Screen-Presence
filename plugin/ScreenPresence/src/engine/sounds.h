@@ -32,7 +32,11 @@ namespace engine
 	// the game made none. False if it can't be played.
 	bool PlaySoundFrom(void* ref, const char* file, const Loudness& loudness, uint32_t& id);
 
-	// Stops a sound that the game plays.
+	// Plays a file (below Data\Sound) from nowhere in particular, also while a menu is open. quieter: than the file, in
+	// hundredths of a decibel; 0 to kSilent. id, and what is returned: as above.
+	bool PlaySoundInMenu(const char* file, double quieter, uint32_t& id);
+
+	// Stops a sound that plays.
 	void StopSound(uint32_t id);
 
 	// Makes a sound that already plays so much quieter than its file, in hundredths of a decibel; 0 to kSilent.

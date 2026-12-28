@@ -14,12 +14,12 @@
 
 namespace crt_glass
 {
-	// The lens for pictures of that size, shared by all who ask for it. Null if this glass is switched off, if width is
-	// an odd number, or if the picture is larger than kMostPoints (lens_tables.h). The first of a size and strength has
-	// to be made, which takes up to a few tenths of a second.
+	// The lens for pictures of that size, shared by all who ask for it. Null if this glass doesn't change a picture, if
+	// width is an odd number, or if the picture is larger than kMostPoints (lens_tables.h). The first of a size and look
+	// has to be made, which takes up to a few tenths of a second.
 	std::shared_ptr<const Lens> SharedLens(int width, int height, Kind kind);
 
-	// Draws the picture behind the glass, rolled and seen as view says; if the glass is switched off, only rolled. Both
+	// Draws the picture behind the glass, rolled and seen as view says; if there is none, only rolled. Both
 	// are BGRX and not the same memory. picture may be longer than width x height points: the rest is ignored.
 	void PutBehindGlass(const std::vector<uint8_t>& picture, uint8_t* result, int width, int height, Kind kind,
 	                    const View& view = {});

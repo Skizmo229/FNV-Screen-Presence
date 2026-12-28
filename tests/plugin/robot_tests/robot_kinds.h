@@ -33,6 +33,7 @@ struct RobotKind
 	RECT mouth;                        // on a screen of kSeenSize
 	Channel mouthChannel;              // in which it is seen best
 	RECT eyes;
+	ColourChoice Config::*colour = nullptr;  // the setting of the colour of their screens
 	bool isBroken = false;             // its picture never holds still: nothing can be said about its mouth
 	bool hasSiren = false;             // it chirps when something alerts it, and when a fight begins
 	bool waitsWithOtherMouths = false; // not only with a shut one

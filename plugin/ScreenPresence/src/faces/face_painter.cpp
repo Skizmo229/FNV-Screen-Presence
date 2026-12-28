@@ -11,11 +11,11 @@
 
 namespace face
 {
-FacePainter::FacePainter(const std::wstring& faceFile, double brightness, Target target) :
+FacePainter::FacePainter(const std::wstring& faceFile, const FaceLook& look, Target target) :
 	target_(target), drawing_(new FaceDrawing)
 {
 	busy_.Set(true);
-	thread_ = std::thread([this, faceFile, brightness] { Run(faceFile, brightness); });
+	thread_ = std::thread([this, faceFile, look] { Run(faceFile, look); });
 }
 
 FacePainter::~FacePainter()
@@ -76,11 +76,11 @@ double FacePainter::MsPerDrawing()
 	return drawings_ ? drawingMs_ / drawings_ : 0;
 }
 
-void FacePainter::Run(const std::wstring& faceFile, double brightness)
+void FacePainter::Run(const std::wstring& faceFile, const FaceLook& look)
 {
 	try
 	{
-		const bool isLoaded = drawing_->Load(faceFile, brightness);
+		const bool isLoaded = drawing_->Load(faceFile, look);
 		const bool isUsable = isLoaded && (target_ == Target::kRobot || drawing_->Face().hasBigScreen);
 		state_ = isUsable ? State::kReady : State::kFailed;
 		Order order;

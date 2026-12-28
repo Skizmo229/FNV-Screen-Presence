@@ -10,6 +10,7 @@
 // the texture of its own (texture_copies.h), and those who draw the faces leave that robot alone.
 #pragma once
 
+#include "../settings/config.h"
 #include "texture_copies.h"
 
 #include <cstdint>
@@ -52,7 +53,8 @@ private:
 		uint32_t robot;
 		void* ref;
 		double began;
-		bool isVictor;            // he comes or leaves
+		const ColourChoice* colour;  // the setting that the snow has its colour from
+		bool isVictor = false;       // he comes or leaves
 		bool isFaceReady = false;
 	};
 

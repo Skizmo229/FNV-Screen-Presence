@@ -5,7 +5,28 @@
 // one does. The values here are the usual ones; a test compares them with the ScreenPresence.ini that is shipped.
 #pragma once
 
+#include "../faces/face_look.h"
+
 #include <string>
+
+// The colour of somebody's screens.
+struct ColourChoice
+{
+	enum Which
+	{
+		kNone,       // for one kind of robot: as in the game; for all of them: each kind has its own
+		kAmber,
+		kGreen,
+		kBlue,
+		kCustom,
+		kAllAsInGame  // only for all of them
+	};
+
+	int which = kNone;
+	int red = 190;  // the custom one, from 0 to 255
+	int green = 120;
+	int blue = 255;
+};
 
 struct Config
 {
@@ -26,6 +47,16 @@ struct Config
 	bool yesMan = true;
 	bool muggy = true;
 	bool brokenRobots = true;
+
+	// The colours of their screens; which one counts says ScreenColourOf
+	ColourChoice allColours;
+	ColourChoice victorColour;
+	ColourChoice janeColour;
+	ColourChoice policeColour;
+	ColourChoice armyColour;
+	ColourChoice yesManColour;
+	ColourChoice muggyColour;
+	ColourChoice brokenRobotsColour;
 
 	// How they behave
 	bool eyesFollow = true;      // the eyes follow the player
@@ -61,7 +92,8 @@ struct Config
 	bool redAlertTear = true;    // the picture tears while it changes its colour
 	int brokenGlitches = 100;    // how badly the broken robots' pictures slip, percent
 	int crtGlass = 100;          // the curved glass of the robots' screens, percent
-	bool glassFollows = true;    // its light changes as the player walks around it
+	int scanLines = 50;          // on the robots' screens, percent
+	bool glassFollows = true;    // the light of the glass changes as the player walks around it
 	bool glassShine = true;      // the reflection on the glass
 
 	// The penthouse
@@ -75,11 +107,15 @@ struct Config
 	int bigScreenFlicker = 100;  // percent of the original
 	bool bigScreenLine = true;   // the light line that runs down over the picture
 	int bigScreenGlass = 100;    // percent
+	int bigScreenScanLines = 50;  // percent
 	bool jumpGlitches = true;    // a glitch hides the jump from one of Mr. House's videos to another
 	int jumpGlitchFrom = 100;    // how big a jump has to be, percent of the usual; 0 = always
 };
 
 extern Config g_config;
+
+// The colour that this kind of robot has now: that of all of them, or else its own. own: one of g_config.
+face::ScreenColour ScreenColourOf(const ColourChoice& own);
 
 // Reads ScreenPresence.ini into g_config, and writes to the log what it says.
 void LoadConfig();

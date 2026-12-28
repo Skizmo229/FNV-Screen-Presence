@@ -2,10 +2,12 @@
 // Copyright (C) 2026 Screen Presence contributors
 //
 // The colours of a face. Everything is drawn in greys; the last step looks up the colour of each brightness here, in
-// one of two tables: the usual one, and the one of an alert.
+// one of two tables: the one for when all is calm, and the one of an alert. The settings may give the first one another
+// colour; an alert is always red.
 #pragma once
 
 #include "../face_limits.h"
+#include "../face_look.h"
 
 #include <cstdint>
 
@@ -22,6 +24,5 @@ struct FaceColours
 	const uint32_t* Table(bool isRed) const { return isRed ? red : calm; }
 };
 
-// brightness: from the settings; 1 is as light as the game's own picture.
-void MakeColours(const FaceFile& face, double brightness, FaceColours& colours);
+void MakeColours(const FaceFile& face, const FaceLook& look, FaceColours& colours);
 }

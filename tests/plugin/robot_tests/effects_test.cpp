@@ -65,6 +65,7 @@ void TestEffects(const RobotKind& kind, const Voices& voices)
 	g_config.reboot = false;
 	g_config.*kind.areOthersOn = false;
 	scene->Run(3);
+	TestScreenColours(*scene);
 	if (kind.isBroken)
 		TestBrokenGlitches(*scene);
 	else

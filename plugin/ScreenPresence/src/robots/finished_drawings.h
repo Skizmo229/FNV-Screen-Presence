@@ -9,6 +9,7 @@
 // drawings get smoke that stands still.
 #pragma once
 
+#include "../faces/face_look.h"
 #include "../faces/geometry.h"
 #include "../faces/pose.h"
 #include "../screens/screen_texture.h"
@@ -44,8 +45,8 @@ class FinishedDrawings
 public:
 	~FinishedDrawings() { Free(); }
 
-	// Begins to draw them. brightness: 1 is as light as the game's own picture.
-	void Start(const std::wstring& faceFile, double brightness, std::vector<PlannedDrawing> plan);
+	// Begins to draw them.
+	void Start(const std::wstring& faceFile, const face::FaceLook& look, std::vector<PlannedDrawing> plan);
 
 	// Whether they have been started, and not given back since.
 	bool IsStarted() const { return isStarted_; }
@@ -83,7 +84,7 @@ private:
 		std::unique_ptr<ScreenTexture> texture;
 	};
 
-	void Draw(const std::wstring& faceFile, double brightness, bool hasSmoke, std::vector<PlannedDrawing>& plan);
+	void Draw(const std::wstring& faceFile, const face::FaceLook& look, bool hasSmoke, std::vector<PlannedDrawing>& plan);
 
 	std::thread thread_;
 	BusyMark busy_;

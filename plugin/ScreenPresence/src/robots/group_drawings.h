@@ -6,6 +6,7 @@
 // a robot needs them, and given back when none has needed them for a while.
 #pragma once
 
+#include "../faces/face_look.h"
 #include "finished_drawings.h"
 
 #include <string>
@@ -53,7 +54,7 @@ class GroupDrawings
 {
 public:
 	// Begins with the calm ones. manners: how this kind of robot looks; they have to live as long as this.
-	void Start(const std::wstring& faceFile, double brightness, const face::Manners& manners);
+	void Start(const std::wstring& faceFile, const face::FaceLook& look, const face::Manners& manners);
 
 	// Once per frame: makes one more texture of each set.
 	void MakeTextures();
@@ -88,7 +89,7 @@ private:
 	FinishedDrawings red_;
 	FinishedDrawings suspicious_;
 	std::wstring faceFile_;
-	double brightness_ = 1;
+	face::FaceLook look_;
 	const face::Manners* manners_ = nullptr;
 	double redNeededAt_ = 0;
 	double suspiciousNeededAt_ = 0;

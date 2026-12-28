@@ -5,19 +5,56 @@
 #include "big_screen_drawing.h"
 
 #include "../../glass/behind_glass.h"
+#include "screen_colours.h"
 #include "smaller_copies.h"
 
 #include <algorithm>
+#include <array>
 #include <cmath>
 
 namespace face
 {
-void DrawOnBigScreen(const FaceFile& face, const Canvas& upright, const Head& head, double brightness,
+namespace
+{
+	// This screen shows its picture as it is, but the tables of the colours are made for those of the robots, which show
+	// a grey of 121 as light as they can.
+	constexpr double kRobotsLightest = 121.0 / 255;
+
+	// Shows a picture in one other colour.
+	class Recolouring
+	{
+	public:
+		explicit Recolouring(const ScreenColour& screen) : isNeeded_(!screen.isUsual)
+		{
+			for (int grey = 0; isNeeded_ && grey < 256; ++grey)
+				colours_[grey] = Packed(ShownFor(grey * kRobotsLightest, screen), 1 / kRobotsLightest);
+		}
+
+		void Apply(uint32_t* row, int count) const
+		{
+			if (!isNeeded_)
+				return;
+			for (int x = 0; x < count; ++x)
+			{
+				// how light it is, as GreyOf says it, times 256
+				const uint32_t light = 77 * (row[x] >> 16 & 0xFF) + 150 * (row[x] >> 8 & 0xFF) + 29 * (row[x] & 0xFF);
+				row[x] = colours_[light >> 8];
+			}
+		}
+
+	private:
+		bool isNeeded_;
+		std::array<uint32_t, 256> colours_ = {};
+	};
+}
+
+void DrawOnBigScreen(const FaceFile& face, const Canvas& upright, const Head& head, const FaceLook& look,
                      std::vector<uint8_t>& picture)
 {
 	const BigScreen& screen = face.bigScreen;
 	const Point lean = face.leanPoint;
 	const PointMixer& mixer = PointMixer::Shared();
+	const Recolouring recolouring(look.colour);
 	picture.resize(static_cast<size_t>(screen.width) * screen.height * kBytesPerPoint);
 	// one step to the right on the screen, in the upright drawing
 	const double cosine = cos(head.leanDegrees * kPi / 180) / screen.size;
@@ -26,7 +63,7 @@ void DrawOnBigScreen(const FaceFile& face, const Canvas& upright, const Head& he
 	const int stepV = static_cast<int>(floor(-sine * kFractionOne + 0.5));
 	const int stride = upright.Stride();
 	const float sameTone = static_cast<float>(65535 / (256 * screen.sameTone));
-	const float usualLight = static_cast<float>(brightness);
+	const float usualLight = static_cast<float>(look.brightness);
 	// from the point that he leans around to the screen's left edge
 	const double left = -screen.middleOnIt.x - head.right * screen.size +
 	                    (screen.middleOfFace.x - lean.x) * screen.size;
@@ -63,25 +100,15 @@ void DrawOnBigScreen(const FaceFile& face, const Canvas& upright, const Head& he
 			};
 			to[x] = 0xFF000000 | lit(2) << 16 | lit(1) << 8 | lit(0);
 		}
+		recolouring.Apply(to, screen.width);
 	}
 }
 
 void PutBigGlassInFront(const BigScreen& screen, const std::vector<uint8_t>& picture, const crt_glass::View& view,
                         std::vector<uint8_t>& seen)
 {
-	size_t bytes = 0;
-	for (int level = 0; level < kBigScreenLevels; ++level)
-		bytes += static_cast<size_t>(screen.width >> level) * (screen.height >> level) * kBytesPerPoint;
-	seen.resize(bytes);
+	seen.resize(BytesOfLevels(screen.width, screen.height, kBigScreenLevels));
 	crt_glass::PutBehindGlass(picture, seen.data(), screen.width, screen.height, crt_glass::kBigScreen, view);
-	uint8_t* larger = seen.data();
-	for (int level = 0; level + 1 < kBigScreenLevels; ++level)
-	{
-		const int width = screen.width >> level;
-		const int height = screen.height >> level;
-		uint8_t* smaller = larger + static_cast<size_t>(width) * height * kBytesPerPoint;
-		HalvePicture(larger, width, height, smaller);
-		larger = smaller;
-	}
+	MakeSmallerCopies(seen.data(), screen.width, screen.height, kBigScreenLevels);
 }
 }

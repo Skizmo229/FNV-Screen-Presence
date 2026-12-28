@@ -7,6 +7,7 @@
 
 #include "../../glass/picture_view.h"
 #include "../face_file.h"
+#include "../face_look.h"
 #include "../pose.h"
 #include "sprite_painting.h"
 
@@ -15,8 +16,8 @@
 
 namespace face
 {
-// Makes the picture as it is behind the glass, BGRX. upright: his head, put together; brightness: from the settings.
-void DrawOnBigScreen(const FaceFile& face, const Canvas& upright, const Head& head, double brightness,
+// Makes the picture as it is behind the glass, BGRX. upright: his head, put together.
+void DrawOnBigScreen(const FaceFile& face, const Canvas& upright, const Head& head, const FaceLook& look,
                      std::vector<uint8_t>& picture);
 
 // The same picture as it is seen through the curved glass, and its smaller copies behind it. view: from where.

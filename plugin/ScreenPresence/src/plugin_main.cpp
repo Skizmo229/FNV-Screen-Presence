@@ -12,7 +12,7 @@
 
 namespace
 {
-	constexpr UInt32 kPluginVersion = 2;
+	constexpr UInt32 kPluginVersion = 4;
 }
 
 // xNVSE asks who this is. Refuses the editor, and every game but the one whose addresses are in engine/.
@@ -27,7 +27,7 @@ extern "C" __declspec(dllexport) bool NVSEPlugin_Query(const NVSEInterface* nvse
 extern "C" __declspec(dllexport) bool NVSEPlugin_Load(const NVSEInterface* nvse)
 {
 	OpenLog(FolderOf(nullptr) + L"\\ScreenPresence.log");
-	Log("ScreenPresence 1.0.1 loaded");
+	Log("ScreenPresence 1.0.3 loaded");
 	StartScreenPresence();
 	auto* messages = static_cast<NVSEMessagingInterface*>(nvse->QueryInterface(kInterface_Messaging));
 	if (!messages || !messages->RegisterListener(nvse->GetPluginHandle(), "NVSE", HandleMessage))

@@ -24,16 +24,16 @@ namespace
 	constexpr int kSmallPart = 4;
 }
 
-void FinishedDrawings::Start(const std::wstring& faceFile, double brightness, std::vector<PlannedDrawing> plan)
+void FinishedDrawings::Start(const std::wstring& faceFile, const face::FaceLook& look, std::vector<PlannedDrawing> plan)
 {
 	isStarted_ = true;
 	isDrawn_ = false;
 	busy_.Set(true);
 	const bool hasSmoke = g_config.smoke;
-	thread_ = std::thread([this, faceFile, brightness, hasSmoke, plan = std::move(plan)]() mutable {
+	thread_ = std::thread([this, faceFile, look, hasSmoke, plan = std::move(plan)]() mutable {
 		try
 		{
-			Draw(faceFile, brightness, hasSmoke, plan);
+			Draw(faceFile, look, hasSmoke, plan);
 		}
 		catch (const std::exception&)  // out of memory: the game's own picture stays
 		{
@@ -45,11 +45,11 @@ void FinishedDrawings::Start(const std::wstring& faceFile, double brightness, st
 }
 
 // On the thread.
-void FinishedDrawings::Draw(const std::wstring& faceFile, double brightness, bool hasSmoke,
+void FinishedDrawings::Draw(const std::wstring& faceFile, const face::FaceLook& look, bool hasSmoke,
                             std::vector<PlannedDrawing>& plan)
 {
 	const auto artist = std::make_unique<face::FaceDrawing>();
-	if (!artist->Load(faceFile, brightness))
+	if (!artist->Load(faceFile, look))
 		return;
 	std::vector<uint8_t> whole;
 	constexpr size_t kWholeBytes =

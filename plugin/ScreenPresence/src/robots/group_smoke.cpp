@@ -57,9 +57,9 @@ void SmokeScreen::Free()
 	drawing_ = nullptr;
 }
 
-void GroupSmoke::Start(const std::wstring& faceFile, double brightness, const face::Pose& usual)
+void GroupSmoke::Start(const std::wstring& faceFile, const face::FaceLook& look, const face::Pose& usual)
 {
-	loop_.Start(faceFile, brightness, usual);
+	loop_.Start(faceFile, look, usual);
 }
 
 double GroupSmoke::NextAhead()

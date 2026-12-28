@@ -7,12 +7,12 @@
 #include "../effects/picture_rolls.h"
 #include "../engine/menus.h"
 #include "../engine/textures.h"
+#include "../glass/glass_shape.h"
 #include "../settings/config.h"
 #include "../util/clock.h"
 #include "../util/log.h"
 #include "../util/random.h"
 #include "face_changes.h"
-#include "faceless_pictures.h"
 #include "nearest_robot.h"
 
 #include <algorithm>
@@ -27,9 +27,9 @@ namespace
 	constexpr int kMostVoices = 16;
 	constexpr int kDarkGlass = face::kOffSteps - 1;
 
-	// The settings that are a part of the finished drawings, besides the brightness.
+	// The settings that are a part of the finished drawings, besides the brightness and the colour.
 	constexpr const wchar_t* kDrawnSettings[] = {
-		L"CrtGlass", L"Smoke", L"BrokenGlitches", L"ScreenGlitchStrength", L"ScreenEffects"};
+		L"CrtGlass", L"ScanLines", L"Smoke", L"BrokenGlitches", L"ScreenGlitchStrength", L"ScreenEffects"};
 
 	bool IsSame(const wchar_t* setting, const wchar_t* other)
 	{
@@ -64,7 +64,7 @@ void RobotGroup::Frame()
 		return;
 	}
 	seenAt_ = now;
-	g_facelessPictures.MakeNext();
+	Faceless().MakeNext();
 	if (!isAwake_ && !NearestAwake(robots_))  // dead ones only need dark glass
 	{
 		for (GroupedRobot& robot : robots_)
@@ -111,7 +111,8 @@ void RobotGroup::Changed(const wchar_t* setting)
 {
 	const bool isDrawn = std::any_of(std::begin(kDrawnSettings), std::end(kDrawnSettings),
 	                                 [setting](const wchar_t* drawn) { return IsSame(setting, drawn); });
-	if (!isDrawn && !IsSame(setting, info_.brightnessSetting))
+	const bool isRecoloured = isAwake_ && ScreenColourOf(*info_.colour) != look_.colour;
+	if (!isDrawn && !IsSame(setting, info_.brightnessSetting) && !isRecoloured)
 		return;
 	Leave("how it's drawn was changed");
 	lookAt_ = 0;
@@ -218,7 +219,7 @@ void RobotGroup::Forget(GroupedRobot& robot)
 void RobotGroup::KeepPicture(GroupedRobot& robot, void* screen, double now)
 {
 	const bool hasDrawings = isAwake_ && drawings_.AreReady();
-	const bool hasDarkGlass = robot.isDown && g_config.deathScreen && g_facelessPictures.AreReady();
+	const bool hasDarkGlass = robot.isDown && g_config.deathScreen && Faceless().AreReady();
 	if (!hasDrawings && !hasDarkGlass)
 		return;
 	if (hasDrawings)
@@ -247,11 +248,11 @@ void RobotGroup::GiveCopy(GroupedRobot& robot, void* screen)
 		robot.offStep = kDarkGlass;
 	// something has to be on it before the next frame; Show will choose
 	if (robot.offStep >= face::kFacelessStep)
-		robot.copy->SetPicture(g_facelessPictures.Off(robot.offStep));
+		robot.copy->SetPicture(Faceless().Off(robot.offStep));
 	else if (isAwake_ && drawings_.AreReady())
 		robot.copy->SetPicture(drawings_.UsualTexture());
 	else
-		robot.copy->SetPicture(g_facelessPictures.Off(kDarkGlass));
+		robot.copy->SetPicture(Faceless().Off(kDarkGlass));
 }
 
 // The robot doesn't use this copy any more. If a screen still has it, that shows the game's own picture from now on.
@@ -268,14 +269,14 @@ void RobotGroup::LoseCopy(GroupedRobot& robot)
 void RobotGroup::Wake()
 {
 	const int brightnessPercent = ReadBrightnessPercent(info_.brightnessSetting);
-	const double brightness = brightnessPercent / 100.0;
+	look_ = {brightnessPercent / 100.0, ScreenColourOf(*info_.colour)};
 	const std::wstring faceFile = BesidePlugin(info_.faceFile);
 	Log("%s: %zu here, the nearest %.0f units away; brightness %d", info_.name, robots_.size(),
 	    NearestAwake(robots_)->distance, brightnessPercent);
-	places_.Open(faceFile, brightness, info_.name, *info_.manners);
-	drawings_.Start(faceFile, brightness, *info_.manners);
+	places_.Open(faceFile, look_, info_.name, *info_.manners);
+	drawings_.Start(faceFile, look_, *info_.manners);
 	if (info_.smokes && g_config.smoke)
-		smoke_.Start(faceFile, brightness, UsualPose(*info_.manners));
+		smoke_.Start(faceFile, look_, UsualPose(*info_.manners));
 	voiceReader_.Reset();
 	speakers_.Reset();
 	isAwake_ = true;
@@ -395,7 +396,7 @@ void RobotGroup::DrawLive(LivePlace& place, const face::VoicesNow& voices, doubl
 		robot->smokeAhead = faceTime + place.smokeAhead - now;
 	place.isSmokeAligned = true;
 	face.Act(faceTime, place.smokeAhead);
-	if (g_config.crtGlass > 0)
+	if (crt_glass::LookOf(crt_glass::kRobotScreen).ChangesPicture())
 	{
 		crt_glass::View view = g_nearestRobot.ViewOf(robot->id, robot->ref);
 		if (place.isDrawn)
@@ -428,7 +429,7 @@ IDirect3DTexture9* RobotGroup::PictureOf(GroupedRobot& robot, double now)
 	LivePlace* place = places_.Of(robot.id);
 	robot.isLive = place && place->isDrawn;
 	if (!robot.isLive && robot.offStep >= face::kFacelessStep)
-		return g_facelessPictures.Off(robot.offStep);
+		return Faceless().Off(robot.offStep);
 	if (!isAwake_ || !drawings_.AreReady())
 		return nullptr;
 	if (robot.isLive)

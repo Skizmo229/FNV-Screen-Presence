@@ -2,6 +2,42 @@
 
 What players notice, newest first.
 
+## 1.0.3 - 2026-12-28
+
+New: colored screens. The Securitrons can have one color for their whole picture, as on an old monitor: amber, green,
+blue, or any other that you pick. The settings menu has a page for it, "Screen colors":
+
+- "All" gives every screen the same color. Without it, Victor, Jane, the police, the army, Yes Man, Muggy and the broken
+  ones each have their own.
+- With "Custom", a color box appears beside the line. It opens the menu's color picker.
+- Colors change while the menu is still open.
+- Smoke, snow and the screen that goes off have the same color; in a fight the screens still turn red. Yes Man's color
+  also counts for his picture on the big screen in the penthouse. Until you choose a color, everything looks as before.
+
+New: when you choose a siren in the menu, or change its volume, you hear it.
+
+Changed: scan lines are on now, at 50 %, on the Securitrons and on the big screens. With 0 in the menu they are off.
+
+Only the main download is new. The videos of 1.0 and 1.0.1 stay as they are.
+
+## 1.0.2 - 2026-12-28
+
+New: scan lines, as on an old television. Two settings, one for the Securitrons and one for the big screens, say how
+dark it is between the lines. In this version they are off until you switch them on.
+
+Mended: three things on Mr. House's big screen (and Yes Man's) that come from the original game, and were easier to see
+now that the picture moves. All of them happened because the game starts its screen animation anew with every line:
+
+- The whole picture jumped half a screen away for a single frame when a line began.
+- The band of light that runs over the screen jumped back to its beginning, so the screen got darker or lighter in a
+  moment.
+- "Connection Lost" was seen for a quarter of a second at the end of a conversation.
+
+Also: in 19 of Victor's lines, a nod, a wink, a look or a change of his face now comes right on the word it belongs to.
+When he tells how he came to Goodsprings, for example, he looks up as he begins to count the years.
+
+Only the main download is new. The videos of 1.0 and 1.0.1 stay as they are.
+
 ## 1.0.1 - 2026-12-27
 
 - Many of Mr. House's lines begin in the middle of a nod. He stopped before it and was pulled away; now he goes into it
@@ -15,6 +51,6 @@ What players notice, newest first.
 
 The first version: Mr. House's videos on his big screens, on his robot and on the screens at Hoover Dam; the faces of
 Victor, Jane, Yes Man, Muggy, the police, the army and the broken Securitrons of Old World Blues; red alert, siren, hits
-and death; random glitches; curved glass; live security cameras in the penthouse; a settings menu with 61 settings.
+and death; random glitches; curved glass; live security cameras in the penthouse; a settings menu.
 
 Planned for 1.1: Father Elijah in Dead Money.

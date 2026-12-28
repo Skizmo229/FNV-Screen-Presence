@@ -38,6 +38,18 @@ namespace made_up_game
 		++engine::At<uint32_t>(target, engine::kMaterial_Revision);
 	}
 
+	FadeAnimation::FadeAnimation(Material& material) : material_(material)
+	{
+		controller_.At<void*>(engine::kController_Target) = &material;
+		material.At<void*>(engine::kNiObjectNET_Controllers) = &controller_;
+	}
+
+	void FadeAnimation::Write(float alpha)
+	{
+		engine::At<float>(Target(), engine::kMaterial_Alpha) = alpha;
+		++engine::At<uint32_t>(Target(), engine::kMaterial_Revision);
+	}
+
 	MovingPicture::MovingPicture()
 	{
 		seen_.middle[0] = 0.5f;

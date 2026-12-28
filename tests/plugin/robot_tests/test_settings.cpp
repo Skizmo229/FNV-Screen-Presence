@@ -14,8 +14,10 @@ namespace
 	{
 		g_config.crtGlass = 0;
 		g_config.bigScreenGlass = 0;
-		crt_glass::SetStrengthPercent(crt_glass::kRobotScreen, 0);
-		crt_glass::SetStrengthPercent(crt_glass::kBigScreen, 0);
+		g_config.scanLines = 0;
+		g_config.bigScreenScanLines = 0;
+		crt_glass::SetLook(crt_glass::kRobotScreen, {});
+		crt_glass::SetLook(crt_glass::kBigScreen, {});
 	}
 }
 
@@ -32,5 +34,10 @@ void UseUsualSettings()
 
 void SetRobotGlass(int percent)
 {
-	crt_glass::SetStrengthPercent(crt_glass::kRobotScreen, percent);
+	crt_glass::SetLook(crt_glass::kRobotScreen, {percent});
+}
+
+void SetRobotScanLines(int percent)
+{
+	crt_glass::SetLook(crt_glass::kRobotScreen, {0, percent});
 }

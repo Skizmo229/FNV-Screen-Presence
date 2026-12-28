@@ -19,6 +19,10 @@ size_t BytesWithCopies(int size);
 // size * size points are there.
 void MakeSmallerCopies(uint8_t* picture, int size);
 
+// The same for a picture of any shape, for so many levels: the picture itself and levels - 1 copies.
+size_t BytesOfLevels(int width, int height, int levels);
+void MakeSmallerCopies(uint8_t* picture, int width, int height, int levels);
+
 // Makes a picture half as wide and half as high. half: another place in memory.
 void HalvePicture(const uint8_t* picture, int width, int height, uint8_t* half);
 }

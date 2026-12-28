@@ -9,6 +9,7 @@
 #include "../glass/picture_view.h"
 #include "../util/busy_mark.h"
 #include "drawing/face_drawing.h"
+#include "face_look.h"
 #include "pose.h"
 
 #include <atomic>
@@ -33,8 +34,8 @@ public:
 		kBigScreen
 	};
 
-	// Starts the thread, which begins with loading the file. brightness: 1 is as light as the game's own picture.
-	FacePainter(const std::wstring& faceFile, double brightness, Target target = Target::kRobot);
+	// Starts the thread, which begins with loading the file.
+	FacePainter(const std::wstring& faceFile, const FaceLook& look, Target target = Target::kRobot);
 
 	// Waits for the thread, up to a whole drawing: see Retire.
 	~FacePainter();
@@ -80,7 +81,7 @@ private:
 		int owner = 0;  // counts the robots that this face has gone to
 	};
 
-	void Run(const std::wstring& faceFile, double brightness);
+	void Run(const std::wstring& faceFile, const FaceLook& look);
 	bool WaitForOrder(Order& order);
 	void Draw(const Order& order);
 

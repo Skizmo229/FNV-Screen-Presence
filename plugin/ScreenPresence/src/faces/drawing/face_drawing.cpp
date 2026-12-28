@@ -114,12 +114,12 @@ namespace
 
 // ---------------------------------------------------------------- loading
 
-bool FaceDrawing::Load(const std::wstring& path, double brightness)
+bool FaceDrawing::Load(const std::wstring& path, const FaceLook& look)
 {
-	brightness_ = brightness;
+	look_ = look;
 	if (!ReadFaceFile(path, face_) || !MeasureHead())
 		return false;
-	MakeColours(face_, brightness, colours_);
+	MakeColours(face_, look, colours_);
 	neckerchief_.Use(face_.neckerchief);
 	smoke_.Use(face_);
 	return true;
@@ -275,7 +275,7 @@ void FaceDrawing::DrawBehindGlass(const Pose& pose, std::vector<uint8_t>& pictur
 	uint32_t* const points = reinterpret_cast<uint32_t*>(picture.data());
 	if (offStep >= kFacelessStep)
 	{
-		DrawFacelessScreen(offStep, kPictureSize, points, brightness_);
+		DrawFacelessScreen(offStep, kPictureSize, points, look_);
 		return;
 	}
 	PutHeadTogether(pose);
@@ -283,7 +283,7 @@ void FaceDrawing::DrawBehindGlass(const Pose& pose, std::vector<uint8_t>& pictur
 	smoke_.Draw(pose);
 	DrawRows(pose, points);
 	if (offStep >= 0)
-		ShrinkPicture(picture, offStep, brightness_);
+		ShrinkPicture(picture, offStep, look_);
 }
 
 void FaceDrawing::DrawRows(const Pose& pose, uint32_t* picture)
@@ -333,7 +333,7 @@ void FaceDrawing::DrawBigScreen(const Pose& pose, std::vector<uint8_t>& seen)
 void FaceDrawing::DrawBigScreenBehindGlass(const Pose& pose, std::vector<uint8_t>& picture)
 {
 	PutHeadTogether(pose);
-	DrawOnBigScreen(face_, upright_, pose.head, brightness_, picture);
+	DrawOnBigScreen(face_, upright_, pose.head, look_, picture);
 }
 
 void FaceDrawing::PutBigGlassInFront(const std::vector<uint8_t>& picture, const crt_glass::View& view,

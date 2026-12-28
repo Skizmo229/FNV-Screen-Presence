@@ -14,6 +14,9 @@ void TestRobotScreen(const std::wstring& faceFile);
 // follows the player.
 void TestPlainPictures();
 
+// The scan lines on such pictures.
+void TestScanLines();
+
 // A picture of a video, on the thread that draws the glass in the game.
 void TestVideos(const std::wstring& clip);
 

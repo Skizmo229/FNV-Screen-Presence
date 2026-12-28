@@ -51,7 +51,9 @@ def _page(page: settings.Page, values: Mapping[str, str]) -> str:
         if isinstance(line, settings.Heading):
             rows.append(f"| **{line.title}** | | | | |\n")
         else:
-            cells = (f"`{line.key}`", line.title, line.text, line.range_text(), f"`{values[line.key]}`")
+            keys = ", ".join(f"`{key}`" for key in line.keys)
+            usual = ", ".join(f"`{values[key]}`" for key in line.keys)
+            cells = (keys, line.title, line.text, line.range_text(), usual)
             rows.append("| " + " | ".join(cells) + " |\n")
     return f"## {page.title}\n\n{TABLE_HEAD}{''.join(rows)}"
 
@@ -69,12 +71,17 @@ def _file_settings(values: Mapping[str, str]) -> str:
 
 
 def _choices() -> str:
-    """What the numbers of each list mean."""
-    parts = []
+    """What the numbers of each list mean. Settings with the same list share it."""
+    lists: dict[tuple[tuple[str, ...], int, str], list[str]] = {}
     for setting in settings.all_settings():
         if isinstance(setting, settings.Choice):
-            names = "".join(f"{number}. {name}\n" for number, name in enumerate(setting.names, 1))
-            parts.append(f"The values of `{setting.key}`.\n{setting.file_note}\n\n{names}")
+            lists.setdefault((setting.names, setting.first, setting.file_note), []).append(f"`{setting.key}`")
+    parts = []
+    for (names, first, file_note), keys in lists.items():
+        of_what = " and ".join(filter(None, (", ".join(keys[:-1]), keys[-1])))
+        note = f"\n{file_note}" if file_note else ""
+        numbered = "".join(f"- `{number}`: {name}\n" for number, name in enumerate(names, first))
+        parts.append(f"The values of {of_what}.{note}\n\n{numbered}")
     return "\n".join(parts)
 
 

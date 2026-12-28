@@ -68,7 +68,7 @@ A **point** is two `f32`, x and y.
 | bytes | type | what |
 |---|---|---|
 | 8 | text | the kind; the last two digits count its versions |
-| 24,576 | `f32` x 3 x 2048 | **colours**: red, green and blue (0 to 255) for the brightnesses 0, 1/8, 2/8 ... 2047/8 |
+| 24,576 | `f32` x 3 x 2048 | **colours**: red, green and blue (0 to 255) for the brightnesses 0, 1/8, 2/8 ... 2047/8. If the settings give the screen another colour, the plugin takes that instead (`drawing/screen_colours.cpp`) |
 | 24,576 | `f32` x 3 x 2048 | **alert colours**, the same for the red picture of a fight. Only in `FACE0002`; for the other kinds the plugin has them (`drawing/face_colours.cpp`) |
 | 2,097,152 | `u16` x 1024 x 1024 | the **wall**: the brightness (times 256) of what is behind everything that moves. Victor's includes his neck |
 | 2,097,152 | `i16` x 1024 x 1024 | the **grain** of the paper. A point with the brightness b becomes `b + grain * min(b, 90) / 65536`. Dark tones have less of it, black has none |

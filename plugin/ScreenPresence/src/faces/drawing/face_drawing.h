@@ -12,6 +12,7 @@
 
 #include "../../glass/picture_view.h"
 #include "../face_file.h"
+#include "../face_look.h"
 #include "../pose.h"
 #include "face_colours.h"
 #include "neckerchief.h"
@@ -28,9 +29,8 @@ namespace face
 class FaceDrawing
 {
 public:
-	// Reads the file of a face; has to come first, and once. brightness: 1 is as light as the game's own picture. False
-	// if the file can't be used.
-	bool Load(const std::wstring& path, double brightness);
+	// Reads the file of a face; has to come first, and once. False if the file can't be used.
+	bool Load(const std::wstring& path, const FaceLook& look = {});
 
 	// What the file holds; it never changes after Load.
 	const FaceFile& Face() const { return face_; }
@@ -83,7 +83,7 @@ private:
 	void DrawRows(const Pose& pose, uint32_t* picture);
 
 	FaceFile face_;
-	double brightness_ = 1;
+	FaceLook look_;
 	FaceColours colours_;
 	Canvas upright_;  // his head, before it leans
 	Neckerchief neckerchief_;

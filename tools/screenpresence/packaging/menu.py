@@ -21,6 +21,9 @@ from pathlib import Path
 from .. import config
 from . import settings, settings_doc, settings_file
 
+SCRIPTS = config.PLUGIN / "menu_scripts"
+SCRIPT_FOLDER = "ScreenPresence"                            # in the folder where xNVSE looks for scripts
+SCRIPTS_IN_MOD = Path("NVSE") / "user_defined_functions" / SCRIPT_FOLDER
 MENU_FILE = Path("MCM") / "ScreenPresence.json"             # in the mod's folder
 VALUES_FILE = Path("Config") / "ScreenPresenceMenu.ini"
 
@@ -29,21 +32,37 @@ HEADING_TYPE = 0
 CHOICE_TYPE = 1
 NUMBER_TYPE = 2
 SWITCH_TYPE = 5
-LINE_TYPES = {settings.Choice: CHOICE_TYPE, settings.Number: NUMBER_TYPE, settings.Switch: SWITCH_TYPE}
+COLOR_TYPE = 9
+LINE_TYPES = {
+    settings.Choice: CHOICE_TYPE, settings.CustomColor: COLOR_TYPE, settings.Number: NUMBER_TYPE,
+    settings.Switch: SWITCH_TYPE,
+}
+
+
+def _variable(key: str, default: int) -> dict:
+    """A value in the menu's own file."""
+    return {"configINI": f"{settings_file.SECTION}:{key}", "default": default}
 
 
 def _line(line: settings.Heading | settings.Setting, values: Mapping[str, str]) -> dict:
     """One line of a page, as MCM Extender reads it."""
     if isinstance(line, settings.Heading):
         return {"title": line.title, "enable": 1, "type": HEADING_TYPE}
-    value = line.menu_value(int(values[line.key]))
     entry = {
         "title": line.title,
         "enable": 1,
         "type": LINE_TYPES[type(line)],
         "mouse": line.text,
-        "vars": [{"configINI": f"{settings_file.SECTION}:{line.key}", "default": value}],
+        "vars": [_variable(key, line.menu_value(int(values[key]))) for key in line.keys],
     }
+    if line.script:
+        entry["call"] = {"type": "file", "value": f"{SCRIPT_FOLDER}\\{line.script}"}
+    if line.only_if:
+        # a line that isn't usable is hidden, unless "disable" says that it is only grey
+        usual = 0       # of every setting that others depend on
+        entry["state"] = _variable(line.only_if.key, usual) | {"value": line.only_if.value}
+        if not line.only_if.else_hidden:
+            entry["state"]["disable"] = 1
     if isinstance(line, settings.Number):
         entry["scale"] = {
             "valueDecimal": 0,
@@ -85,14 +104,17 @@ def menu_values(values: Mapping[str, str]) -> str:
     """The menu's own file with its values."""
     lines = [f"[{settings_file.SECTION}]\n"]
     for setting in settings.all_settings():
-        lines.append(f"{setting.key} = {setting.menu_value(int(values[setting.key]))}\n")
+        for key in setting.keys:
+            lines.append(f"{key} = {setting.menu_value(int(values[key]))}\n")
     return "".join(lines)
 
 
 def write(mod: Path) -> None:
-    """Writes the menu and its values into the mod's folder."""
+    """Writes the menu, its values and its scripts into the mod's folder."""
     values = settings_file.usual_values()
     files = {MENU_FILE: json.dumps(menu(values), indent="\t") + "\n", VALUES_FILE: menu_values(values)}
+    for script in sorted(SCRIPTS.glob("*.gek")):
+        files[SCRIPTS_IN_MOD / script.name] = script.read_text(encoding="ascii")
     for name, text in files.items():
         path = mod / name
         path.parent.mkdir(parents=True, exist_ok=True)

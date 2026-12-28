@@ -120,7 +120,7 @@ void HouseScreen::Show()
 // The curved glass as the player sees it now: its light follows them, and a rolling picture rolls behind it.
 std::optional<VideoPicture::Glass> HouseScreen::GlassNow()
 {
-	if (g_config.bigScreenGlass <= 0)
+	if (!crt_glass::LookOf(crt_glass::kBigScreen).ChangesPicture())
 		return std::nullopt;
 	crt_glass::View view;
 	uint32_t id = 0;

@@ -41,7 +41,7 @@ namespace
 	public:
 		explicit StillFace(const std::wstring& file)
 		{
-			if (!drawing_.Load(file, 1))
+			if (!drawing_.Load(file))
 				throw std::runtime_error("the file of the face can be read");
 			pose.expression = drawing_.Face().manners->calm;
 			drawing_.HoldStill(pose, 1);
@@ -50,21 +50,23 @@ namespace
 		face::Pose pose;
 
 		// What the plugin puts on the screen, with the smaller copies.
-		const std::vector<uint8_t>& DrawAll(int glassPercent)
+		const std::vector<uint8_t>& DrawAll(int glassPercent) { return DrawAll(crt_glass::Look{glassPercent}); }
+		const std::vector<uint8_t>& DrawAll(const crt_glass::Look& look)
 		{
-			crt_glass::SetStrengthPercent(kRobotScreen, glassPercent);
+			crt_glass::SetLook(kRobotScreen, look);
 			drawing_.Draw(pose, points_);
 			return points_;
 		}
 
 		// The same without the copies.
 		Picture Draw(int glassPercent) { return LargestOf(DrawAll(glassPercent)); }
+		Picture Draw(const crt_glass::Look& look) { return LargestOf(DrawAll(look)); }
 
 		// As the player sees it from there, in two steps: this is how the robot next to the player is drawn.
 		const std::vector<uint8_t>& DrawAllFrom(const crt_glass::View& view)
 		{
 			std::vector<uint8_t> behindGlass;
-			crt_glass::SetStrengthPercent(kRobotScreen, kUsualStrength);
+			crt_glass::SetLook(kRobotScreen, {kUsualStrength});
 			drawing_.DrawBehindGlass(pose, behindGlass);
 			face::FaceDrawing::PutGlassInFront(behindGlass, view, points_);
 			return points_;
@@ -268,6 +270,14 @@ namespace
 	}
 }
 
+// For people to look at.
+static void SaveScanLines(StillFace& still)
+{
+	for (const int percent : {50, 100, 200})
+		SavePicture("lines_" + std::to_string(percent) + ".png",
+		            still.Draw({kUsualStrength, percent}));
+}
+
 void TestRobotScreen(const std::wstring& faceFile)
 {
 	StillFace still(faceFile);
@@ -277,5 +287,6 @@ void TestRobotScreen(const std::wstring& faceFile)
 	AScreenThatIsOff(still);
 	SeenFromTheFront(still);
 	SeenFromTheSides(still);
-	crt_glass::SetStrengthPercent(kRobotScreen, 0);
+	SaveScanLines(still);
+	crt_glass::SetLook(kRobotScreen, {});
 }

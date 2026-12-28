@@ -25,6 +25,12 @@ namespace
 	// comes to rest for moments.
 	constexpr double kRestSeconds = 0.5;
 
+	// On a big screen, a picture that is out of its place for a single frame doesn't roll. At the end of the game's
+	// animations it is a whole turn further than at their beginning, which looks the same. With each new line they start
+	// anew, and the game mixes both for one frame: half way between them, the picture is half a screen off (seen in the
+	// game).
+	constexpr int kFramesOfRoll = 3;
+
 	// How much of the light has to be missing or too much to be a flicker: it is never quite steady either.
 	constexpr float kFlickerShare = 0.08f;
 
@@ -93,6 +99,7 @@ bool RollingPicture::Take(const FoundPicture& found, double now)
 	drawnUntil_ = kNever;
 	glitches_.Stop();
 	gameSeenUntil_ = kNever;
+	framesRolled_ = 0;
 	gameRolls_ = false;
 	gameRollIsShown_ = false;
 	lastRolledAt_ = now;
@@ -173,9 +180,10 @@ bool RollingPicture::ShowsGame(double now)
 
 void RollingPicture::FollowGame(double now, BigScreenRollCounts& counts)
 {
-	if (IsRolled(place_.Wanted()))
+	framesRolled_ = IsRolled(place_.Wanted()) ? std::min(framesRolled_ + 1, kFramesOfRoll) : 0;
+	if (framesRolled_)
 	{
-		if (!gameRolls_)
+		if (!gameRolls_ && framesRolled_ == kFramesOfRoll)
 			BeginGameRoll(now, counts);
 		lastRolledAt_ = now;
 	}

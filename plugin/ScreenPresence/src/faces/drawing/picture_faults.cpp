@@ -5,6 +5,8 @@
 // gives the same picture.
 #include "picture_faults.h"
 
+#include "screen_colours.h"
+
 #include <algorithm>
 #include <cmath>
 
@@ -136,11 +138,6 @@ namespace
 	constexpr double kGlowHeight = 46;   // in points
 	constexpr double kSoftEnds = 7;      // of the line, in points
 	constexpr double kBluePart = 0.97;   // a little less than of the others: a slightly warm light
-
-	uint32_t GreyPoint(uint32_t brightness)
-	{
-		return 0xFF000000 | brightness * 0x10101;
-	}
 }
 
 bool IsFlawless(const PictureState& picture)
@@ -154,12 +151,12 @@ RowFault FaultOfRow(const PictureState& picture, int row)
 }
 
 // Each row becomes the mean of the rows that it takes the place of.
-void ShrinkPicture(std::vector<uint8_t>& picture, int offStep, double brightness)
+void ShrinkPicture(std::vector<uint8_t>& picture, int offStep, const FaceLook& look)
 {
 	const ShrinkStep& step = kShrinking[offStep];
 	uint32_t* const points = reinterpret_cast<uint32_t*>(picture.data());
 	const std::vector<uint32_t> whole(points, points + kPictureSize * kPictureSize);
-	const uint32_t glass = GreyPoint(static_cast<uint32_t>(kDarkGlass * brightness + 0.5));
+	const uint32_t glass = Packed(ShownFor(kDarkGlass, look.colour), look.brightness);
 	std::vector<uint32_t> sums(kPictureSize * 3);
 	for (int y = 0; y < kPictureSize; ++y)
 	{
@@ -192,10 +189,11 @@ void ShrinkPicture(std::vector<uint8_t>& picture, int offStep, double brightness
 	}
 }
 
-void DrawFacelessScreen(int offStep, int size, uint32_t* picture, double brightness)
+void DrawFacelessScreen(int offStep, int size, uint32_t* picture, const FaceLook& look)
 {
 	const FadingLine& line = kLines[offStep - kFacelessStep];
 	const double scale = kPictureSize / static_cast<double>(size);
+	const GreysInColour colours(look.colour, look.brightness);
 	std::vector<float> across(size);
 	for (int x = 0; x < size; ++x)
 	{
@@ -210,10 +208,16 @@ void DrawFacelessScreen(int offStep, int size, uint32_t* picture, double brightn
 		const float down = static_cast<float>(line.light * (core + glow));
 		for (int x = 0; x < size; ++x)
 		{
-			const double light = (kDarkGlass + kLineBrightness * down * across[x]) * brightness;
-			const uint32_t grey = static_cast<uint32_t>((std::min)(255.0, light + 0.5));
+			const double light = kDarkGlass + kLineBrightness * down * across[x];
+			uint32_t& point = picture[static_cast<size_t>(y) * size + x];
+			if (!look.colour.isUsual)
+			{
+				point = colours.At(light);
+				continue;
+			}
+			const uint32_t grey = static_cast<uint32_t>((std::min)(255.0, light * look.brightness + 0.5));
 			const uint32_t blue = static_cast<uint32_t>(grey * kBluePart);
-			picture[static_cast<size_t>(y) * size + x] = 0xFF000000 | grey << 16 | grey << 8 | blue;
+			point = 0xFF000000 | grey << 16 | grey << 8 | blue;
 		}
 	}
 }

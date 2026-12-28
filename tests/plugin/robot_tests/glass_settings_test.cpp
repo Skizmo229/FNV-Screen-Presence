@@ -10,6 +10,7 @@
 #include "test_settings.h"
 
 #include <cmath>
+#include <cstdlib>
 
 namespace
 {
@@ -35,6 +36,36 @@ namespace
 		constexpr RECT kRight = {440, 226, 464, 266};
 		scene.LookAt(robot);
 		return {MeanBrightness(scene.seen, kGreen, kLeft), MeanBrightness(scene.seen, kGreen, kRight)};
+	}
+
+	// By how much each row of points differs from the next, on average.
+	double RowContrast(LifeScene& scene, int robot)
+	{
+		scene.LookAt(robot);
+		const Picture& seen = scene.seen;
+		double sum = 0;
+		int count = 0;
+		for (int y = seen.height / 4; y < seen.height * 3 / 4; ++y)
+			for (int x = seen.width / 4; x < seen.width * 3 / 4; ++x, ++count)
+				sum += std::abs(seen.At(x, y)[kGreen] - seen.At(x, y + 1)[kGreen]);
+		return sum / count;
+	}
+
+	void ScanLinesOnRobots(LifeScene& scene)
+	{
+		const double liveBefore = RowContrast(scene, kLive);
+		const double sharedBefore = RowContrast(scene, kShared);
+		SetRobotScanLines(100);
+		ApplySetting(scene, L"ScanLines");
+		const double live = RowContrast(scene, kLive);
+		const double shared = RowContrast(scene, kShared);
+		SetRobotScanLines(0);
+		ApplySetting(scene, L"ScanLines");
+		const double liveAfter = RowContrast(scene, kLive);
+		Tell("from row to row: %.1f, with scan lines %.1f; another one %.1f and %.1f", liveBefore, live, sharedBefore,
+		     shared);
+		Check(live > liveBefore * 1.5 && shared > sharedBefore * 1.5 && liveAfter < liveBefore * 1.2,
+		      "ScanLines: every robot's picture gets them at once, drawn live or not, and loses them again");
 	}
 }
 
@@ -72,5 +103,7 @@ void TestGlassSettings(LifeScene& scene)
 	SetRobotGlass(0);
 	ApplySetting(scene, L"CrtGlass");
 	scene.StandInFrontOfFirst(0, 300);
+	scene.Run(2);
+	ScanLinesOnRobots(scene);
 	scene.Run(2);
 }

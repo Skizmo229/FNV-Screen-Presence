@@ -9,6 +9,7 @@
 #include "../engine/game_data.h"
 #include "../engine/references.h"
 #include "../engine/voices.h"
+#include "../settings/config.h"
 #include "live_face.h"
 #include "red_alert.h"
 #include "robot_senses.h"
@@ -22,6 +23,7 @@ struct SoloFaceInfo
 	const char* picture;               // the file of the picture in the game that it replaces
 	const wchar_t* faceFile;           // beside the plugin
 	const wchar_t* brightnessSetting;
+	const ColourChoice* colour;       // the setting
 	const char* voiceFolder;           // others may use it too: only the lines in the face file count
 	engine::IdList ids;                // the references that have this face
 	const bool* isOn;                  // the setting
@@ -38,7 +40,7 @@ public:
 	// Every frame.
 	void Frame();
 
-	// This setting has been changed in the menu: if it is a part of how this face looks, it is drawn anew.
+	// This setting has been changed in the menu: if this face looks different now, it is drawn anew.
 	void Changed(const wchar_t* setting);
 
 	// Gives the game its own picture back, and frees the memory. why: for the log.
@@ -57,6 +59,7 @@ private:
 
 	const SoloFaceInfo& info_;
 	LiveFace face_;
+	face::FaceLook look_;        // that it is drawn with
 	engine::VoiceReader voiceReader_;
 	RobotSenses senses_;
 	RedAlert alert_;

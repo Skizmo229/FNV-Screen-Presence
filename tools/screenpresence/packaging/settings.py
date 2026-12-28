@@ -9,7 +9,7 @@ ScreenPresence.ini (settings_file.py), and check() makes sure that the two fit t
 from __future__ import annotations
 
 from collections.abc import Iterator, Mapping
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 
 LINES_PER_PAGE = 36     # so many the Mod Configuration Menu can show
 
@@ -22,12 +22,29 @@ class Heading:
 
 
 @dataclass(frozen=True)
+class OnlyIf:
+    """A line of the menu depends on another setting: it can be used only while that one has this value."""
+
+    key: str
+    value: int              # as the menu's own file has it
+    else_hidden: bool       # otherwise it isn't there at all; or only grey
+
+
+@dataclass(frozen=True)
 class Setting:
     """A setting that the menu shows: its key in ScreenPresence.ini, its name in the menu, and what it does."""
 
     key: str
     title: str
     text: str
+    script: str = field(default="", kw_only=True)
+    """In menu_scripts: what the menu runs after a change, for a setting that counts while the menu is still open."""
+    only_if: OnlyIf | None = field(default=None, kw_only=True)
+
+    @property
+    def keys(self) -> tuple[str, ...]:
+        """Its keys in ScreenPresence.ini: most settings have only the one."""
+        return (self.key,)
 
     def problem(self, value: int) -> str:
         """What is wrong with this value of the setting; "" if it can have it."""
@@ -79,22 +96,41 @@ class Number(Setting):
 
 @dataclass(frozen=True)
 class Choice(Setting):
-    """One of a list. ScreenPresence.ini counts it from 1, the menu's own file from 0."""
+    """One of a list. The menu's own file counts it from 0."""
 
     names: tuple[str, ...]
-    file_note: str      # what ScreenPresence.ini can say beyond that
+    file_note: str = ""     # what ScreenPresence.ini can say beyond that
+    first: int = 0          # the number of the first one in ScreenPresence.ini
 
     def problem(self, value: int) -> str:
         """The list has to be long enough."""
-        return "" if 1 <= value <= len(self.names) else f"{value} is not in the list"
+        return "" if 0 <= self.menu_value(value) < len(self.names) else f"{value} is not in the list"
 
     def range_text(self) -> str:
         """Which values it takes, in words."""
-        return f"1 to {len(self.names)}"
+        return f"{self.first} to {self.first + len(self.names) - 1}"
 
     def menu_value(self, value: int) -> int:
         """Its place in the list, from 0."""
-        return value - 1
+        return value - self.first
+
+
+@dataclass(frozen=True)
+class CustomColor(Setting):
+    """A color box, which opens the menu's color picker. Its key is the beginning of three, for red, green and blue."""
+
+    @property
+    def keys(self) -> tuple[str, ...]:
+        """Red, green and blue, in this order."""
+        return f"{self.key}Red", f"{self.key}Green", f"{self.key}Blue"
+
+    def problem(self, value: int) -> str:
+        """Each of the three is a byte."""
+        return "" if 0 <= value <= 255 else f"{value} is not between 0 and 255"
+
+    def range_text(self) -> str:
+        """Which values it takes, in words."""
+        return "0 to 255 each"
 
 
 @dataclass(frozen=True)
@@ -126,6 +162,30 @@ def _brightness(key: str, of_what: str) -> Number:
     )
 
 
+COLORS = ("As in the game", "Amber", "Green", "Blue", "Custom")
+COLORS_FOR_ALL = ("Each as set below", *COLORS[1:], COLORS[0])      # so the colors have the same numbers in both
+AT_ONCE = "OnMenu.gek"
+SIREN = "OnSiren.gek"
+
+
+def _color(key: str, title: str, text: str) -> tuple[Choice, CustomColor]:
+    """The color of a robot's screen, and beside it the color box for a custom one."""
+    return (
+        Choice(
+            f"{key}Color", title, text, COLORS, script=AT_ONCE, only_if=OnlyIf("AllColor", 0, else_hidden=False)
+        ),
+        _custom_color(key, "Counts while the line on the left says Custom, and All says Each as set below."),
+    )
+
+
+def _custom_color(key: str, text: str) -> CustomColor:
+    """The box appears once Custom is chosen beside it."""
+    custom = COLORS.index("Custom")
+    return CustomColor(
+        key, "Custom color", text, script=AT_ONCE, only_if=OnlyIf(f"{key}Color", custom, else_hidden=True)
+    )
+
+
 FACES = Page("Faces", columns=2, lines=(
     Switch("AutoPlay", "Mr. House", "His videos play when he speaks. Off: the game's own still picture."),
     Number(
@@ -153,6 +213,27 @@ FACES = Page("Faces", columns=2, lines=(
         "The berserk and damaged ones in Old World Blues: their pictures flicker.",
     ),
     _brightness("BrokenRobotsBrightness", "their pictures"),
+))
+
+SCREEN_COLORS = Page("Screen colors", columns=2, lines=(
+    Choice(
+        "AllColor", "All",
+        "One color for the whole picture of every Securitron, as on an old monitor. While it is in use, the lines "
+        "below don't count, and keep what they say.",
+        COLORS_FOR_ALL, script=AT_ONCE,
+    ),
+    _custom_color("All", "Counts while the line on the left says Custom."),
+    *_color("Victor", "Victor", "In a fight his screen still turns red."),
+    *_color("Jane", "Jane", "In a fight her screen still turns red."),
+    *_color("Police", "Police robots", "In a fight their screens still turn red."),
+    *_color("Army", "Army robots", "The Securitrons after their upgrade. In a fight their screens still turn red."),
+    *_color(
+        "YesMan", "Yes Man",
+        "On his robots and on the big screen in the penthouse, which is green in the game. "
+        "In a fight his robots' screens still turn red.",
+    ),
+    *_color("Muggy", "Muggy", "The little robot in Old World Blues."),
+    *_color("BrokenRobots", "Broken Securitrons", "The berserk and damaged ones in Old World Blues."),
 ))
 
 SCREEN_EFFECTS = Page("Screen effects", (
@@ -201,6 +282,12 @@ SCREEN_EFFECTS = Page("Screen effects", (
         "0 = flat, as in the original.",
         0, 200, 10, "%",
     ),
+    Number(
+        "ScanLines", "Scan lines",
+        "The robots' pictures are made of fine lines, as on an old television. This is how dark it is between them. "
+        "0 = no lines.",
+        0, 200, 10, "%",
+    ),
     Switch(
         "GlassFollows", "Glass moves with you",
         "On the closest robot and the big screens, the light and shade of the curved glass change as you walk "
@@ -217,7 +304,7 @@ FIGHTS_AND_DAMAGE = Page("Fights and damage", (
     Switch("RedAlert", "Red screens in a fight", "The robots' screens turn red while they fight."),
     Switch(
         "RedAlertTear", "Tearing picture",
-        "The picture tears for a moment while it turns red, or grey again. Off: it just changes.",
+        "The picture tears for a moment while it turns red, or back. Off: it just changes.",
     ),
     Heading("Hits"),
     Switch("HitFlinch", "Flinching", "They squeeze their eyes shut and jerk when they are hit."),
@@ -265,6 +352,12 @@ PENTHOUSE = Page("Penthouse", (
         "0 = flat, as in the original.",
         0, 200, 10, "%",
     ),
+    Number(
+        "BigScreenScanLines", "Scan lines",
+        "The picture is made of fine lines, as on an old television. This is how dark it is between them. "
+        "0 = no lines.",
+        0, 200, 10, "%",
+    ),
     Switch(
         "JumpGlitches", "Glitch at a jump",
         "When you skip one of Mr. House's lines or interrupt him while he waits, a short glitch hides the jump to the "
@@ -309,15 +402,20 @@ ROBOTS_AND_SOUND = Page("Robots and sound", (
         "Siren", "Police siren",
         "The police and army robots chirp when something alerts them and when a fight begins.",
     ),
-    Number("SirenVolume", "Siren volume", "The game's own effects volume applies too.", 0, 200, 10, "%"),
+    Number(
+        "SirenVolume", "Siren volume", "You hear it when you change it. The game's own effects volume applies too.",
+        0, 200, 10, "%", script=SIREN,
+    ),
     Choice(
         "SirenSounds", "Which siren",
-        "The game's own eight sounds. The original uses three of them, in its intro film.",
+        "You hear it when you choose it. The game's own eight sounds; the original uses three of them, in its intro "
+        "film.",
         (
             "Siren 1 (intro film)", "Siren 2 (intro film)", "Siren 3", "Siren 4", "Siren 5",
             "Siren 6 (intro film, usual)", "Siren 7", "Siren 8",
         ),
         "In the file it can be several numbers in a row, as in `67`: one of them is picked each time.",
+        first=1, script=SIREN,
     ),
     Heading("Voices"),
     Switch(
@@ -326,7 +424,7 @@ ROBOTS_AND_SOUND = Page("Robots and sound", (
     ),
 ))
 
-PAGES = (FACES, SCREEN_EFFECTS, FIGHTS_AND_DAMAGE, PENTHOUSE, ROBOTS_AND_SOUND)
+PAGES = (FACES, SCREEN_COLORS, SCREEN_EFFECTS, FIGHTS_AND_DAMAGE, PENTHOUSE, ROBOTS_AND_SOUND)
 
 FILE_SETTINGS = (
     FileSetting("ClipDir", "The folder of Mr. House's videos for his big screen in the Lucky 38."),
@@ -370,16 +468,16 @@ def _page_problems(page: Page) -> Iterator[str]:
 def check(values: Mapping[str, str]) -> None:
     """Raises a ValueError unless the table and the values of ScreenPresence.ini have the same keys and fit together."""
     settings = all_settings()
-    keys = [setting.key for setting in settings] + [setting.key for setting in FILE_SETTINGS]
+    keys = [key for setting in settings for key in setting.keys] + [setting.key for setting in FILE_SETTINGS]
     problems = [f"{key} is in the table twice" for key in sorted({key for key in keys if keys.count(key) > 1})]
     problems += [f"{key} is not in ScreenPresence.ini" for key in keys if key not in values]
     problems += [f"{key} is not in the table of settings" for key in values if key not in keys]
     for page in PAGES:
         problems += _page_problems(page)
     for setting in settings:
-        if setting.key in values:
-            problem = setting.problem(int(values[setting.key]))
+        for key in setting.keys:
+            problem = setting.problem(int(values[key])) if key in values else ""
             if problem:
-                problems.append(f"{setting.key}: {problem}")
+                problems.append(f"{key}: {problem}")
     if problems:
         raise ValueError("The settings don't fit together:\n  " + "\n  ".join(problems))

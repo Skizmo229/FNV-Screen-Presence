@@ -43,14 +43,17 @@ namespace crt_glass
 	struct LensTables
 	{
 		std::vector<Source> sources;      // of each pair of points side by side: where the first one comes from
-		std::vector<uint8_t> glassLight;  // of each point: how much light the glass lets through; 255 = all of it
+		std::vector<uint8_t> glassLight;  // of each point: how much light the glass and the scan lines leave; 255 = all
 		std::vector<uint8_t> border;      // of each point of the picture behind the glass: the same for its dark border
 		std::vector<RimPoint> rim;
 		std::vector<int> firstPair;       // of each row: the first pair of points that lies on the glass,
 		std::vector<int> endPair;         // and the one after the last
+		float gain = 1;                   // the picture is made so much lighter, because the scan lines take light from it
 	};
 
-	// width is an even number, and neither it nor the height is above kMostPoints. strengthPercent: 100 is the usual.
-	// Takes up to a few tenths of a second.
-	LensTables MakeLensTables(int width, int height, Kind kind, int strengthPercent);
+	// So much lighter it gets at most.
+	constexpr float kMostGain = 1.3f;
+
+	// width is an even number, and neither it nor the height is above kMostPoints. Takes up to a few tenths of a second.
+	LensTables MakeLensTables(int width, int height, Kind kind, const Look& look);
 }

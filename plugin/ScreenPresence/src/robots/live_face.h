@@ -9,6 +9,7 @@
 #pragma once
 
 #include "../faces/acting/face_acting.h"
+#include "../faces/face_look.h"
 #include "../faces/face_painter.h"
 #include "../faces/line_listener.h"
 #include "../glass/view_follower.h"
@@ -31,8 +32,8 @@ class LiveFace
 public:
 	using Target = face::FacePainter::Target;
 
-	// Begins to load a face; nothing if there is one already. brightness: 1 is as light as the game's own picture.
-	void Open(const std::wstring& faceFile, double brightness, Target target = Target::kRobot);
+	// Begins to load a face; nothing if there is one already.
+	void Open(const std::wstring& faceFile, const face::FaceLook& look, Target target = Target::kRobot);
 
 	// Gives the thread, the texture and the memory back, without waiting.
 	void Close();

@@ -31,6 +31,24 @@ namespace made_up_game
 		NiObject controller_{engine::kVtbl_NiMaterialColorController};
 	};
 
+	// Fades a part in and out.
+	class FadeAnimation
+	{
+	public:
+		explicit FadeAnimation(Material& material);
+
+		void Write(float alpha);
+
+		// Whether it writes into the material itself, as the game made it.
+		bool IsUntouched() const { return Target() == &material_; }
+
+	private:
+		void* Target() const { return controller_.At<void*>(engine::kController_Target); }
+
+		Material& material_;
+		NiObject controller_{engine::kVtbl_NiAlphaController};
+	};
+
 	// Where a picture lies on its part, and the animation that moves, turns and stretches it: five controllers, one for
 	// each number of the place, which write into the "map" of the part's texturing property.
 	class MovingPicture

@@ -19,17 +19,48 @@ namespace
 	constexpr double kUntilAskedAgain = 0.5;
 	constexpr double kUntilNextTry = 0.7;
 	constexpr double kUntilLaterTry = 5;
+	constexpr double kLongestHold = 2;  // so long the face stays while it isn't brought back
 
 	constexpr int kFirstTries = 5;  // after so many it is tried less often, and the log is silent
 }
 
 void ScreenKeeper::Frame(double now, bool gamePaused)
 {
-	if (!*info_.isOn || gamePaused || now < lookAt_)
+	if (!*info_.isOn)
+		Leave();
+	if (!*info_.isOn || gamePaused)
 		return;
-	lookAt_ = now + kBetweenLooks;
 	void* const screen = engine::SwitchedOnHere(info_.screens);
-	const float visibility = screen ? engine::VisibilityOf(screen, info_.file) : -1;
+	pictures_.Frame(screen, info_.file, now);
+	if (now >= lookAt_)
+		Look(screen, now);
+	if (pictures_.AreTaken())
+		pictures_.Show(IsToBeHeld(screen, now));
+}
+
+// While the game changes from one of the face's idles to the next, the face stays.
+bool ScreenKeeper::IsToBeHeld(void* screen, double now)
+{
+	if (!pictures_.FaceFades())
+	{
+		fadesSince_ = 0;
+		return false;
+	}
+	if (!fadesSince_)
+	{
+		fadesSince_ = now;
+		isExpectedBack_ = IsItsOwn(engine::PickIdle(screen));
+	}
+	return isExpectedBack_ && !isMeantHidden_ && now - fadesSince_ < kLongestHold;
+}
+
+// Sees whether the face is there, and brings it back.
+void ScreenKeeper::Look(void* screen, double now)
+{
+	lookAt_ = now + kBetweenLooks;
+	const float visibility = !screen               ? -1 :
+	                         pictures_.AreTaken() ? pictures_.FaceWanted() :
+	                                                engine::VisibilityOf(screen, info_.file);
 	if (visibility < 0 || visibility >= kVisible)
 	{
 		NoticeVisible(now, visibility > 0);

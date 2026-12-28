@@ -37,6 +37,27 @@ texts are those of the menu, so "Off" is `0`. The ranges are those of the menu, 
 | `BrokenRobots` | Broken Securitrons | The berserk and damaged ones in Old World Blues: their pictures flicker. | 0 or 1 | `1` |
 | `BrokenRobotsBrightness` | Brightness | The brightness of their pictures. 100 = normal. Takes effect at once. | 50 to 200 % | `100` |
 
+## Screen colors
+
+| Setting | In the menu | What it does | Range | Usual value |
+| --- | --- | --- | --- | --- |
+| `AllColor` | All | One color for the whole picture of every Securitron, as on an old monitor. While it is in use, the lines below don't count, and keep what they say. | 0 to 5 | `0` |
+| `AllRed`, `AllGreen`, `AllBlue` | Custom color | Counts while the line on the left says Custom. | 0 to 255 each | `190`, `120`, `255` |
+| `VictorColor` | Victor | In a fight his screen still turns red. | 0 to 4 | `0` |
+| `VictorRed`, `VictorGreen`, `VictorBlue` | Custom color | Counts while the line on the left says Custom, and All says Each as set below. | 0 to 255 each | `190`, `120`, `255` |
+| `JaneColor` | Jane | In a fight her screen still turns red. | 0 to 4 | `0` |
+| `JaneRed`, `JaneGreen`, `JaneBlue` | Custom color | Counts while the line on the left says Custom, and All says Each as set below. | 0 to 255 each | `190`, `120`, `255` |
+| `PoliceColor` | Police robots | In a fight their screens still turn red. | 0 to 4 | `0` |
+| `PoliceRed`, `PoliceGreen`, `PoliceBlue` | Custom color | Counts while the line on the left says Custom, and All says Each as set below. | 0 to 255 each | `190`, `120`, `255` |
+| `ArmyColor` | Army robots | The Securitrons after their upgrade. In a fight their screens still turn red. | 0 to 4 | `0` |
+| `ArmyRed`, `ArmyGreen`, `ArmyBlue` | Custom color | Counts while the line on the left says Custom, and All says Each as set below. | 0 to 255 each | `190`, `120`, `255` |
+| `YesManColor` | Yes Man | On his robots and on the big screen in the penthouse, which is green in the game. In a fight his robots' screens still turn red. | 0 to 4 | `0` |
+| `YesManRed`, `YesManGreen`, `YesManBlue` | Custom color | Counts while the line on the left says Custom, and All says Each as set below. | 0 to 255 each | `190`, `120`, `255` |
+| `MuggyColor` | Muggy | The little robot in Old World Blues. | 0 to 4 | `0` |
+| `MuggyRed`, `MuggyGreen`, `MuggyBlue` | Custom color | Counts while the line on the left says Custom, and All says Each as set below. | 0 to 255 each | `190`, `120`, `255` |
+| `BrokenRobotsColor` | Broken Securitrons | The berserk and damaged ones in Old World Blues. | 0 to 4 | `0` |
+| `BrokenRobotsRed`, `BrokenRobotsGreen`, `BrokenRobotsBlue` | Custom color | Counts while the line on the left says Custom, and All says Each as set below. | 0 to 255 each | `190`, `120`, `255` |
+
 ## Screen effects
 
 | Setting | In the menu | What it does | Range | Usual value |
@@ -57,6 +78,7 @@ texts are those of the menu, so "Off" is `0`. The ranges are those of the menu, 
 | `HitRolls` | Roll on head hits | The picture goes dark, rolls and is stretched when a robot is hit on the head, as in the original. | 0 or 1 | `1` |
 | `GlassShine` | Reflection on the glass | On all the screens, as in the original. Off: clear glass. | 0 or 1 | `1` |
 | `CrtGlass` | Curved CRT glass | The robots' screens look like an old television's thick, curved glass, darker at the edge. 0 = flat, as in the original. | 0 to 200 % | `100` |
+| `ScanLines` | Scan lines | The robots' pictures are made of fine lines, as on an old television. This is how dark it is between them. 0 = no lines. | 0 to 200 % | `50` |
 | `GlassFollows` | Glass moves with you | On the closest robot and the big screens, the light and shade of the curved glass change as you walk around it. | 0 or 1 | `1` |
 | `OriginalGlitches` | The original's own glitches too | Rolling and flickering every few seconds, all robots at once, as in the original game. | 0 or 1 | `0` |
 
@@ -66,7 +88,7 @@ texts are those of the menu, so "Off" is `0`. The ranges are those of the menu, 
 | --- | --- | --- | --- | --- |
 | **Red alert** | | | | |
 | `RedAlert` | Red screens in a fight | The robots' screens turn red while they fight. | 0 or 1 | `1` |
-| `RedAlertTear` | Tearing picture | The picture tears for a moment while it turns red, or grey again. Off: it just changes. | 0 or 1 | `1` |
+| `RedAlertTear` | Tearing picture | The picture tears for a moment while it turns red, or back. Off: it just changes. | 0 or 1 | `1` |
 | **Hits** | | | | |
 | `HitFlinch` | Flinching | They squeeze their eyes shut and jerk when they are hit. | 0 or 1 | `1` |
 | `HeavyHits` | Glitch on heavy hits | The picture slips badly when one hit takes a lot of a robot's life. | 0 or 1 | `1` |
@@ -87,6 +109,7 @@ texts are those of the menu, so "Off" is `0`. The ranges are those of the menu, 
 | `BigScreenRollEvery` | Time between rolls | The shortest time. 0 = as in the original: every 20 s, and once a minute while he talks. | 0 to 600 s | `15` |
 | `BigScreenFlicker` | Flickering light | The light of the big screen changes by a few percent all the time. 100 = as in the original, 0 = steady. | 0 to 400 % | `100` |
 | `BigScreenGlass` | Curved CRT glass | The big screens look like an old television's thick, curved glass, darker at the edge. 0 = flat, as in the original. | 0 to 200 % | `100` |
+| `BigScreenScanLines` | Scan lines | The picture is made of fine lines, as on an old television. This is how dark it is between them. 0 = no lines. | 0 to 200 % | `50` |
 | `JumpGlitches` | Glitch at a jump | When you skip one of Mr. House's lines or interrupt him while he waits, a short glitch hides the jump to the next video. | 0 or 1 | `1` |
 | `JumpGlitchFrom` | Only for jumps bigger than | When he is interrupted while he waits. 0 = always, 100 = usual, more = only big jumps. A skipped line always has a glitch. | 0 to 300 % | `100` |
 | `BigScreenLine` | Light line | The bright line that runs down over the picture, as in the original. | 0 or 1 | `1` |
@@ -107,22 +130,39 @@ texts are those of the menu, so "Off" is `0`. The ranges are those of the menu, 
 | `Smoke` | Smoke and steam | From Victor's cigarette, the soldiers' cigars and Muggy's cup. | 0 or 1 | `1` |
 | **Siren** | | | | |
 | `Siren` | Police siren | The police and army robots chirp when something alerts them and when a fight begins. | 0 or 1 | `1` |
-| `SirenVolume` | Siren volume | The game's own effects volume applies too. | 0 to 200 % | `100` |
-| `SirenSounds` | Which siren | The game's own eight sounds. The original uses three of them, in its intro film. | 1 to 8 | `6` |
+| `SirenVolume` | Siren volume | You hear it when you change it. The game's own effects volume applies too. | 0 to 200 % | `100` |
+| `SirenSounds` | Which siren | You hear it when you choose it. The game's own eight sounds; the original uses three of them, in its intro film. | 1 to 8 | `6` |
 | **Voices** | | | | |
 | `VictorAllLines` | All of Victor's fight lines | In the original most of them never play. YUP fixes that too. Switching it off takes effect at the next start. | 0 or 1 | `1` |
+
+The values of `AllColor`.
+
+- `0`: Each as set below
+- `1`: Amber
+- `2`: Green
+- `3`: Blue
+- `4`: Custom
+- `5`: As in the game
+
+The values of `VictorColor`, `JaneColor`, `PoliceColor`, `ArmyColor`, `YesManColor`, `MuggyColor` and `BrokenRobotsColor`.
+
+- `0`: As in the game
+- `1`: Amber
+- `2`: Green
+- `3`: Blue
+- `4`: Custom
 
 The values of `SirenSounds`.
 In the file it can be several numbers in a row, as in `67`: one of them is picked each time.
 
-1. Siren 1 (intro film)
-2. Siren 2 (intro film)
-3. Siren 3
-4. Siren 4
-5. Siren 5
-6. Siren 6 (intro film, usual)
-7. Siren 7
-8. Siren 8
+- `1`: Siren 1 (intro film)
+- `2`: Siren 2 (intro film)
+- `3`: Siren 3
+- `4`: Siren 4
+- `5`: Siren 5
+- `6`: Siren 6 (intro film, usual)
+- `7`: Siren 7
+- `8`: Siren 8
 
 ## Only in the file
 

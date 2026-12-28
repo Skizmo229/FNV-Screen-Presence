@@ -33,7 +33,8 @@ class SettingsTable(unittest.TestCase):
 
     def test_a_value_the_menu_cant_show_is_noticed(self) -> None:
         """Out of range, between two steps, or not in the list."""
-        for key, value in (("Victor", "2"), ("SirenVolume", "205"), ("SirenVolume", "15"), ("SirenSounds", "9")):
+        for key, value in (("Victor", "2"), ("SirenVolume", "205"), ("SirenVolume", "15"), ("SirenSounds", "9"),
+                           ("SirenSounds", "0"), ("VictorColor", "5"), ("AllColor", "6"), ("AllBlue", "256")):
             with self.subTest(key=key, value=value), self.assertRaisesRegex(ValueError, key):
                 settings.check(settings_file.usual_values() | {key: value})
 
@@ -95,10 +96,14 @@ class Menu(unittest.TestCase):
     def test_every_setting_has_a_line(self) -> None:
         """With its usual value; the list of sirens counts from 0."""
         lines = self.lines()
-        self.assertEqual(list(lines), [setting.key for setting in settings.all_settings()])
-        for key, line in lines.items():
-            expected = int(self.values[key]) - (1 if key == "SirenSounds" else 0)
-            self.assertEqual(line["vars"][0]["default"], expected, key)
+        self.assertEqual(list(lines), [setting.keys[0] for setting in settings.all_settings()])
+        for setting, line in zip(settings.all_settings(), lines.values()):
+            offset = 1 if setting.key == "SirenSounds" else 0
+            expected = [
+                {"configINI": f"ScreenPresence:{key}", "default": int(self.values[key]) - offset}
+                for key in setting.keys
+            ]
+            self.assertEqual(line["vars"], expected)
 
     def test_kinds_of_lines(self) -> None:
         """A switch, a slider and a list, as MCM Extender numbers them."""
@@ -106,6 +111,35 @@ class Menu(unittest.TestCase):
         self.assertEqual(lines["Victor"]["type"], menu.SWITCH_TYPE)
         self.assertEqual(lines["SirenSounds"]["type"], menu.CHOICE_TYPE)
         self.assertEqual(len(lines["SirenSounds"]["strings"]), 8)
+        self.assertEqual(lines["VictorColor"]["type"], menu.CHOICE_TYPE)
+        self.assertEqual(lines["VictorColor"]["strings"], ["As in the game", "Amber", "Green", "Blue", "Custom"])
+        self.assertEqual(lines["VictorRed"]["type"], menu.COLOR_TYPE)
+
+    def test_lines_that_depend_on_others(self) -> None:
+        """The color box is there once its line says Custom; that line is grey while all have one color."""
+        lines = self.lines()
+        custom = lines["VictorColor"]["strings"].index("Custom")
+        self.assertEqual(
+            lines["VictorRed"]["state"], {"configINI": "ScreenPresence:VictorColor", "default": 0, "value": custom}
+        )
+        self.assertEqual(
+            lines["VictorColor"]["state"],
+            {"configINI": "ScreenPresence:AllColor", "default": 0, "value": 0, "disable": 1},
+        )
+        self.assertNotIn("state", lines["AllColor"])
+        for line in lines.values():
+            if "state" in line:
+                key = line["state"]["configINI"].removeprefix("ScreenPresence:")
+                self.assertEqual(int(self.values[key]), line["state"]["default"])
+
+    def test_scripts_are_there(self) -> None:
+        """Those that the lines call, with the name of the values file in them."""
+        lines = self.lines()
+        self.assertEqual(lines["SirenSounds"]["call"], {"type": "file", "value": "ScreenPresence\\OnSiren.gek"})
+        for line in lines.values():
+            if "call" in line:
+                script = self.mod / "NVSE" / "user_defined_functions" / line["call"]["value"].replace("\\", "/")
+                self.assertIn(f'SaveCachedIniFile "{menu.VALUES_FILE.name}"', script.read_text(encoding="ascii"))
         slider = lines["GlitchFrom"]
         self.assertEqual(slider["type"], menu.NUMBER_TYPE)
         self.assertEqual(
@@ -118,7 +152,10 @@ class Menu(unittest.TestCase):
         contents = (self.mod / menu.VALUES_FILE).read_bytes().decode("ascii")
         self.assertTrue(contents.startswith("[ScreenPresence]\r\n"))
         values = dict(line.split(" = ") for line in contents.splitlines()[1:])
-        defaults = {key: str(line["vars"][0]["default"]) for key, line in self.lines().items()}
+        defaults = {
+            variable["configINI"].removeprefix("ScreenPresence:"): str(variable["default"])
+            for line in self.lines().values() for variable in line["vars"]
+        }
         self.assertEqual(values, defaults)
 
 
@@ -133,7 +170,8 @@ class SettingsPage(unittest.TestCase):
         """Each has a row of its own."""
         text = settings_doc.text()
         for key in settings_file.usual_values():
-            self.assertEqual(text.count(f"| `{key}` |"), 1, key)
+            names = text.count(f"| `{key}`") + text.count(f", `{key}`")
+            self.assertGreaterEqual(names, 1, key)
 
 
 if __name__ == "__main__":

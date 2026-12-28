@@ -179,12 +179,12 @@ face::Pose UsualPose(const face::Manners& manners)
 	return PoseWith(manners.calm, false);
 }
 
-void GroupDrawings::Start(const std::wstring& faceFile, double brightness, const face::Manners& manners)
+void GroupDrawings::Start(const std::wstring& faceFile, const face::FaceLook& look, const face::Manners& manners)
 {
 	faceFile_ = faceFile;
-	brightness_ = brightness;
+	look_ = look;
 	manners_ = &manners;
-	calm_.Start(faceFile_, brightness_, PlanOf(manners, false));
+	calm_.Start(faceFile_, look_, PlanOf(manners, false));
 }
 
 void GroupDrawings::MakeTextures()
@@ -226,10 +226,10 @@ bool GroupDrawings::KeepNeeded(const GroupedRobots& robots, double now)
 	if (isSuspiciousNeeded)
 		suspiciousNeededAt_ = now;
 	if (isRedNeeded && !red_.IsStarted())
-		red_.Start(faceFile_, brightness_, PlanOf(*manners_, true));
+		red_.Start(faceFile_, look_, PlanOf(*manners_, true));
 	// a damaged robot doesn't narrow its eyes
 	if (isSuspiciousNeeded && !suspicious_.IsStarted() && !manners_->broken)
-		suspicious_.Start(faceFile_, brightness_, PlanOfSuspicious(*manners_));
+		suspicious_.Start(faceFile_, look_, PlanOfSuspicious(*manners_));
 	const bool isRedGivenBack = GiveBackIfUnused(red_, redNeededAt_, now);
 	const bool isSuspiciousGivenBack = GiveBackIfUnused(suspicious_, suspiciousNeededAt_, now);
 	return isRedGivenBack || isSuspiciousGivenBack;

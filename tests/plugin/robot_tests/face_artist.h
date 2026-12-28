@@ -17,7 +17,7 @@ class FaceArtist
 {
 public:
 	// faceFile: one of those beside the program. Throws a std::runtime_error if it can't be used.
-	explicit FaceArtist(const std::wstring& faceFile);
+	explicit FaceArtist(const std::wstring& faceFile, const face::FaceLook& look = {});
 
 	const face::Manners& Manners() const { return *drawing_.Face().manners; }
 	face::FaceDrawing& Drawing() { return drawing_; }

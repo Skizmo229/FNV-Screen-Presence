@@ -2,8 +2,9 @@
 // Copyright (C) 2026 Screen Presence contributors
 //
 // Draws a picture as it looks through the curved glass: bent outwards, darker towards the edge, with a dark border a
-// little inside the frame and light on the rim. Seen from the side, the picture moves behind the thick glass, the far
-// side gets darker, and the light on the rim wanders. SharedLens() in behind_glass.h gives the lenses out.
+// little inside the frame, light on the rim, and scan lines. Each of the two can be missing (Look). Seen from the side,
+// the picture moves behind the thick glass, the far side gets darker, and the light on the rim wanders. SharedLens() in
+// behind_glass.h gives the lenses out.
 #pragma once
 
 #include "lens_tables.h"
@@ -18,20 +19,20 @@ namespace crt_glass
 	class Lens
 	{
 	public:
-		// For pictures of that size; width is an even number. strengthPercent: 100 is the usual.
-		Lens(int width, int height, Kind kind, int strengthPercent);
+		// For pictures of that size; width is an even number.
+		Lens(int width, int height, Kind kind, const Look& look);
 
 		Kind GlassKind() const { return kind_; }
-		int StrengthPercent() const { return strengthPercent_; }
+		const Look& GlassLook() const { return look_; }
 
 		// Whether it is the lens for this.
-		bool Fits(int width, int height, Kind kind, int strengthPercent) const;
+		bool Fits(int width, int height, Kind kind, const Look& look) const;
 
-		// How much of the light of a point is left, seen from the front; 255 = all of it.
+		// How much of the light of a point is left, seen from the front; 255 = all of it. With scan lines it can be more.
 		uint32_t LightAt(int x, int y) const
 		{
 			const size_t index = static_cast<size_t>(y) * width_ + x;
-			return tables_.glassLight[index] * tables_.border[index] / 255;
+			return static_cast<uint32_t>(tables_.glassLight[index] * tables_.border[index] / 255 * tables_.gain);
 		}
 
 		// Draws the picture as it looks through the glass from there; view.roll isn't used here. Both are BGRX, of the
@@ -51,7 +52,7 @@ namespace crt_glass
 		int width_;
 		int height_;
 		Kind kind_;
-		int strengthPercent_;
+		Look look_;
 		LensTables tables_;
 	};
 }

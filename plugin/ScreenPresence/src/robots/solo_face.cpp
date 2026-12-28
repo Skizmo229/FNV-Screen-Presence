@@ -8,12 +8,16 @@
 #include "../engine/actors.h"
 #include "../engine/menus.h"
 #include "../engine/player_view.h"
+#include "../glass/glass_shape.h"
 #include "../settings/config.h"
 #include "../util/clock.h"
 #include "../util/log.h"
 #include "face_changes.h"
 #include "nearest_robot.h"
 #include "robot_limits.h"
+
+#include <algorithm>
+#include <iterator>
 
 namespace
 {
@@ -64,7 +68,11 @@ void SoloFace::Frame()
 void SoloFace::Changed(const wchar_t* setting)
 {
 	const wchar_t* glassSetting = info_.isBigScreen ? L"BigScreenGlass" : L"CrtGlass";
-	if (_wcsicmp(setting, info_.brightnessSetting) && _wcsicmp(setting, glassSetting))
+	const wchar_t* lineSetting = info_.isBigScreen ? L"BigScreenScanLines" : L"ScanLines";
+	const wchar_t* const drawnSettings[] = {info_.brightnessSetting, glassSetting, lineSetting};
+	const bool isDrawn = std::any_of(std::begin(drawnSettings), std::end(drawnSettings),
+	                                 [setting](const wchar_t* drawn) { return !_wcsicmp(setting, drawn); });
+	if (!isDrawn && ScreenColourOf(*info_.colour) == look_.colour)
 		return;
 	Leave("how it looks was changed");
 	lookAt_ = 0;
@@ -104,7 +112,8 @@ void SoloFace::Arrive(float distance, double now)
 		return;
 	const int brightnessPercent = ReadBrightnessPercent(info_.brightnessSetting);
 	Log("%s: here, %.0f units away; brightness %d", info_.name, distance, brightnessPercent);
-	face_.Open(BesidePlugin(info_.faceFile), brightnessPercent / 100.0,
+	look_ = {brightnessPercent / 100.0, ScreenColourOf(*info_.colour)};
+	face_.Open(BesidePlugin(info_.faceFile), look_,
 	           info_.isBigScreen ? LiveFace::Target::kBigScreen : LiveFace::Target::kRobot);
 	face_.BeginAnew();
 	senses_ = RobotSenses{};
@@ -184,7 +193,7 @@ void SoloFace::Sense(uint32_t id, double now)
 // The curved glass follows the player, on the big screens and on the nearest robot, and the picture rolls behind it.
 void SoloFace::SeeGlass(uint32_t id, double now)
 {
-	if ((info_.isBigScreen ? g_config.bigScreenGlass : g_config.crtGlass) <= 0)
+	if (!crt_glass::LookOf(info_.isBigScreen ? crt_glass::kBigScreen : crt_glass::kRobotScreen).ChangesPicture())
 		return;
 	crt_glass::View view;
 	if (!info_.isBigScreen)

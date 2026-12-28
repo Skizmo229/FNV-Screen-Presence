@@ -18,10 +18,11 @@ namespace
 	constexpr double kSlipGoesOn = 0.8;      // so strong a slipping picture still slips when it is drawn live
 }
 
-void LivePlaces::Open(const std::wstring& faceFile, double brightness, const char* kind, const face::Manners& manners)
+void LivePlaces::Open(const std::wstring& faceFile, const face::FaceLook& look, const char* kind,
+                      const face::Manners& manners)
 {
 	faceFile_ = faceFile;
-	brightness_ = brightness;
+	look_ = look;
 	kind_ = kind;
 	manners_ = &manners;
 	OpenPlace(places_[0]);
@@ -29,7 +30,7 @@ void LivePlaces::Open(const std::wstring& faceFile, double brightness, const cha
 
 void LivePlaces::OpenPlace(LivePlace& place)
 {
-	place.face.Open(faceFile_, brightness_);
+	place.face.Open(faceFile_, look_);
 	place.face.Screen().SetName(kind_);
 }
 

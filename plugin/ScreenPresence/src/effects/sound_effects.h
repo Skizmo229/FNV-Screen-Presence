@@ -17,6 +17,9 @@ namespace sound_effects
 	// volume: percent. False if it can't be played.
 	bool PlaySiren(void* robot, int siren, int volume);
 
+	// The same without a robot, for the settings menu. One that still plays there stops.
+	bool PlaySirenInMenu(int siren, int volume);
+
 	enum class Crackle
 	{
 		kSoft,       // for a random glitch, or a damaged robot: as loud as the game's own crackles

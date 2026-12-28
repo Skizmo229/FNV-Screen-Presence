@@ -48,6 +48,27 @@ namespace
 		const Config low = ReadSettings("SirenVolume=-5\nRebootSeconds=0\nVideoDelayMs=-99999\n");
 		Check(low.sirenVolume == 0 && low.rebootSeconds == 1 && low.videoDelayMs == -10000,
 		      "a number that is too low is set to the lowest one allowed");
+		const Config colours = ReadSettings("VictorColor=9\nJaneColor=-1\nAllColor=9\nVictorRed=300\nVictorBlue=-7\n");
+		Check(colours.victorColour.which == ColourChoice::kCustom && colours.janeColour.which == ColourChoice::kNone &&
+		          colours.allColours.which == ColourChoice::kAllAsInGame && colours.victorColour.red == 255 &&
+		          colours.victorColour.blue == 0,
+		      "the colour of a screen is always one of the list, and each part of a custom one a byte");
+	}
+
+	void ColoursOfScreens()
+	{
+		const char* const kOwn = "VictorColor=4\nVictorRed=10\nVictorGreen=20\nVictorBlue=30\nJaneColor=1\n";
+		ReadSettings(kOwn);
+		Check(ScreenColourOf(g_config.victorColour) == face::ScreenColour{false, 10, 20, 30} &&
+		          ScreenColourOf(g_config.janeColour) == face::kAmberScreen &&
+		          ScreenColourOf(g_config.armyColour) == face::kUsualScreen,
+		      "the colour of a screen: a custom one, one with a name, or the usual one");
+		ReadSettings(std::string(kOwn) + "AllColor=3\n");
+		Check(ScreenColourOf(g_config.victorColour) == face::kBlueScreen &&
+		          ScreenColourOf(g_config.armyColour) == face::kBlueScreen,
+		      "a colour for all counts for everybody");
+		ReadSettings(std::string(kOwn) + "AllColor=5\n");
+		Check(ScreenColourOf(g_config.victorColour) == face::kUsualScreen, "and so does \"as in the game\" for all");
 	}
 
 	void SettingsThatBelongTogether()
@@ -59,10 +80,10 @@ namespace
 		Check(!ReadSettings("SirenSounds=9x\n").siren, "no siren without one of the eight sounds");
 		Check(ReadSettings("SirenSounds=1, 8 and 9\n").sirenSounds == "18", "the sirens are the digits 1 to 8");
 		Check(!ReadSettings("SirenVolume=0\n").siren, "no siren at volume 0");
-		ReadSettings("CrtGlass=50\nBigScreenGlass=0\n");
-		Check(crt_glass::StrengthPercent(crt_glass::kRobotScreen) == 50 &&
-		          crt_glass::StrengthPercent(crt_glass::kBigScreen) == 0,
-		      "the glass is as strong as the settings say");
+		ReadSettings("CrtGlass=50\nScanLines=0\nBigScreenGlass=0\nBigScreenScanLines=70\n");
+		Check(crt_glass::LookOf(crt_glass::kRobotScreen) == crt_glass::Look{50, 0} &&
+		          crt_glass::LookOf(crt_glass::kBigScreen) == crt_glass::Look{0, 70},
+		      "the glass is as strong as the settings say, and so are the scan lines");
 	}
 }
 
@@ -70,5 +91,6 @@ void TestConfig()
 {
 	SettingsThatAreMissing();
 	NumbersAreHeldWithinTheirLimits();
+	ColoursOfScreens();
 	SettingsThatBelongTogether();
 }

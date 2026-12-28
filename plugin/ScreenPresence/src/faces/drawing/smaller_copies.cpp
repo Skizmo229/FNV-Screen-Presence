@@ -26,6 +26,26 @@ void MakeSmallerCopies(uint8_t* picture, int size)
 	}
 }
 
+size_t BytesOfLevels(int width, int height, int levels)
+{
+	size_t bytes = 0;
+	for (int level = 0; level < levels; ++level)
+		bytes += static_cast<size_t>(width >> level) * (height >> level) * kBytesPerPoint;
+	return bytes;
+}
+
+void MakeSmallerCopies(uint8_t* picture, int width, int height, int levels)
+{
+	for (; levels > 1; --levels)
+	{
+		uint8_t* half = picture + static_cast<size_t>(width) * height * kBytesPerPoint;
+		HalvePicture(picture, width, height, half);
+		picture = half;
+		width /= 2;
+		height /= 2;
+	}
+}
+
 // Each point is the mean of four.
 void HalvePicture(const uint8_t* picture, int width, int height, uint8_t* half)
 {

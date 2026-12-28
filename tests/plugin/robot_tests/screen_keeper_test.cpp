@@ -5,6 +5,7 @@
 #include "screen_keeper_test.h"
 
 #include "engine/game_data.h"
+#include "made_up_game/animations.h"
 #include "made_up_game/game.h"
 #include "made_up_game/idle_manager.h"
 #include "made_up_game/made_up_time.h"
@@ -36,7 +37,17 @@ namespace
 
 		Part glass;
 		PictureShader shader;
+		// By an animation, as in the game; or directly, as if its controllers couldn't be found.
+		void SetAlpha(float alpha, bool byAnimation)
+		{
+			if (byAnimation)
+				fade.Write(alpha);
+			else
+				material.SetAlpha(alpha);
+		}
+
 		Material material;
+		FadeAnimation fade{material};
 		NiObject texture{engine::kVtbl_NiSourceTexture};
 	};
 
@@ -55,7 +66,14 @@ namespace
 			root.SetChildren({&node});
 			node.SetChildren({&house.glass, &connectionLost.glass, &yesMan.glass, nullptr});
 			actor.SetModel(&root);
+			if (HasAnimations())
+				return;
+			for (ScreenPicture* picture : {&house, &connectionLost, &yesMan})
+				picture->material.At<void*>(engine::kNiObjectNET_Controllers) = nullptr;
 		}
+
+		// Only Mr. House's screen has them here, so that both cases are tested.
+		bool HasAnimations() const { return face == Face::kHouse; }
 
 		ScreenPicture& ItsPicture() { return face == Face::kHouse ? house : yesMan; }
 
@@ -77,8 +95,8 @@ namespace
 		void Show(float visibility, GameObject* idle)
 		{
 			for (ScreenPicture* picture : {&house, &yesMan})
-				picture->material.SetAlpha(picture == &ItsPicture() ? visibility * 2 : 0);
-			connectionLost.material.SetAlpha(visibility > 0 ? 0 : 1.01f);  // as the animations have it
+				picture->SetAlpha(picture == &ItsPicture() ? visibility * 2 : 0, HasAnimations());
+			connectionLost.SetAlpha(visibility > 0 ? 0 : 1.01f, HasAnimations());  // as the animations have it
 			actor.SetIdle(idle);
 		}
 	};
@@ -92,6 +110,7 @@ namespace
 	private:
 		void LeaveVisibleFaceAlone();
 		void BringFaceBack();
+		void HoldFace();
 		void LeaveWhatGameWants();
 		void DoNothingWhenAway();
 		void TryAgain();
@@ -143,6 +162,7 @@ namespace
 		idles_.choice = &houseTalks_;
 		LeaveVisibleFaceAlone();
 		BringFaceBack();
+		HoldFace();
 		LeaveWhatGameWants();
 		DoNothingWhenAway();
 		TryAgain();
@@ -207,6 +227,26 @@ namespace
 		hidden = SecondsHidden(house_, 4);
 		Check(requests.plays == 2 && hidden < 0.3,
 		      "also when a script has played Connection Lost, but he's still there");
+	}
+
+	// While the game changes from one idle to the next, it shows "Connection Lost" for a moment.
+	void ScreenKeeperTest::HoldFace()
+	{
+		const Material& lost = house_.connectionLost.material;
+		house_.ShowConnectionLost();
+		RunFrames(kFrameSeconds);
+		const bool isHeld = house_.house.material.Alpha() == 2 && lost.Alpha() == 0;
+		Check(isHeld && SecondsHidden(house_, 2) == 0 && lost.Alpha() == 0,
+		      "until he is back, he stays on the screen, and Connection Lost isn't seen at all");
+
+		house_.ShowConnectionLost();
+		RunFrames(kFrameSeconds);
+		g_houseKeeper.Leave();
+		Check(house_.house.fade.IsUntouched() && house_.connectionLost.fade.IsUntouched() &&
+		          house_.house.material.Alpha() == 0 && lost.Alpha() > 1 && house_.house.material.Holders() == 1,
+		      "when the player leaves, everything is as the game made it");
+		house_.ShowFace(houseWaits_);
+		RunFrames(0.5);
 	}
 
 	void ScreenKeeperTest::LeaveWhatGameWants()

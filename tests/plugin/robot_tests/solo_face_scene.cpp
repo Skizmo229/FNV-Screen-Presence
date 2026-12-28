@@ -19,17 +19,21 @@ namespace
 
 	const SoloRobot kVictor = {
 		"victor", "RobotVictor", kVictorPicture, kPolicePicture,
-		0x001073E8, face::kPictureLevels, {250, 255, 300, 285}};
+		0x001073E8, face::kPictureLevels, {250, 255, 300, 285}, nullptr, 0, 0,
+		&Config::victorColour};
 	const SoloRobot kJane = {
 		"jane", "FemaleAdult05", "textures\\creatures\\securitron\\Jane_Neutral.dds", kVictorPicture,
-		0x00116A52, face::kPictureLevels, {224, 297, 288, 342}, nullptr, 0, 0x00157262};  // Victor stands beside her
+		0x00116A52, face::kPictureLevels, {224, 297, 288, 342}, nullptr, 0, 0x00157262,  // Victor stands beside her
+		&Config::janeColour};
 	const SoloRobot kYesMan = {
 		"yes-man", "RobotYesMan", "textures\\creatures\\securitron\\YesMan_Neutral.dds", kPolicePicture,
-		0x001164FA, face::kPictureLevels, {207, 297, 318, 392}, kYesMansFace};
+		0x001164FA, face::kPictureLevels, {207, 297, 318, 392}, kYesMansFace, 0, 0,
+		&Config::yesManColour};
 	const SoloRobot kYesManOnBigScreen = {
 		"yes-man-screen", "RobotYesMan", "textures\\dungeons\\nvlucky38\\NVPenthouseMetalConsoleScreenYesMan.dds",
 		"textures\\dungeons\\nvlucky38\\NVPenthouseMetalConsoleScreenLost.dds",
-		0x0016A21E, face::kBigScreenLevels, {186, 312, 318, 430}, kYesMansFace, 154};
+		0x0016A21E, face::kBigScreenLevels, {186, 312, 318, 430}, kYesMansFace, 154, 0,
+		&Config::yesManColour};
 
 	constexpr TextureSize kGameSize = {256, 256, 9};
 	constexpr Shift kHeadMoves = {4, 4, 7, 7};

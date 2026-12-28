@@ -175,6 +175,7 @@ namespace engine
 
 	constexpr uint32_t kVtbl_NiControllerManager = 0x109619C;        // chooses the animation; for the tests
 	constexpr uint32_t kVtbl_NiMaterialColorController = 0x1098A14;  // writes a material's light
+	constexpr uint32_t kVtbl_NiAlphaController = 0x109A76C;          // writes how much of a material is seen
 	constexpr uint32_t kVtbl_NiTransformController = 0x109687C;      // moves one bone
 
 	// NiMultiTargetTransformController: moves many bones and hangs on the root of the skeleton. Measured: a Securitron
@@ -226,6 +227,7 @@ namespace engine
 	// below Data\Sound, flags, a sound record or null).
 	constexpr uintptr_t kFunc_AudioManager_MakeSound = 0xAE5A50;
 	constexpr uint32_t kSoundFlags_InTheWorld = 0x102;  // kFlag_3D and bit 8: the flags that the game gives a shot
+	constexpr uint32_t kSoundFlags_InMenus = 0x121;     // 2D, bit 8, and 0x20: it also plays while the world stands still
 
 	// BSGameSound, BSWin32GameSound
 	constexpr size_t kGameSound_State = 0x10;           // stateFlags

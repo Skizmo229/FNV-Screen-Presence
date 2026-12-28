@@ -51,13 +51,13 @@ namespace
 	}
 }
 
-void SmokeLoop::Start(const std::wstring& faceFile, double brightness, const face::Pose& usual)
+void SmokeLoop::Start(const std::wstring& faceFile, const face::FaceLook& look, const face::Pose& usual)
 {
 	busy_.Set(true);
-	thread_ = std::thread([this, faceFile, brightness, usual] {
+	thread_ = std::thread([this, faceFile, look, usual] {
 		try
 		{
-			Draw(faceFile, brightness, usual);
+			Draw(faceFile, look, usual);
 		}
 		catch (const std::exception&)  // out of memory: no smoke
 		{
@@ -67,10 +67,10 @@ void SmokeLoop::Start(const std::wstring& faceFile, double brightness, const fac
 }
 
 // On the thread.
-void SmokeLoop::Draw(const std::wstring& faceFile, double brightness, const face::Pose& usual)
+void SmokeLoop::Draw(const std::wstring& faceFile, const face::FaceLook& look, const face::Pose& usual)
 {
 	const auto drawing = std::make_unique<face::FaceDrawing>();
-	if (!drawing->Load(faceFile, brightness) || !drawing->Face().Smokes())
+	if (!drawing->Load(faceFile, look) || !drawing->Face().Smokes())
 		return;
 	for (int tone = 0; tone < 256; ++tone)
 	{

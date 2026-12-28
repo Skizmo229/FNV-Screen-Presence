@@ -1,0 +1,19 @@
+; SPDX-License-Identifier: GPL-3.0-or-later
+; Copyright (C) 2026 Screen Presence contributors
+;
+; The same for the siren and its volume. ScreenPresence.dll plays the siren each time this number has changed, so it can
+; be heard again without choosing another one.
+
+float fValue
+int iMenu
+int iSubmenu
+int iOption
+array_var aJSON
+int iChosen
+
+Begin Function {fValue, iMenu, iSubmenu, iOption, aJSON}
+	iChosen = GetINIFloat_Cached "Menu:SirenChosen" "ScreenPresenceMenu.ini" 0
+	SetINIIntC "Menu:SirenChosen" (iChosen + 1) "ScreenPresenceMenu.ini"
+	SaveCachedIniFile "ScreenPresenceMenu.ini"
+	aJSON = Ar_Null
+End

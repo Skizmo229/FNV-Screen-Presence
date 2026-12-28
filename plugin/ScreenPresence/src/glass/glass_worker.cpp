@@ -4,6 +4,7 @@
 // See glass_worker.h.
 #include "glass_worker.h"
 
+#include "../faces/drawing/smaller_copies.h"
 #include "behind_glass.h"
 
 namespace crt_glass
@@ -19,7 +20,8 @@ namespace crt_glass
 			thread_.join();
 	}
 
-	void GlassWorker::SetPicture(const std::vector<uint8_t>& picture, int width, int height, Kind kind)
+	void GlassWorker::SetPicture(const std::vector<uint8_t>& picture, int width, int height, Kind kind,
+	                             int levels)
 	{
 		if (!thread_.joinable())
 			thread_ = std::thread([this] { Run(); });
@@ -29,6 +31,7 @@ namespace crt_glass
 			job_.width = width;
 			job_.height = height;
 			job_.kind = kind;
+			job_.levels = levels;
 			hasPicture_ = true;
 			pictureIsNew_ = true;
 			busy_.Set(true);
@@ -80,8 +83,9 @@ namespace crt_glass
 			const size_t bytes = static_cast<size_t>(job.width) * job.height * 4;
 			if (picture.size() < bytes)
 				continue;
-			result.resize(bytes);
+			result.resize(face::BytesOfLevels(job.width, job.height, job.levels));
 			PutBehindGlass(picture, result.data(), job.width, job.height, job.kind, job.view);
+			face::MakeSmallerCopies(result.data(), job.width, job.height, job.levels);
 			std::lock_guard<std::mutex> lock(mutex_);
 			if (job.round != job_.round)
 				continue;

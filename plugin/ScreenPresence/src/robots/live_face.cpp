@@ -34,12 +34,12 @@ std::wstring BesidePlugin(const wchar_t* fileName)
 	return PluginFolder() + L"\\" + fileName;
 }
 
-void LiveFace::Open(const std::wstring& faceFile, double brightness, Target target)
+void LiveFace::Open(const std::wstring& faceFile, const face::FaceLook& look, Target target)
 {
 	if (painter_)
 		return;
 	target_ = target;
-	painter_ = std::make_unique<face::FacePainter>(faceFile, brightness, target);
+	painter_ = std::make_unique<face::FacePainter>(faceFile, look, target);
 }
 
 void LiveFace::Close()

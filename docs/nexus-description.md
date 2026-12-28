@@ -16,10 +16,12 @@ https://www.youtube.com/watch?v=Elr5DfQiwnI
 - **Red alert**: in a fight their screens turn red, and the police siren chirps. The siren is the game's own sound, which it only used in the intro film.
 - **Hits count**: they flinch, heavy damage tears the picture, and when they die the screen goes off like an old television.
 - **Curved glass**: the screens look like the thick, curved glass of an old television: darker towards the edge, with light on the rim. On the closest robot and on the big screens it changes as you walk around them. As strong as you like, or not at all.
+- **Scan lines**: fine lines across the pictures, as on an old television. They can be darker, or switched off.
+- **Colored screens, if you like**: amber, green, blue or any color you pick instead of grey, like an old monitor, for all Securitrons or for each kind by itself. In a fight they still turn red.
 - **Small things**: screen glitches, snow when a robot is taken over, flickering broken Securitrons in Old World Blues, and moving security cameras beside Mr. House in the penthouse.
 - **Victor's lost fight lines**: most of them never play in the original game. Here they do. (YUP mends this too.)
 - **Calmer screens**: in the original game every robot's whole picture rolls and crackles about every seven seconds. All robots that stand together do it at the same moment, and their screens flicker together too. Here every robot has moments of its own: every 16 to 24 seconds its picture slips, or rolls, or its light drops, each of them once before one comes again. You can set how often, which of them, how strong, or none at all; and the original's own rolling and flicker can be switched back on.
-- **A settings menu** for all of it, 61 settings on five pages. Every face can be switched off, and every effect on the screens can be made rarer, weaker or switched off: this mod's own, and the original game's rolling pictures, flicker, crackle and glass reflections too. One switch turns off everything that flickers, for those who can't bear it.
+- **A settings menu** for all of it, 79 settings on six pages. Every face can be switched off, and every effect on the screens can be made rarer, weaker or switched off: this mod's own, and the original game's rolling pictures, flicker, crackle and glass reflections too. One switch turns off everything that flickers, for those who can't bear it.
 
 ## AI disclosure
 

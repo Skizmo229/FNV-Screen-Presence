@@ -22,6 +22,19 @@ namespace
 		Call<bool>(kFunc_Sound_SetAttenuation, &sound, hundredths);
 	}
 
+	// Makes a sound of a file, so much quieter. False if the game doesn't.
+	bool Make(SoundHandle& sound, const char* file, uint32_t flags, double quieter)
+	{
+		char path[MAX_PATH];  // the game may write into it
+		strcpy_s(path, file);
+		void* manager = reinterpret_cast<void*>(kAddr_AudioManager);
+		Call<void*>(kFunc_AudioManager_MakeSound, manager, &sound, path, flags, nullptr);
+		if (sound.id == kNoSound)
+			return false;
+		Attenuate(sound, quieter);
+		return true;
+	}
+
 	// How it fades between near and far, in five steps: percent, as the game's record for the Securitrons' siren
 	// (NPCSecuritronSiren) has them.
 	void SetFading(SoundHandle& sound)
@@ -45,18 +58,25 @@ bool engine::PlaySoundFrom(void* ref, const char* file, const Loudness& loudness
 		void* root = RootOf(ref);
 		if (!root)
 			return false;
-		char path[MAX_PATH];  // the game may write into it
-		strcpy_s(path, file);
 		SoundHandle sound = {kNoSound, 0, 0};
-		void* manager = reinterpret_cast<void*>(kAddr_AudioManager);
-		Call<void*>(kFunc_AudioManager_MakeSound, manager, &sound, path, kSoundFlags_InTheWorld, nullptr);
-		id = sound.id;
-		if (id == kNoSound)
+		if (!Make(sound, file, kSoundFlags_InTheWorld, loudness.quieter))
 			return false;
-		Attenuate(sound, loudness.quieter);
+		id = sound.id;
 		Call<void>(kFunc_Sound_SetReach, &sound, loudness.fullUntil, loudness.silentFrom);
 		SetFading(sound);
 		Attach(sound, ref, root);
+		return Call<bool>(kFunc_Sound_Play, &sound, 0u);
+	});
+}
+
+bool engine::PlaySoundInMenu(const char* file, double quieter, uint32_t& id)
+{
+	id = kNoSound;
+	return Guarded(false, [&] {
+		SoundHandle sound = {kNoSound, 0, 0};
+		if (!Make(sound, file, kSoundFlags_InMenus, quieter))
+			return false;
+		id = sound.id;
 		return Call<bool>(kFunc_Sound_Play, &sound, 0u);
 	});
 }

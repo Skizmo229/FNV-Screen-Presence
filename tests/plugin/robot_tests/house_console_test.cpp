@@ -15,6 +15,7 @@
 #include "shared/checks.h"
 #include "test_settings.h"
 
+#include <algorithm>
 #include <array>
 #include <cmath>
 
@@ -77,6 +78,8 @@ namespace
 		void GiveBackPlaces();
 		void SteadyLight();
 		void HideOverlays();
+		void BeginAnew();
+		void KeepBandRunning();
 
 		Seconds WatchSpeech(bool withCameras);
 		float LightWhenWanted(float light);
@@ -108,6 +111,8 @@ namespace
 		GiveBackPlaces();
 		SteadyLight();
 		HideOverlays();
+		BeginAnew();
+		KeepBandRunning();
 	}
 
 	// Lets the animation of a speech run for 40 s, and says how long each picture was out of its place.
@@ -201,6 +206,76 @@ namespace
 		g_config.bigScreenFlicker = 100;
 		LightWhenWanted(0.9f);
 		Check(lightAnimation_.IsUntouched() && light_.Holders() == 1, "100 again: the game has his light back");
+	}
+
+	// At the end of the game's animation his picture is a whole turn further than at the beginning. When it starts anew,
+	// the game mixes the two for one frame.
+	void HouseConsoleTest::BeginAnew()
+	{
+		constexpr double kFrameSeconds = 1 / 60.0;
+		MovingPicture& picture = parts_[kHousePicture].place;
+		int framesOff = 0;
+		const auto run = [&](float place, int frames) {
+			for (int i = 0; i < frames; ++i)
+			{
+				picture.Write({0, place, 0, 1, 1});
+				g_pictureRolls.Frame(TimeNow());
+				framesOff += idle_movement::IsAway(picture.Seen(), 0.02);
+				AdvanceTime(kFrameSeconds);
+			}
+		};
+		run(0, 30);
+		run(1, 60);
+		run(0.5f, 1);
+		run(0, 60);
+		Check(!framesOff, "a new line starts the animation anew: his picture doesn't jump away for a moment");
+		for (int step = 1; step < 48; ++step)
+			run(step / 48.0f, 1);
+		Tell("a real roll of 47 frames is seen in %d of them", framesOff);
+		Check(framesOff >= 40, "but a real roll is still seen");
+		run(1, 60);
+		g_pictureRolls.Leave("test");
+	}
+
+	// The band of light goes on where it is, when the animation starts anew or another one has another speed.
+	void HouseConsoleTest::KeepBandRunning()
+	{
+		constexpr double kFrameSeconds = 1 / 60.0;
+		constexpr float kBegin = 1.1f;     // as in the game's animations
+		constexpr float kSlow = 0.029f;    // in a second: he talks
+		constexpr float kQuick = 0.058f;   // he waits
+		MovingPicture& band = parts_[kLightLine].place;
+		float before = kBegin;
+		float longest = 0;
+		float shortest = 1;
+		const auto run = [&](float speed, double seconds) {
+			for (double passed = 0; passed < seconds; passed += kFrameSeconds)
+			{
+				band.Write({0, kBegin + speed * static_cast<float>(passed), 0, 0.9f, 1.7f});
+				g_lightBand.Frame(TimeNow());
+				const float step = band.Seen().v - before;
+				before = band.Seen().v;
+				longest = std::max(longest, step);
+				shortest = std::min(shortest, step);
+				AdvanceTime(kFrameSeconds);
+			}
+		};
+		run(kSlow, 1);
+		longest = 0;
+		shortest = 1;
+		run(kSlow, 7);
+		run(kQuick, 12);
+		run(kSlow, 9);
+		constexpr float kTolerance = 0.0001f;
+		const float slowest = kSlow * static_cast<float>(kFrameSeconds);
+		const float quickest = kQuick * static_cast<float>(kFrameSeconds);
+		Tell("the band moves by %.5f to %.5f in a frame; the animations want %.5f to %.5f", shortest, longest, slowest,
+		     quickest);
+		Check(g_lightBand.Count() == 1 && shortest > slowest - kTolerance && longest < quickest + kTolerance &&
+		          band.Seen().high == 1.7f,
+		      "the band of light runs on evenly, however often the animation starts anew");
+		g_lightBand.Leave();
+		Check(band.IsUntouched() && band.Texturing().Holders() == 1, "and the game gets it back");
 	}
 
 	void HouseConsoleTest::ShowOverlays()

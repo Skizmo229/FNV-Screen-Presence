@@ -163,7 +163,7 @@ void VideoScreen::Show(MediaTime now)
 // Only a robot's screen gets the curved glass: on the walls of the dam the picture lies on the glass in another way.
 std::optional<VideoPicture::Glass> VideoScreen::GlassNow() const
 {
-	if (info_.damPart || info_.isRightHalf || g_config.crtGlass <= 0)
+	if (info_.damPart || info_.isRightHalf || !crt_glass::LookOf(crt_glass::kRobotScreen).ChangesPicture())
 		return std::nullopt;
 	crt_glass::View view;
 	if (robot_)

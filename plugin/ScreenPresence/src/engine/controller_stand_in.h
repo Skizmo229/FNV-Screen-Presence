@@ -7,8 +7,8 @@
 // stand-in reads there what the animations want, and writes into the real target what is to be seen. Nothing of the
 // game's code is changed.
 //
-// ControllerStandIn is the mechanism; LightStandIn and BoneStandIn are the two uses of it. picture_place.h does the
-// same for the place of a picture. Every function is guarded, and does nothing when nothing is taken.
+// ControllerStandIn is the mechanism; LightStandIn, FadeStandIn and BoneStandIn are the uses of it. picture_place.h
+// does the same for the place of a picture. Every function is guarded, and does nothing when nothing is taken.
 //
 // Such an object may never be destroyed: if the game has copied a controller in the meantime, the copy still writes
 // into the stand-in. Whoever is done with one keeps it and uses it for the next target.
@@ -71,6 +71,29 @@ namespace engine
 
 		// Shows this light.
 		void Show(const Light& light);
+		void ShowWanted() { Show(Wanted()); }
+
+	private:
+		ControllerStandIn material_;
+	};
+
+	// Stands in for a material that the animations fade in and out. The same material can have a LightStandIn as well.
+	class FadeStandIn
+	{
+	public:
+		bool Take(void* material);
+		void TakeNewControllers() { material_.TakeNewControllers(); }
+
+		// See ControllerStandIn::GiveBack; to leave it as the game wants it, call ShowWanted before.
+		void GiveBack() { material_.GiveBack(); }
+
+		void* Real() const { return material_.Real(); }
+
+		// How much of the part the animations want to be seen: 0 = nothing, 1 or more = all of it.
+		float Wanted() const;
+
+		// Shows so much of it.
+		void Show(float alpha);
 		void ShowWanted() { Show(Wanted()); }
 
 	private:

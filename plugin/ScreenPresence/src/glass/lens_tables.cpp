@@ -50,6 +50,12 @@ namespace crt_glass
 		constexpr float kRimStrengthLimit = 1.6f;
 		constexpr float kRimInvisible = 0.004f;    // about one step of 255
 
+		// Scan lines: with 100 %, it is this much darker between two of them. So much of the light that they take is made
+		// up for by a lighter picture; all of it would make the light parts white.
+		constexpr float kScanLineShade = 0.5f;
+		constexpr float kScanLineGain = 0.6f;
+
+		constexpr float kPi = 3.14159265f;
 		constexpr float kNotZero = 1e-9f;
 
 		// Where a column or a row lies on the glass.
@@ -96,13 +102,36 @@ namespace crt_glass
 			        InSteps((bentY * shape.halfHeight + shape.middleY) * height - 0.5f, height - kRowsRead)};
 		}
 
-		uint8_t GlassLight(float strength, float x, float y, float distance)
+		// The scan lines of a picture: the light falls and rises again from one line to the next.
+		struct ScanLines
+		{
+			float shade;  // how much darker it is between them
+			float wave;   // the turn from one row of points to the next
+			float seen;   // how much of the difference is left when each point shows the mean of the place it covers
+
+			ScanLines(const Shape& shape, const Look& look, int height) :
+				shade((std::min)(1.f, kScanLineShade * look.scanLines / 100)), wave(2 * kPi * shape.scanLines / height),
+				seen(wave < kPi ? sinf(wave / 2) / (wave / 2) : 0)  // finer lines than the points can show: just darker
+			{
+			}
+
+			// y: from the middle to the edge of the glass. The lines are bent like the rows of the picture.
+			float LightAt(const Shape& shape, float bend, float x, float y, int height) const
+			{
+				const float row = (y * (1 + bend * x * x) * shape.halfHeight + shape.middleY) * height;
+				return 1 - shade * (0.5f - 0.5f * seen * cosf(row * wave));
+			}
+
+			float Gain() const { return (std::min)(kMostGain, 1 + kScanLineGain * (1 / (1 - shade / 2) - 1)); }
+		};
+
+		float GlassLight(float strength, float x, float y, float distance)
 		{
 			float light = 1 - kBulgeShade * strength * (std::min)(kBulgeShadeLimit, x * x + y * y);
 			if (distance > kEdgeShadeFrom)
 				light *= 1 - (std::min)(kEdgeShadeLimit, kEdgeShade * strength) *
 				                 powf(SoftStep(kEdgeShadeFrom, kEdgeShadeTo, distance), kEdgeShadeSoftness);
-			return static_cast<uint8_t>(std::clamp(light * 255 + 0.5f, 0.f, 255.f));
+			return light;
 		}
 
 		uint8_t BorderLight(float strength, float distance)
@@ -129,13 +158,15 @@ namespace crt_glass
 		}
 	}
 
-	LensTables MakeLensTables(int width, int height, Kind kind, int strengthPercent)
+	LensTables MakeLensTables(int width, int height, Kind kind, const Look& look)
 	{
 		const Shape& shape = ShapeOf(kind);
-		const float strength = strengthPercent / 100.0f;
+		const float strength = look.curve / 100.0f;
+		const ScanLines lines(shape, look, height);
 		const float inside = powf(kDistanceMattersFrom, shape.roundness);
 		const size_t points = static_cast<size_t>(width) * height;
 		LensTables tables;
+		tables.gain = lines.Gain();
 		tables.sources.resize(points / 2);
 		tables.glassLight.resize(points);
 		tables.border.resize(points);
@@ -155,15 +186,18 @@ namespace crt_glass
 					tables.sources[index / 2] = SourceOf(shape, strength, column.at, row.at, width, height);
 				const float sum = column.distance + row.distance;
 				const float distance = sum > inside ? powf(sum, 1 / shape.roundness) : 0;
-				tables.glassLight[index] = GlassLight(strength, column.at, row.at, distance);
+				float light = GlassLight(strength, column.at, row.at, distance);
+				if (look.scanLines > 0)
+					light *= lines.LightAt(shape, kBend * strength, column.at, row.at, height);
+				tables.glassLight[index] = static_cast<uint8_t>(std::clamp(light * 255 + 0.5f, 0.f, 255.f));
 				tables.border[index] = BorderLight(strength, distance);
-				if (distance >= kGlassEnd)
+				if (distance >= kGlassEnd && look.curve > 0)  // a flat picture goes right up to the frame
 					continue;
 				tables.firstPair[y] = (std::min)(tables.firstPair[y], x / 2);
 				tables.endPair[y] = x / 2 + 1;
-				const float light = distance > kRimFrom ? RimLight(shape, strength, distance) : 0;
-				if (light > kRimInvisible)
-					tables.rim.push_back(MakeRimPoint(index, light, column, row));
+				const float rim = distance > kRimFrom ? RimLight(shape, strength, distance) : 0;
+				if (rim > kRimInvisible)
+					tables.rim.push_back(MakeRimPoint(index, rim, column, row));
 			}
 		}
 		return tables;

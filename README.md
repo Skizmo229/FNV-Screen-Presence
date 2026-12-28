@@ -27,6 +27,9 @@ records, and stores nothing in your saves.
   television.
 - **Curved glass.** The screens look like the thick glass of an old television: darker towards the edge, with light on
   the rim. On the robot closest to you and on the big screens, it changes as you walk around them.
+- **Scan lines.** Fine lines across the pictures, as on an old television. They can be darker, or switched off.
+- **Colored screens,** if you like them: amber, green, blue or any color you pick instead of grey, for all Securitrons
+  or for each kind by itself.
 - **Calmer screens.** In the original game every robot's picture rolls and crackles about every seven seconds, and
   robots that stand together do it in the same moment. Here each robot has moments of its own, every 16 to 24 seconds.
   You decide how often, how strong, or never; the original's way can be switched back on.
@@ -57,7 +60,7 @@ The order in the mod list doesn't matter, except that no other mod may replace S
 
 ## Settings
 
-All 61 settings are in the pause menu under Mod Configuration > Screen Presence, on five pages. Most changes count as
+All 79 settings are in the pause menu under Mod Configuration > Screen Presence, on six pages. Most changes count as
 soon as you leave the menu. The same settings are in `Data\NVSE\Plugins\ScreenPresence.ini`, with a comment on each.
 [docs/SETTINGS.md](docs/SETTINGS.md) lists them.
 

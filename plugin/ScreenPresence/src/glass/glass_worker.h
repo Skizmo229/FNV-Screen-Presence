@@ -24,7 +24,8 @@ namespace crt_glass
 		~GlassWorker();  // waits for the thread, up to one picture long
 
 		// The next picture (BGRX, width x height points), which is copied. One that nobody has begun with is left out.
-		void SetPicture(const std::vector<uint8_t>& picture, int width, int height, Kind kind);
+		// levels: how many the result has: the picture, and behind it copies of half the size each.
+		void SetPicture(const std::vector<uint8_t>& picture, int width, int height, Kind kind, int levels = 1);
 
 		// The player has moved, or the picture rolls: it's drawn again if that makes a difference.
 		void SetView(const View& view);
@@ -41,6 +42,7 @@ namespace crt_glass
 			int width = 0;
 			int height = 0;
 			Kind kind = kRobotScreen;
+			int levels = 1;
 			View view;
 			int round = 0;  // counts the calls of Discard()
 		};

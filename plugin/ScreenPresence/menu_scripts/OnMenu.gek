@@ -1,0 +1,16 @@
+; SPDX-License-Identifier: GPL-3.0-or-later
+; Copyright (C) 2026 Screen Presence contributors
+;
+; MCM Extender calls this when a setting of Screen Presence has been changed that is to be seen at once, while the menu
+; is still open. It keeps the values in memory until the pause menu closes; ScreenPresence.dll reads the file.
+
+float fValue
+int iMenu
+int iSubmenu
+int iOption
+array_var aJSON
+
+Begin Function {fValue, iMenu, iSubmenu, iOption, aJSON}
+	SaveCachedIniFile "ScreenPresenceMenu.ini"
+	aJSON = Ar_Null
+End

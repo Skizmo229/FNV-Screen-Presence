@@ -14,6 +14,7 @@ void TestBrokenGlitches(LifeScene& scene);   // effects_test.cpp
 void TestGlassSettings(LifeScene& scene);    // glass_settings_test.cpp
 void TestHitSettings(LifeScene& scene);      // hit_settings_test.cpp
 void TestStateSettings(LifeScene& scene);    // state_settings_test.cpp
+void TestScreenColours(LifeScene& scene);    // screen_colours_test.cpp
 void TestUsualSettings();                    // usual_settings_test.cpp
 
 // A setting has been changed in the menu: the drawings are made anew where that is necessary.

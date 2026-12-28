@@ -9,3 +9,4 @@ void TestShuffleBag();    // util/shuffle_bag.h
 void TestConfig();        // settings/config.h
 void TestClipLibrary();   // video/clip_library.h
 void TestPictureView();   // glass/picture_view.h
+void TestScreenColoursOfGreys();  // faces/drawing/screen_colours.h

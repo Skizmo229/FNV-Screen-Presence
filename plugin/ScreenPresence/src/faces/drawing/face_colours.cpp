@@ -9,8 +9,7 @@
 
 #include "../face_file.h"
 #include "../geometry.h"
-
-#include <algorithm>
+#include "screen_colours.h"
 
 namespace face
 {
@@ -66,47 +65,27 @@ namespace
 		}
 	}
 
-	struct Colour
-	{
-		double red;
-		double green;
-		double blue;
-	};
-
 	Colour ColourAt(const float* table, int tone)
 	{
 		return {table[tone * 3], table[tone * 3 + 1], table[tone * 3 + 2]};
 	}
-
-	double Grey(const Colour& colour)
-	{
-		return 0.299 * colour.red + 0.587 * colour.green + 0.114 * colour.blue;
-	}
-
-	uint32_t Packed(const Colour& colour, double brightness)
-	{
-		uint32_t packed = 0xFF;
-		for (const double part : {colour.red, colour.green, colour.blue})
-			packed = packed << 8 | static_cast<uint32_t>(std::clamp(part * brightness + 0.5, 0.0, 255.0));
-		return packed;
-	}
 }
 
-void MakeColours(const FaceFile& face, double brightness, FaceColours& colours)
+void MakeColours(const FaceFile& face, const FaceLook& look, FaceColours& colours)
 {
 	const AlertCurves alert = AlertCurvesOf(face.kind);
 	for (int tone = 0; tone < kToneCount; ++tone)
 	{
 		const Colour calm = ColourAt(face.colours, tone);
-		colours.calm[tone] = Packed(calm, brightness);
+		const double grey = GreyOf(calm);
+		colours.calm[tone] = Packed(look.colour.isUsual ? calm : ShownFor(grey, look.colour), look.brightness);
 		if (face.alertColours)
 		{
-			colours.red[tone] = Packed(ColourAt(face.alertColours, tone), brightness);
+			colours.red[tone] = Packed(ColourAt(face.alertColours, tone), look.brightness);
 			continue;
 		}
-		const double grey = Grey(calm);
 		const Colour red = {alert.red.ValueAt(grey), alert.green.ValueAt(grey), alert.blue.ValueAt(grey)};
-		colours.red[tone] = Packed(red, brightness);
+		colours.red[tone] = Packed(red, look.brightness);
 	}
 }
 }

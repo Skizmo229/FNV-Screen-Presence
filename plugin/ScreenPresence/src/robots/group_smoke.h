@@ -7,6 +7,7 @@
 // drawn live goes on there where it was, and the other way round, so nobody's smoke jumps.
 #pragma once
 
+#include "../faces/face_look.h"
 #include "../screens/screen_texture.h"
 #include "grouped_robot.h"
 #include "smoke_loop.h"
@@ -48,7 +49,7 @@ class GroupSmoke
 {
 public:
 	// Begins to draw the loop for a face. usual: how that robot looks most of the time.
-	void Start(const std::wstring& faceFile, double brightness, const face::Pose& usual);
+	void Start(const std::wstring& faceFile, const face::FaceLook& look, const face::Pose& usual);
 
 	// Whether there is smoke. Never, if the face has none.
 	bool IsReady() const { return loop_.IsReady(); }

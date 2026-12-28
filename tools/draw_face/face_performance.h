@@ -52,8 +52,10 @@ private:
 	bool PerformHit(const std::string& what);
 	bool PerformLook(const std::string& what);
 	void ChangeFace(const std::string& name, double now);
+	void ChangeColour(const std::string& name);
+	void BeginAnew();
 
-	const std::wstring folder_;  // of the face files
+	std::wstring faceFile_;
 	const bool isBigScreen_;
 	std::unique_ptr<face::FaceDrawing> drawing_;
 	face::FaceActing acting_;

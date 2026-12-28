@@ -40,6 +40,31 @@ namespace
 	constexpr size_t kFaceFolderLength = sizeof(kFaceFolder) - 1;
 	constexpr char kBlankFace[] = "blank";     // a screen without a face
 	constexpr char kVictorsFace[] = "victor";
+
+	// Whose screens may have another colour.
+	struct ColouredFace
+	{
+		const char* name;
+		bool Config::*isDrawn;
+		ColourChoice Config::*colour;
+	};
+	constexpr ColouredFace kColouredFaces[] = {
+		{kVictorsFace, &Config::victor, &Config::victorColour},
+		{"jane", &Config::jane, &Config::janeColour},
+		{"police", &Config::police, &Config::policeColour},
+		{"infantry", &Config::army, &Config::armyColour},
+		{"yesman", &Config::yesMan, &Config::yesManColour},
+	};
+
+	// A face that isn't drawn has the game's own picture, with the usual colour.
+	const ColourChoice& ColourOf(const char* faceName)
+	{
+		static const ColourChoice kNoChoice;
+		for (const ColouredFace& face : kColouredFaces)
+			if (!strcmp(faceName, face.name) && g_config.*face.isDrawn)
+				return g_config.*face.colour;
+		return kNoChoice;
+	}
 }
 
 void FaceChanges::Frame(double now)
@@ -168,18 +193,20 @@ void FaceChanges::Notice(const RobotWithFace& found, double now)
 	if (!seen)
 	{
 		seen_.push_back({found.robot, found.face, now, now});
-		g_facelessPictures.MakeNext();
+		FacelessPicturesFor(ColourOf(found.face.text)).MakeNext();
 		return;
 	}
 	seen->lastSeen = now;
+	// it snows in the colour that the screen had before: the pictures for that are ready
+	FacelessPictures& pictures = FacelessPicturesFor(ColourOf(seen->face.text));
 	if (!strcmp(seen->face.text, found.face.text))
 	{
-		g_facelessPictures.MakeNext();
+		pictures.MakeNext();
 		return;
 	}
 	const bool isBlank = !strncmp(found.face.text, kBlankFace, sizeof(kBlankFace) - 1);
 	const bool isSettled = now - seen->since > kSettledSeconds;
-	if (isSettled && !found.isDown && !isBlank && !IsChanging(found.robot) && g_facelessPictures.AreReady())
+	if (isSettled && !found.isDown && !isBlank && !IsChanging(found.robot) && pictures.AreReady())
 		Begin(found, seen->face, now);
 	seen->face = found.face;
 	seen->since = now;
@@ -189,7 +216,7 @@ void FaceChanges::Notice(const RobotWithFace& found, double now)
 
 void FaceChanges::Begin(const RobotWithFace& found, const FaceName& before, double now)
 {
-	Change change = {&copies_.TakeFree(), found.robot, found.ref, now};
+	Change change = {&copies_.TakeFree(), found.robot, found.ref, now, &ColourOf(before.text)};
 	change.isVictor = !strcmp(found.face.text, kVictorsFace) || !strcmp(before.text, kVictorsFace);
 	change.copy->PutOn(found.screen);
 	change.copy->SetPicture(TextureAt(change, 0));
@@ -227,7 +254,7 @@ IDirect3DTexture9* FaceChanges::TextureAt(const Change& change, double seconds)
 {
 	const bool isShort = g_config.rebootSeconds < kWholeShowSeconds;
 	const double shownAs = isShort ? seconds * kWholeShowSeconds / g_config.rebootSeconds : seconds;
-	return g_facelessPictures.At(PictureAt(shownAs, change.isVictor, change.robot));
+	return FacelessPicturesFor(*change.colour).At(PictureAt(shownAs, change.isVictor, change.robot));
 }
 
 int FaceChanges::PictureAt(double seconds, bool isVictor, uint32_t robot)

@@ -153,6 +153,30 @@ void engine::LightStandIn::Show(const Light& light)
 	});
 }
 
+bool engine::FadeStandIn::Take(void* material)
+{
+	return material_.Take(material, kSizeOf_Material, kVtbl_NiAlphaController);
+}
+
+float engine::FadeStandIn::Wanted() const
+{
+	return At<float>(material_.Wanted(), kMaterial_Alpha);
+}
+
+void engine::FadeStandIn::Show(float alpha)
+{
+	void* material = material_.Real();
+	if (!material)
+		return;
+	Guarded([=] {
+		float& shown = At<float>(material, kMaterial_Alpha);
+		if (shown == alpha)
+			return;
+		shown = alpha;
+		++At<uint32_t>(material, kMaterial_Revision);
+	});
+}
+
 engine::BonePlace engine::PlaceOf(const void* bone)
 {
 	static_assert(kNiAVObject_LocalScale == kNiAVObject_LocalPosition + 3 * sizeof(float));
