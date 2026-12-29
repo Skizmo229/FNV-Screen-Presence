@@ -7,6 +7,7 @@
 #include "../faces/drawing/face_drawing.h"
 #include "../faces/drawing/smaller_copies.h"
 #include "../glass/behind_glass.h"
+#include "../screens/vegas_shaders.h"
 
 #include <algorithm>
 #include <cmath>
@@ -137,6 +138,7 @@ void SmokeLoop::LayOver(const std::vector<uint8_t>& drawing, const PlacedSmoke& 
 	}
 	Blend(smoke, area);
 	WriteWithCopies(texture, area);
+	vegas_shaders::PictureIsWritten(texture);
 }
 
 // Lays the smoke over points_, which are that part of the drawing.

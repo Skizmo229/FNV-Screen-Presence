@@ -100,6 +100,7 @@ TESTS = (
     PluginTest("house-console", "what moves on Mr. House's console", ROBOTS, ("house-console",)),
     PluginTest("death-screen", "the glass of a robot that dies", ROBOTS, ("death-screen",)),
     PluginTest("screen-keeper", 'Mr. House instead of "Connection Lost"', ROBOTS, ("screen-keeper",)),
+    PluginTest("vegas-shaders", "textures are kept for Vegas Shaders, and used again", ROBOTS, ("vegas-shaders",)),
     PluginTest("cameras", "the security cameras in the penthouse", ROBOTS, ("cameras",)),
     PluginTest(
         "dam-screens", "Mr. House and Yes Man on the screens at Hoover Dam", ROBOTS,

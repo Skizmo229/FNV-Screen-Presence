@@ -80,7 +80,7 @@ bool VideoPicture::FillRightHalf(const PixelBuffer& pixels, UINT width, UINT hei
 		memcpy(static_cast<uint8_t*>(locked.pBits) + static_cast<size_t>(y) * locked.Pitch, &pixels[y * rowBytes],
 		       rowBytes);
 	texture_.Texture()->UnlockRect(0);
-	texture_.CountUpload();
+	texture_.IsFilled();
 	return true;
 }
 

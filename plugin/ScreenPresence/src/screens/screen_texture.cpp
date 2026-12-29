@@ -9,6 +9,7 @@
 #include "../engine/textures.h"
 #include "../util/clock.h"
 #include "../util/log.h"
+#include "vegas_shaders.h"
 
 #include <algorithm>
 #include <cstring>
@@ -32,6 +33,19 @@ bool ScreenTexture::EnsureSize(UINT width, UINT height, UINT levels)
 	if (texture_ && width_ == width && height_ == height && levels_ == levels)
 		return true;
 	Free();
+	texture_ = vegas_shaders::TakeKept({width, height, levels});
+	if (texture_)
+		Log("texture: %s: has a kept one, %ux%u, %u level(s)", name_, width, height, levels);
+	else if (!Create(width, height, levels))
+		return false;
+	width_ = width;
+	height_ = height;
+	levels_ = levels;
+	return true;
+}
+
+bool ScreenTexture::Create(UINT width, UINT height, UINT levels)
+{
 	IDirect3DDevice9* device = engine::Device();
 	if (!device)
 	{
@@ -47,9 +61,6 @@ bool ScreenTexture::EnsureSize(UINT width, UINT height, UINT levels)
 		texture_ = nullptr;
 		return false;
 	}
-	width_ = width;
-	height_ = height;
-	levels_ = levels;
 	Log("texture: %s: created %ux%u, %u level(s)", name_, width, height, levels);
 	return true;
 }
@@ -72,7 +83,13 @@ void ScreenTexture::Upload(const std::vector<uint8_t>& pixels)
 		}
 		from += rowBytes * height;
 	}
+	IsFilled();
 	uploadMs_ += (Now() - start) / 1e4;
+}
+
+void ScreenTexture::IsFilled()
+{
+	vegas_shaders::PictureIsWritten(texture_);
 	++uploads_;
 }
 
@@ -122,7 +139,7 @@ void ScreenTexture::Free()
 {
 	Restore();
 	if (texture_)
-		texture_->Release();
+		vegas_shaders::LetGo(texture_);
 	texture_ = nullptr;
 }
 

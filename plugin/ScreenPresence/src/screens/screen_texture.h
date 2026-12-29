@@ -42,8 +42,11 @@ public:
 	// Our own texture; null as long as there is none.
 	IDirect3DTexture9* Texture() const { return texture_; }
 
-	// Fills our own texture. pixels: BGRX, the full picture and then each smaller copy.
+	// Fills our own texture, and says so. pixels: BGRX, the full picture and then each smaller copy.
 	void Upload(const std::vector<uint8_t>& pixels);
+
+	// To be called by those who have filled Texture() themselves, once for all they have written in one go.
+	void IsFilled();
 
 	// Puts our own texture in the place of the game's, wherever the picture is loaded. Has to be called again and
 	// again, because the game may load the picture anew at any time. Returns in how many places ours is now.
@@ -58,7 +61,6 @@ public:
 	// For the statistics in the log: how often our texture was filled, and how long that took on average.
 	int Uploads() const { return uploads_; }
 	double AverageUploadMs() const { return uploads_ ? uploadMs_ / uploads_ : 0; }
-	void CountUpload() { ++uploads_; }  // for those who fill Texture() themselves
 	void ResetCounters();
 
 	// Whether our texture has been filled since ResetCounters().
@@ -73,6 +75,7 @@ private:
 	};
 
 	std::vector<void*> FindTextureData() const;
+	bool Create(UINT width, UINT height, UINT levels);
 
 	std::string file_;
 	const char* name_;

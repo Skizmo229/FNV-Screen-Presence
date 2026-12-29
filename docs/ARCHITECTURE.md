@@ -126,7 +126,9 @@ The rules:
    due. The time comes from `engine/voice_clock` and stands still while the voice is paused.
 5. `screens/video_picture` hands the picture to the `GlassWorker` and takes back what is ready. How the player stands to
    the glass comes from `engine/player_view`, and whether the picture rolls from `effects/`.
-6. `screens/screen_texture` copies it into our texture, and puts that in the place of the game's.
+6. `screens/screen_texture` copies it into our texture, and puts that in the place of the game's. If Vegas Shaders is
+   there, `screens/vegas_shaders` sends it to the graphics card at once: some versions of it would show the first one
+   for ever.
 7. What will follow is opened while the line still plays: the next line of the same speech, or the rest that belongs to
    this one. After a while without a new line he goes on with the idle. If the voice ends too early, the follower says
    `BreakOff`, and then `Settle` if no other line comes at once.

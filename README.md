@@ -83,6 +83,8 @@ soon as you leave the menu. The same settings are in `Data\NVSE\Plugins\ScreenPr
   Vegas](https://vivanewvegas.moddinglinked.com/) (tested with its extended list).
 - Works with [Marilyn Vanilla Restoration - Improved](https://www.nexusmods.com/newvegas/mods/72209): Marilyn's face
   moves and talks as the others do. Both mods can be installed in any order.
+- Works with [Vegas Shaders](https://www.nexusmods.com/newvegas/mods/100538) 1.1.8, and since 1.0.6 also with its test
+  version "Beyond Edition" (tried with alpha 14).
 - Mods that only replace the pictures on these screens are covered while a face is on.
 - **Not together with** [NV Securitrons Lip Sync](https://www.nexusmods.com/newvegas/mods/74232) and [Securitrons On
   Alert](https://www.nexusmods.com/newvegas/mods/69245): they change the same screens. Screen Presence has lip sync and

@@ -53,6 +53,7 @@ Viva New Vegas has all of these.
 - Works with YUP and with Viva New Vegas (tested with its extended list).
 - **Goodies** and **Better Brotherhood** (both in Viva New Vegas Extended): the greetings that Goodies gives back to Mr. House on his big screen have videos too, and Yes Man's lips move in the lines that Better Brotherhood adds.
 - **[Marilyn Vanilla Restoration - Improved](https://www.nexusmods.com/newvegas/mods/72209)**: Marilyn has a living face too, with lips for all of that mod's lines.
+- Works with **[Vegas Shaders](https://www.nexusmods.com/newvegas/mods/100538)** 1.1.8, and since 1.0.6 also with its test version "Beyond Edition" (tested with alpha 14).
 - Mods that only replace the picture on these screens are covered up while a face is on. Switch that face off in the menu and the other mod's picture is back.
 - Made for the English voices. With another language the lips won't match.
 - Windows plays the videos itself. Linux and Proton aren't tested.

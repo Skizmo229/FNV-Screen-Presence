@@ -28,6 +28,7 @@ checked; the sources are in [tests/plugin/robot_tests/](../tests/plugin/robot_te
 | `death-screen` | The glass of a robot that dies stays in its place, whatever the game's animation wants. | 1 s |
 | `house-console` | Mr. House's console: his picture rolls, the small screens beside it stay on their cameras, his light flickers as much as the setting says, the light line and the reflection can be hidden. | 1 s |
 | `screen-keeper` | Mr. House is brought back when the game leaves "Connection Lost" on his screen, and only then. The same for Yes Man. | 1 s |
+| `vegas-shaders` | With Vegas Shaders, a texture that isn't needed any more is kept and used again, until the player has been in another cell for a while. Without it, it is released at once. | 1 s |
 | `cameras` | The security cameras change, pan and have grain, each as its setting says. | 20 s |
 | `dam-screens` | At Hoover Dam Mr. House or Yes Man turns up on the screens; Mr. House's robot, which has the same picture in the game, and the screens don't fight over it. | 15 s |
 | `video-screen` | A video on any other screen: which line has one, waiting, leaving, coming back. | 10 s |

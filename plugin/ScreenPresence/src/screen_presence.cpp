@@ -19,6 +19,7 @@
 #include "robots/face_changes.h"
 #include "robots/faceless_pictures.h"
 #include "robots/nearest_robot.h"
+#include "screens/vegas_shaders.h"
 #include "settings/config.h"
 #include "util/clock.h"
 #include "util/log.h"
@@ -263,6 +264,8 @@ void RunFrame()
 		screen->Frame();
 	g_securityCameras.Frame();
 	g_houseScreen.Show();
+
+	vegas_shaders::Frame(NowSeconds());
 }
 
 void HandleMessage(NVSEMessagingInterface::Message* message)
@@ -275,12 +278,16 @@ void HandleMessage(NVSEMessagingInterface::Message* message)
 	case NVSEMessagingInterface::kMessage_DeferredInit:  // the game's data is loaded
 		s_dataLoaded = true;
 		AllowFightLines();
+		vegas_shaders::LookForIt();
 		break;
 	case NVSEMessagingInterface::kMessage_PreLoadGame:
 	case NVSEMessagingInterface::kMessage_ExitToMainMenu:
+		LetGoOfEverything("game load/exit");
+		break;
 	case NVSEMessagingInterface::kMessage_ExitGame:
 	case NVSEMessagingInterface::kMessage_ExitGame_Console:
 		LetGoOfEverything("game load/exit");
+		vegas_shaders::Leave();
 		break;
 	default:
 		break;

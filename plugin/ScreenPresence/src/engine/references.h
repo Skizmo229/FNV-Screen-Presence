@@ -26,6 +26,9 @@ namespace engine
 	// The player; null until the game has loaded its data.
 	void* Player();
 
+	// The room or the piece of the world in which the player is; null in the main menu and while a game is loaded.
+	const void* PlayersCell();
+
 	// Whether the player is anywhere at all, and not in the main menu.
 	bool PlayerIsInWorld();
 

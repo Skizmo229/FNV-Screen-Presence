@@ -68,16 +68,20 @@ void* engine::Player()
 	return Global<void*>(kAddr_Player);
 }
 
-bool engine::PlayerIsInWorld()
+const void* engine::PlayersCell()
 {
 	const void* player = Player();
-	return player && CellOf(player);
+	return player ? CellOf(player) : nullptr;
+}
+
+bool engine::PlayerIsInWorld()
+{
+	return PlayersCell() != nullptr;
 }
 
 void* engine::LoadedHere(uint32_t id)
 {
-	const void* player = Player();
-	const void* playersCell = player ? CellOf(player) : nullptr;
+	const void* playersCell = PlayersCell();
 	void* ref = playersCell ? FormById(id) : nullptr;
 	const void* cell = ref ? CellOf(ref) : nullptr;
 	if (!cell)

@@ -29,6 +29,7 @@
 #include "robot_tests/security_cameras_test.h"
 #include "robot_tests/smoke_test.h"
 #include "robot_tests/solo_face_test.h"
+#include "robot_tests/vegas_shaders_test.h"
 #include "robot_tests/video_screen_test.h"
 #include "shared/checks.h"
 #include "util/log.h"
@@ -98,6 +99,7 @@ namespace
 		{"death-screen", "", 0, [](const Arguments&) { TestDeathScreen(); }},
 		{"house-console", "", 0, [](const Arguments&) { TestHouseConsole(); }},
 		{"screen-keeper", "", 0, [](const Arguments&) { TestScreenKeeper(); }},
+		{"vegas-shaders", "", 0, [](const Arguments&) { TestVegasShaders(); }},
 		{"cameras", "", 0, [](const Arguments&) { TestSecurityCameras(); }},
 		{"dam-screens", "<a line of Yes Man's>", 1,
 		 [](const Arguments& given) { TestDamScreens(Narrow(given[0])); }},

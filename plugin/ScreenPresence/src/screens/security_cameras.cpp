@@ -130,7 +130,7 @@ void SecurityCameras::Upload(ScreenTexture& texture, int part, const std::vector
 		}
 		from += static_cast<size_t>(size) * size;
 	}
-	texture.CountUpload();
+	texture.IsFilled();
 }
 
 void SecurityCameras::Leave(const char* why)

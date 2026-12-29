@@ -2,6 +2,13 @@
 
 What players notice, newest first.
 
+## 1.0.6 - 2026-12-29
+
+Fixed: with "Beyond Edition", a test version of the mod Vegas Shaders, Mr. House and the Securitrons stood still. Now
+they move there too. With the official Vegas Shaders 1.1.8, and without it, nothing changes.
+
+Only the main download is new. The videos of 1.0 and 1.0.1 stay as they are.
+
 ## 1.0.5 - 2026-12-28
 
 New: Marilyn. The game has a second hostess for the Lucky 38 and never shows her. With the mod "Marilyn Vanilla
