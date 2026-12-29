@@ -1,0 +1,18 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Screen Presence contributors
+#
+# How the words of Marilyn's lines are said that ../victor/lexicon.txt and ../jane/lexicon.txt don't have,
+# in ARPAbet, as the CMU Pronouncing Dictionary writes it. Entries are separated by semicolons, in alphabetical order.
+# Read by screenpresence.lips, which finds out when each sound is spoken.
+
+admirers AE D M AY R ER Z; aggression AH G R EH SH AH N; ai EY AY; asking AE S K IH NG; assembly AH S EH M B L IY
+assistant AH S IH S T AH N T; better B EH D ER; bodyguards B AA D IY G AA R D Z; both B OW TH; charge CH AA R JH
+chassis CH AE S IY; civic S IH V IH K; connected K AH N EH K T AH D; dally D AE L IY; deal D IY L; fear F IH R
+five F AY V; her HH ER; hon HH AH N; hostesses HH OW S T AH S AH Z; imprinted IH M P R IH N T AH D
+instead IH N S T EH D; invited IH N V AY D AH D; jane's JH EY N Z; keeping K IY P IH NG; later L EY D ER
+latter L AE D ER; loves L AH V Z; maintaining M EY N T EY N IH NG; marilyn M EH R AH L IH N; memory M EH M ER IY
+mostly M OW S T L IY; must M AH S T; neurocomputational N UH R OW K AA M P Y UH T EY SH AH N AH L; older OW L D ER
+order AO R D ER; personality P ER S AH N AE L AH T IY; private P R AY V AH T; problems P R AA B L AH M Z; rich R IH CH
+rough R AH F; services S ER V AH S AH Z; she SH IY; side S AY D; snowglobe S N OW G L OW B; standard S T AE N D ER D
+strip S T R IH P; tramp T R AE M P; unique Y UW N IY K; upgrades AH P G R EY D Z; very V EH R IY; what's W AH T S
+work W ER K

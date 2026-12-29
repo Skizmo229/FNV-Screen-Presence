@@ -23,6 +23,7 @@ an archive that has `securitron` in its path:
 |---|---|
 | `faces/victor/neutral.dds`, `alert.dds` | `creatures\securitron\victor_neutral.dds`, `victor_alert.dds` |
 | `faces/jane/neutral.dds`, `alert.dds` | `creatures\securitron\jane_neutral.dds`, `jane_alert.dds` |
+| `faces/marilyn/neutral.dds`, `alert.dds` | `creatures\securitron\marilyn_neutral.dds`, `marilyn_alert.dds` |
 | `faces/police/neutral.dds`, `alert.dds` | `creatures\securitron\police_neutral.dds`, `police_alert.dds` |
 | `faces/army/neutral.dds`, `alert.dds` | `creatures\securitron\infantry_neutral.dds`, `infantry_alert.dds` |
 | `faces/yes_man/neutral.dds`, `alert.dds` | `creatures\securitron\yesman_neutral.dds`, `yesman_alert.dds` |
@@ -32,6 +33,10 @@ an archive that has `securitron` in its path:
 
 Victor's two pictures have to be enlarged to 1024 x 1024 points, because the lines of his hat and face are traced from
 them; the game's have 256 x 256. The others are used as they are.
+
+Marilyn only talks if a mod gives her a voice. Her lines are those of [Marilyn Vanilla Restoration -
+Improved](https://www.nexusmods.com/newvegas/mods/72209): the folder `other_mods/marilyn_restored` has that mod's files
+as they are installed, `Marilyn Restored.esp` and `Sound`. None of them is in our download.
 
 What was found out about the recordings. The game's dialogue can be read from the first four of these files, in words or
 in sounds ("HH EH L OW"), so they can't be in the repository. The faces can't be made without the first two.

@@ -35,7 +35,7 @@ All of them are below `plugin/ScreenPresence/src/`.
 | `plugin_main.cpp` | what xNVSE calls: says who we are, opens the log, asks for messages |
 | `screen_presence.*` | the whole plugin in one place: every screen and every kind of robot, what happens in a frame, and when everything is given back |
 | `screens/` | the screens on walls and those with videos: Mr. House's big screen, his robot, the screens at Hoover Dam, the small screens beside him (`cameras/`). Also `screen_texture.*`, which puts a picture of ours in the place of one of the game's; the robots use it too |
-| `robots/` | the Securitrons with drawn faces: those that are one of a kind (Victor, Jane, Yes Man), the groups (police, army, Muggy, the broken ones), what happens to a robot, and when it gets another face |
+| `robots/` | the Securitrons with drawn faces: those that are one of a kind (Victor, Jane, Marilyn, Yes Man), the groups (police, army, Muggy, the broken ones), what happens to a robot, and when it gets another face |
 | `effects/` | what happens to a picture on its glass: the rolls, the flicker and the band of light of the game's own animations, the random glitches, the last look of a dying robot |
 | `faces/` | a drawn face, without the game: `face_file.*` reads it, `acting/` decides what it does, `drawing/` makes the picture, `face_painter.*` does that on a thread |
 | `video/` | the player of the clips, without the game: which clips there are, decoding, the change from one to the next |

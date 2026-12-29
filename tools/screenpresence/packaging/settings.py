@@ -197,6 +197,12 @@ FACES = Page("Faces", columns=2, lines=(
     _brightness("VictorBrightness", "his face"),
     Switch("Jane", "Jane", "Her face moves and talks. Off: the game's own still picture."),
     _brightness("JaneBrightness", "her face"),
+    Switch(
+        "Marilyn", "Marilyn",
+        "Only with a mod that brings her back beside Jane, such as Marilyn Vanilla Restoration - Improved. "
+        "Off: the game's own still picture.",
+    ),
+    _brightness("MarilynBrightness", "her face"),
     Switch("Police", "Police robots", "Their faces move and talk. Off: the game's own still picture."),
     _brightness("PoliceBrightness", "their faces"),
     Switch("Army", "Army robots", "The Securitrons after their upgrade. Off: the game's own still picture."),
@@ -225,6 +231,9 @@ SCREEN_COLORS = Page("Screen colors", columns=2, lines=(
     _custom_color("All", "Counts while the line on the left says Custom."),
     *_color("Victor", "Victor", "In a fight his screen still turns red."),
     *_color("Jane", "Jane", "In a fight her screen still turns red."),
+    *_color(
+        "Marilyn", "Marilyn", "Only with a mod that brings her back beside Jane. In a fight her screen still turns red."
+    ),
     *_color("Police", "Police robots", "In a fight their screens still turn red."),
     *_color("Army", "Army robots", "The Securitrons after their upgrade. In a fight their screens still turn red."),
     *_color(

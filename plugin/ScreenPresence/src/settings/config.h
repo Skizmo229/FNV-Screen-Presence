@@ -42,6 +42,7 @@ struct Config
 	// Whose faces are drawn
 	bool victor = true;
 	bool jane = true;
+	bool marilyn = true;
 	bool police = true;
 	bool army = true;
 	bool yesMan = true;
@@ -52,6 +53,7 @@ struct Config
 	ColourChoice allColours;
 	ColourChoice victorColour;
 	ColourChoice janeColour;
+	ColourChoice marilynColour;
 	ColourChoice policeColour;
 	ColourChoice armyColour;
 	ColourChoice yesManColour;

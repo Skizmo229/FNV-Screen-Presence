@@ -2,6 +2,15 @@
 
 What players notice, newest first.
 
+## 1.0.5 - 2026-12-28
+
+New: Marilyn. The game has a second hostess for the Lucky 38 and never shows her. With the mod "Marilyn Vanilla
+Restoration - Improved", which brings her back beside Jane, she now has a living face: her lips move to all of that mod's
+lines, her curl and her earrings swing, and she turns red in a fight like the others. She has a switch, a brightness and
+a color of her own in the menu. Without such a mod nothing changes.
+
+Only the main download is new. The videos of 1.0 and 1.0.1 stay as they are.
+
 ## 1.0.4 - 2026-12-28
 
 Fixed: just before Mr. House began to speak, his brows and his open eyes could slide down or together (since 1.0.1).

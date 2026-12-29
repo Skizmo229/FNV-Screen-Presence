@@ -27,6 +27,7 @@ void HandleMessage(NVSEMessagingInterface::Message* message);
 // Robots that are one of a kind: each has a face of its own.
 extern SoloFace& g_victor;
 extern SoloFace& g_jane;
+extern SoloFace& g_marilyn;
 extern SoloFace& g_yesMan;
 extern SoloFace& g_yesManScreen;
 

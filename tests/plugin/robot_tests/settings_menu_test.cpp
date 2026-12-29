@@ -27,7 +27,7 @@ namespace
 	using namespace made_up_game;
 	using MenuValues = std::map<std::string, double>;
 
-	constexpr size_t kSettingsInMenu = 95;  // three of them for each custom colour
+	constexpr size_t kSettingsInMenu = 101;  // three of them for each custom colour
 	constexpr uint32_t kPlaysInMenus = 0x121;
 
 	// A text in which something is replaced, once. If it isn't there, the result is something that no check expects.

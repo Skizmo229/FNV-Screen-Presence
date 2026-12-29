@@ -32,8 +32,9 @@ namespace
 	bool HasUsualColours(const Config& read, const Config& usual)
 	{
 		for (ColourChoice Config::*colour :
-		     {&Config::allColours, &Config::victorColour, &Config::janeColour, &Config::policeColour,
-		      &Config::armyColour, &Config::yesManColour, &Config::muggyColour, &Config::brokenRobotsColour})
+		     {&Config::allColours, &Config::victorColour, &Config::janeColour, &Config::marilynColour,
+		      &Config::policeColour, &Config::armyColour, &Config::yesManColour, &Config::muggyColour,
+		      &Config::brokenRobotsColour})
 		{
 			const ColourChoice& now = read.*colour;
 			const ColourChoice& before = usual.*colour;

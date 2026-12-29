@@ -14,17 +14,24 @@ namespace
 	using namespace made_up_game;
 
 	constexpr const char* kVictorPicture = "textures\\creatures\\securitron\\Victor_Neutral.dds";
+	constexpr const char* kJanePicture = "textures\\creatures\\securitron\\Jane_Neutral.dds";
 	constexpr const char* kPolicePicture = "textures\\creatures\\securitron\\policebot.dds";
 	constexpr const wchar_t* kYesMansFace = L"ScreenPresence_YesMan.dat";
+	constexpr const wchar_t* kMarilynsFace = L"ScreenPresence_Marilyn.dat";
 
 	const SoloRobot kVictor = {
 		"victor", "RobotVictor", kVictorPicture, kPolicePicture,
 		0x001073E8, face::kPictureLevels, {250, 255, 300, 285}, nullptr, 0, 0,
 		&Config::victorColour};
 	const SoloRobot kJane = {
-		"jane", "FemaleAdult05", "textures\\creatures\\securitron\\Jane_Neutral.dds", kVictorPicture,
+		"jane", "FemaleAdult05", kJanePicture, kVictorPicture,
 		0x00116A52, face::kPictureLevels, {224, 297, 288, 342}, nullptr, 0, 0x00157262,  // Victor stands beside her
 		&Config::janeColour};
+	const SoloRobot kMarilyn = {
+		"marilyn", "FemaleAdult02", "textures\\creatures\\securitron\\Marilyn_Neutral.dds", kJanePicture,
+		0x00116A51, face::kPictureLevels, {224, 299, 292, 345}, kMarilynsFace, 0,
+		0x00116A52,  // Jane stands beside her
+		&Config::marilynColour};
 	const SoloRobot kYesMan = {
 		"yes-man", "RobotYesMan", "textures\\creatures\\securitron\\YesMan_Neutral.dds", kPolicePicture,
 		0x001164FA, face::kPictureLevels, {207, 297, 318, 392}, kYesMansFace, 0, 0,
@@ -45,7 +52,7 @@ namespace
 
 const SoloRobot* FindSoloRobot(const std::string& name)
 {
-	for (const SoloRobot* robot : {&kVictor, &kJane, &kYesMan, &kYesManOnBigScreen})
+	for (const SoloRobot* robot : {&kVictor, &kJane, &kMarilyn, &kYesMan, &kYesManOnBigScreen})
 	{
 		if (name == robot->name)
 			return robot;

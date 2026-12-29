@@ -39,6 +39,29 @@ const Manners kFriendly = {
 	{},  // dreaming
 };
 
+// She waits with the pursed lips of her picture in the game. Now and then her thoughts show, and they are dry ones.
+const Manners kHostess = {
+	{kMouthSmall, kEyesOpen, kLevel},  // calm
+	{  // passing: now and then
+		{kMouthSmall, kEyesLazy, {{12, -1}, {0, 0}}},
+		{kMouthTeeth, kEyesHappy, {{5, -1}, {5, -1}}},
+		{kMouthSmall, kEyesLazy, {{12, -1}, {0, 0}}},
+		{kSerious, kEyesLazy, {{15, 0}, {-4, 1}}},
+	},
+	{kSerious, kEyesStern, {{-4, 1}, {-4, 1}}},  // in a fight
+	{  // passing, in a fight
+		{kSerious, kEyesStern, {{-6, 2}, {-5, 2}}},
+		{kSerious, kEyesLazy, {{8, 0}, {-5, 1}}},
+		{kSerious, kEyesOpen, {{-2, 1}, {-2, 1}}},
+		{kSerious, kEyesStern, {{-6, 2}, {-5, 2}}},
+	},
+	{kSerious, kEyesLazy, {{6, 0}, {-5, 1}}},  // suspicious
+	kEyesHappy,  // his eyes after a line that ended with a smile
+	false,  // broken
+	false,  // dreams
+	{},  // dreaming
+};
+
 const Manners kOfficial = {
 	{kSerious, kEyesOpen, kLevel},  // calm
 	{  // passing: now and then

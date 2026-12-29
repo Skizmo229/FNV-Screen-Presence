@@ -167,6 +167,26 @@ namespace
 		reader.TakeSprites(face.brows);
 	}
 
+	void ReadMarilyn(Reader& reader, FaceFile& face)
+	{
+		reader.TakePoint(face.leanPoint);
+		const auto take = [&reader](Point& hook, Sprite& sprite) {
+			reader.TakePointInPicture(hook);
+			reader.TakeSprite(sprite);
+		};
+		for (SwingingHair& end : face.hairEnds)
+			take(end.hook, end.sprite);
+		for (Earring& earring : face.earrings)
+			take(earring.hook, earring.sprite);
+		take(face.curl.hook, face.curl.sprite);
+		reader.TakeSprite(face.head);
+		reader.TakeSprite(face.skin);
+		reader.TakeSprite(face.front);
+		reader.TakeSprites(face.mouths);
+		reader.TakeSprites(face.eyes);
+		reader.TakeSprites(face.brows);
+	}
+
 	void ReadPolice(Reader& reader, FaceFile& face)
 	{
 		reader.TakePoint(face.leanPoint);
@@ -290,13 +310,15 @@ namespace
 		FaceKind kind;
 		const Manners* manners;
 		void (*readParts)(Reader& reader, FaceFile& face);
+		bool hasAlertColours = false;
 	};
 	const FileFormat kFormats[] = {
 		{"VICTOR03", FaceKind::kVictor, &kFriendly, ReadVictor},
 		{"JANE0002", FaceKind::kJane, &kFriendly, ReadJane},
+		{"MARILYN2", FaceKind::kMarilyn, &kHostess, ReadMarilyn, true},
 		{"POLICE02", FaceKind::kPolice, &kOfficial, ReadPolice},
 		{"ARMY0002", FaceKind::kArmy, &kSoldier, ReadArmy},
-		{"FACE0002", FaceKind::kCommon, &kFriendly, ReadCommon},
+		{"FACE0002", FaceKind::kCommon, &kFriendly, ReadCommon, true},
 	};
 }
 
@@ -317,7 +339,7 @@ bool ReadFaceFile(const std::wstring& path, FaceFile& face)
 	face.kind = format->kind;
 	face.manners = format->manners;
 	face.colours = reader.Take<float>(kToneCount * 3);
-	if (face.kind == FaceKind::kCommon)
+	if (format->hasAlertColours)
 		face.alertColours = reader.Take<float>(kToneCount * 3);
 	face.wall = reader.Take<uint16_t>(kPictureSize * kPictureSize);
 	face.grain = reader.Take<int16_t>(kPictureSize * kPictureSize);

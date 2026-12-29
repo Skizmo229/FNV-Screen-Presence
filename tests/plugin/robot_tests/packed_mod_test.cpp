@@ -29,7 +29,7 @@ namespace
 	};
 
 	constexpr const wchar_t* kDrawings[] = {
-		L"Victor", L"Jane", L"Police", L"Army", L"YesMan", L"Muggy", L"Berserk", L"Null", L"Cameras",
+		L"Victor", L"Jane", L"Marilyn", L"Police", L"Army", L"YesMan", L"Muggy", L"Berserk", L"Null", L"Cameras",
 	};
 
 	constexpr const wchar_t* kSomeLine = L"vdialoguem_vdialoguemrhous_00118a09_3";

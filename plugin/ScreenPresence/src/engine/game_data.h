@@ -62,6 +62,11 @@ namespace engine
 		0x00116A52,  // Lucky38JaneREF, the penthouse
 		0x0015E112,  // Lucky38JaneSuiteREF
 	};
+	// The game never switches them on; other mods do.
+	constexpr uint32_t kMarilyns[] = {
+		0x00116A51,  // Lucky38MarilynREF, the penthouse
+		0x0015E113,  // Lucky38MarilynSuiteREF
+	};
 	// Every Victor with a face on his screen.
 	constexpr uint32_t kVictors[] = {
 		0x001073E8,  // GSVictorRef, Goodsprings

@@ -34,6 +34,10 @@ namespace
 	const SoloFaceInfo kJane = {
 		"jane", "jane_neutral.dds", L"ScreenPresence_Jane.dat", L"JaneBrightness",
 		&g_config.janeColour, "\\femaleadult05\\", engine::kJanes, &g_config.jane};
+	// The game has her, but only other mods show her.
+	const SoloFaceInfo kMarilyn = {
+		"marilyn", "marilyn_neutral.dds", L"ScreenPresence_Marilyn.dat", L"MarilynBrightness",
+		&g_config.marilynColour, "\\femaleadult02\\", engine::kMarilyns, &g_config.marilyn};
 	const SoloFaceInfo kYesMan = {
 		"yes man", "yesman_neutral.dds", L"ScreenPresence_YesMan.dat", L"YesManBrightness",
 		&g_config.yesManColour, "\\robotyesman\\", engine::kYesMen, &g_config.yesMan, false, true};
@@ -92,6 +96,7 @@ const VideoScreenInfo kHouseAtDam = {
 
 SoloFace& g_victor = *new SoloFace(kVictor);
 SoloFace& g_jane = *new SoloFace(kJane);
+SoloFace& g_marilyn = *new SoloFace(kMarilyn);
 SoloFace& g_yesMan = *new SoloFace(kYesMan);
 SoloFace& g_yesManScreen = *new SoloFace(kYesManScreen);
 
@@ -115,7 +120,7 @@ namespace
 	VideoScreen& g_elijahFountain = *new VideoScreen(kElijahFountain);
 	VideoScreen& g_elijahVault = *new VideoScreen(kElijahVault);
 
-	SoloFace* const kSoloFaces[] = {&g_victor, &g_jane, &g_yesMan, &g_yesManScreen};
+	SoloFace* const kSoloFaces[] = {&g_victor, &g_jane, &g_marilyn, &g_yesMan, &g_yesManScreen};
 	RobotGroup* const kRobotGroups[] = {&g_police, &g_army, &g_muggy, &g_berserk, &g_noSignal};
 	VideoScreen* const kVideoScreens[] = {&g_houseAtDam, &g_houseOnDamScreens, &g_elijahFountain, &g_elijahVault};
 

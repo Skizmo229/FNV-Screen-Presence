@@ -26,6 +26,8 @@ texts are those of the menu, so "Off" is `0`. The ranges are those of the menu, 
 | `VictorBrightness` | Brightness | The brightness of his face. 100 = normal. Takes effect at once. | 50 to 200 % | `100` |
 | `Jane` | Jane | Her face moves and talks. Off: the game's own still picture. | 0 or 1 | `1` |
 | `JaneBrightness` | Brightness | The brightness of her face. 100 = normal. Takes effect at once. | 50 to 200 % | `100` |
+| `Marilyn` | Marilyn | Only with a mod that brings her back beside Jane, such as Marilyn Vanilla Restoration - Improved. Off: the game's own still picture. | 0 or 1 | `1` |
+| `MarilynBrightness` | Brightness | The brightness of her face. 100 = normal. Takes effect at once. | 50 to 200 % | `100` |
 | `Police` | Police robots | Their faces move and talk. Off: the game's own still picture. | 0 or 1 | `1` |
 | `PoliceBrightness` | Brightness | The brightness of their faces. 100 = normal. Takes effect at once. | 50 to 200 % | `100` |
 | `Army` | Army robots | The Securitrons after their upgrade. Off: the game's own still picture. | 0 or 1 | `1` |
@@ -47,6 +49,8 @@ texts are those of the menu, so "Off" is `0`. The ranges are those of the menu, 
 | `VictorRed`, `VictorGreen`, `VictorBlue` | Custom color | Counts while the line on the left says Custom, and All says Each as set below. | 0 to 255 each | `190`, `120`, `255` |
 | `JaneColor` | Jane | In a fight her screen still turns red. | 0 to 4 | `0` |
 | `JaneRed`, `JaneGreen`, `JaneBlue` | Custom color | Counts while the line on the left says Custom, and All says Each as set below. | 0 to 255 each | `190`, `120`, `255` |
+| `MarilynColor` | Marilyn | Only with a mod that brings her back beside Jane. In a fight her screen still turns red. | 0 to 4 | `0` |
+| `MarilynRed`, `MarilynGreen`, `MarilynBlue` | Custom color | Counts while the line on the left says Custom, and All says Each as set below. | 0 to 255 each | `190`, `120`, `255` |
 | `PoliceColor` | Police robots | In a fight their screens still turn red. | 0 to 4 | `0` |
 | `PoliceRed`, `PoliceGreen`, `PoliceBlue` | Custom color | Counts while the line on the left says Custom, and All says Each as set below. | 0 to 255 each | `190`, `120`, `255` |
 | `ArmyColor` | Army robots | The Securitrons after their upgrade. In a fight their screens still turn red. | 0 to 4 | `0` |
@@ -144,7 +148,7 @@ The values of `AllColor`.
 - `4`: Custom
 - `5`: As in the game
 
-The values of `VictorColor`, `JaneColor`, `PoliceColor`, `ArmyColor`, `YesManColor`, `MuggyColor` and `BrokenRobotsColor`.
+The values of `VictorColor`, `JaneColor`, `MarilynColor`, `PoliceColor`, `ArmyColor`, `YesManColor`, `MuggyColor` and `BrokenRobotsColor`.
 
 - `0`: As in the game
 - `1`: Amber

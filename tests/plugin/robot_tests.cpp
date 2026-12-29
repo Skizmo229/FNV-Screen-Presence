@@ -82,7 +82,7 @@ namespace
 			Check(false, "there is no such robot");
 	}
 
-	const std::string kSoloArguments = std::string("victor|jane|yes-man|yes-man-screen ") + kVoices;
+	const std::string kSoloArguments = std::string("victor|jane|marilyn|yes-man|yes-man-screen ") + kVoices;
 	const std::string kGroupArguments = std::string("police|army|muggy|berserk ") + kVoices;
 	const std::string kLifeArguments = std::string("police|army ") + kVoices;
 	const std::string kEffectsArguments = std::string("police|army|berserk ") + kVoices;

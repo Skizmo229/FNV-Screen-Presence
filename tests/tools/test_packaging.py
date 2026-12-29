@@ -49,18 +49,18 @@ class ModFolder(TemporaryFolder):
         self.mod = self.folder / "mod"
 
     def test_everything_is_in_it(self) -> None:
-        """The plugin with its settings, nine files of pictures, the menu with two scripts, two textures, one list."""
+        """The plugin with its settings, ten files of pictures, the menu with two scripts, two textures, one list."""
         mod_folder.put_together(self.mod, self.sources, "[ScreenPresence]\n")
         files = {path.relative_to(self.mod).as_posix() for path in self.mod.rglob("*") if path.is_file()}
         plugins = "NVSE/Plugins/"
-        self.assertEqual(len([name for name in files if name.endswith(".dat")]), 9)
+        self.assertEqual(len([name for name in files if name.endswith(".dat")]), 10)
         self.assertLessEqual(
             {plugins + "ScreenPresence.dll", plugins + "ScreenPresence.ini", "MCM/ScreenPresence.json",
              "Config/ScreenPresenceMenu.ini", "NVSE/user_defined_functions/ScreenPresence/OnMenu.gek",
              "textures/creatures/securitron/mrhouse_neutral.dds", "ScreenPresence/clips/_pause.txt"},
             files,
         )
-        self.assertEqual(len(files), 18)
+        self.assertEqual(len(files), 19)
 
     def test_settings_can_stay(self) -> None:
         """Putting the mod together again doesn't undo what was changed in the game."""

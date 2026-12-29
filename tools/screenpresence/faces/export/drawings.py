@@ -3,8 +3,8 @@
 """Packs the drawings of a face: the first part of its ScreenPresence_<Name>.dat, which the plugin reads.
 
 docs/FACE-FILES.md describes the format. In short: tables for the colours, the wall and its grain, and then every part
-of the face as a sprite, in an order that depends on the kind of the file. Victor, Jane, the police robot and the
-soldier each have a kind of their own; all others share one.
+of the face as a sprite, in an order that depends on the kind of the file. Victor, Jane, Marilyn, the police robot and
+the soldier each have a kind of their own; all others share one.
 """
 from __future__ import annotations
 
@@ -24,6 +24,7 @@ from ..drawing.common_face import CommonFace
 from ..drawing.drawn_face import GRAIN_FULL_FROM, GRAIN_STRENGTH, SIDES, DrawnFace, Point
 from ..drawing.jane.face import Jane
 from ..drawing.layer import Layer, reduced
+from ..drawing.marilyn.face import Marilyn
 from ..drawing.police.face import Police
 from ..drawing.victor.cigarette import HOLDS, draw_cigarette, draw_lip_in_front, hold_of, rest_of
 from ..drawing.victor.face import Victor
@@ -148,6 +149,17 @@ def _pack_jane(face: Jane, eyes: Eyes) -> list[bytes]:
     return parts + _eyes(face, eyes) + _single_brows(face)
 
 
+def _pack_marilyn(face: Marilyn, eyes: Eyes) -> list[bytes]:
+    """Kind MARILYN2."""
+    parts = [b"MARILYN2", _colours(face), face.alert_colours(BRIGHTNESSES).astype("<f4").tobytes()]
+    parts += [*_wall_and_grain(face), _place(face, face.lean_point)]
+    for hanging in (*face.flips, *face.earrings, face.curl):
+        parts += [_place(face, hanging.hook), _sprite(face, hanging.layer)]
+    parts += [_sprite(face, layer) for layer in (face.hair, face.skin, face.front)]
+    parts += _in_parallel(lambda item: _sprite(face, face.mouth(*item)), EVERY_MOUTH)
+    return parts + _eyes(face, eyes) + _single_brows(face)
+
+
 def _pack_police(face: Police, eyes: Eyes) -> list[bytes]:
     """Kind POLICE02."""
     parts = [b"POLICE02", _colours(face), *_wall_and_grain(face), _place(face, face.lean_point)]
@@ -217,6 +229,7 @@ def _pack_big_screen(face: CommonFace) -> list[bytes]:
 _PACK_OF_KIND: dict[type[DrawnFace], Callable[[DrawnFace, Eyes], list[bytes]]] = {
     Victor: _pack_victor,
     Jane: _pack_jane,
+    Marilyn: _pack_marilyn,
     Police: _pack_police,
     Army: _pack_army,
 }

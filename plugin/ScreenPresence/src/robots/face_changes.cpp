@@ -51,6 +51,7 @@ namespace
 	constexpr ColouredFace kColouredFaces[] = {
 		{kVictorsFace, &Config::victor, &Config::victorColour},
 		{"jane", &Config::jane, &Config::janeColour},
+		{"marilyn", &Config::marilyn, &Config::marilynColour},
 		{"police", &Config::police, &Config::policeColour},
 		{"infantry", &Config::army, &Config::armyColour},
 		{"yesman", &Config::yesMan, &Config::yesManColour},

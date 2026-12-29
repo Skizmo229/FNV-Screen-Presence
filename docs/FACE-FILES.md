@@ -10,6 +10,7 @@ plugin reads them while the game runs:
 |---|---|---|
 | `ScreenPresence_Victor.dat` | Victor | `VICTOR03` |
 | `ScreenPresence_Jane.dat` | Jane | `JANE0002` |
+| `ScreenPresence_Marilyn.dat` | Marilyn | `MARILYN2` |
 | `ScreenPresence_Police.dat` | the police robots | `POLICE02` |
 | `ScreenPresence_Army.dat` | the soldiers (Mark II) | `ARMY0002` |
 | `ScreenPresence_YesMan.dat` | Yes Man | `FACE0002` |
@@ -27,7 +28,7 @@ plugin reads them while the game runs:
 | all of it, in its order | `export/face_file.py` | `face_file.cpp` (`ReadFaceFile`), which also checks it |
 | colours, wall, grain, sprites | `export/drawings.py`, from what `drawing/` draws | `drawing/face_drawing.cpp` puts them together, `drawing/face_colours.cpp` looks up the colours |
 | cigarette, cigar | `drawing/victor/cigarette.py`, `drawing/army/cigar.py` | `drawing/face_drawing.cpp`; `drawing/smoke_drawing.cpp` for what rises from them |
-| earrings, chin straps | `drawing/jane/jewellery.py`, `drawing/army/chin_straps.py` | `drawing/earrings_and_straps.cpp` |
+| earrings, chin straps, hair that swings | `drawing/jane/jewellery.py`, `drawing/army/chin_straps.py`, `drawing/marilyn/hair.py`, `drawing/marilyn/curl.py` | `drawing/earrings_and_straps.cpp` |
 | neckerchief | `drawing/victor/neckerchief.py` | `drawing/neckerchief.cpp` |
 | the large screen in the penthouse | `drawing/yes_man/screens.py` | `drawing/big_screen_drawing.cpp` |
 | how a face waits | `Manners` in `drawing/common_face.py` | `manners.cpp` |
@@ -69,7 +70,7 @@ A **point** is two `f32`, x and y.
 |---|---|---|
 | 8 | text | the kind; the last two digits count its versions |
 | 24,576 | `f32` x 3 x 2048 | **colours**: red, green and blue (0 to 255) for the brightnesses 0, 1/8, 2/8 ... 2047/8. If the settings give the screen another colour, the plugin takes that instead (`drawing/screen_colours.cpp`) |
-| 24,576 | `f32` x 3 x 2048 | **alert colours**, the same for the red picture of a fight. Only in `FACE0002`; for the other kinds the plugin has them (`drawing/face_colours.cpp`) |
+| 24,576 | `f32` x 3 x 2048 | **alert colours**, the same for the red picture of a fight. Only in `FACE0002` and `MARILYN2`; for the other kinds the plugin has them (`drawing/face_colours.cpp`) |
 | 2,097,152 | `u16` x 1024 x 1024 | the **wall**: the brightness (times 256) of what is behind everything that moves. Victor's includes his neck |
 | 2,097,152 | `i16` x 1024 x 1024 | the **grain** of the paper. A point with the brightness b becomes `b + grain * min(b, 90) / 65536`. Dark tones have less of it, black has none |
 
@@ -118,6 +119,23 @@ what of the head is above his neck; smoke.
 | brows | 10 sprites |
 
 From the back: hair, earrings, face, mouth, eyes, brows, front hair, flower.
+
+## `MARILYN2`
+
+| what | how many |
+|---|---|
+| the point that her head leans around | 1 point |
+| the ends of her hair, left and right | 2 times: the point it turns around, and a sprite of it at rest |
+| earrings, left and right | 2 times: the point it hangs from, and a sprite that hangs straight down |
+| the big curl | the point it turns around, and a sprite of it at rest |
+| hair behind her face, without its ends | 1 sprite |
+| face, without eyes, brows and mouth | 1 sprite |
+| what lies over it: its outline, and the edge of her hair | 1 sprite |
+| mouths | 32 sprites |
+| eyes | 20 sprites |
+| brows | 10 sprites |
+
+From the back: ends of her hair, hair, face, mouth, eyes, brows, outline, earrings, curl.
 
 ## `POLICE02`
 

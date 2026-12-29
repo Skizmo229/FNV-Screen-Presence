@@ -25,6 +25,7 @@ UNITS = "unit_tests.exe"            # these need nothing but the program
 # somebody else (Victor's; for Victor himself, one of the police).
 VICTOR = ("vfreeformg_greeting_0010777c_1", "4.73", "vfreeformg_vfreeformgoodsp_00109c9e_1")
 JANE = ("vdialoguel_marilynjaneatta_001547e3_1", "6.2", "vdialoguel_greeting_0011a9e7_1")
+MARILYN = ("vdialoguel_greeting_000010b0_1", "8.1", "vdialoguel_marilyntopic01_00000dbc_1")
 YES_MAN = ("vmqtops_greeting_001164f1_1", "5.5", "vmqtops_yesmanbenny_001164e6_1")
 YES_MAN_ON_THE_BIG_SCREEN = ("vmqtops_greeting_00158263_1", "8.5", "vmqtops_greeting_001588db_2")
 POLICE = ("vdialogues_greeting_0015d840_1", "3.85", "vdialogues_greeting_0015d828_2")
@@ -65,6 +66,10 @@ TESTS = (
     PluginTest(
         "solo-jane", "the same for her, with Victor beside her", ROBOTS,
         _with_voices("solo", "jane", JANE, OF_A_WOMAN),
+    ),
+    PluginTest(
+        "solo-marilyn", "the same for her, with Jane beside her", ROBOTS,
+        _with_voices("solo", "marilyn", MARILYN, OF_A_WOMAN),
     ),
     PluginTest("solo-yes-man", "the same for him", ROBOTS, _with_voices("solo", "yes-man", YES_MAN)),
     PluginTest(

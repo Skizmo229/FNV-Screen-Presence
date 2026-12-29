@@ -151,6 +151,11 @@ bool FaceDrawing::MeasureHead()
 		head.Include(earring.sprite, -kEarringReach);
 		head.Include(earring.sprite, kEarringReach);
 	}
+	for (const SwingingHair* hair : {&face_.hairEnds[0], &face_.hairEnds[1], &face_.curl})
+	{
+		head.Include(hair->sprite, -kHairReach, -kHairReach);
+		head.Include(hair->sprite, kHairReach, kHairReach);
+	}
 	for (const CigaretteRest& rest : face_.rests)
 		for (int angle = 0; angle < kCigaretteAngles; ++angle)
 			head.Include(face_.cigarettes[rest.hold * kCigaretteAngles + angle], rest.right, rest.down);
@@ -171,6 +176,8 @@ void FaceDrawing::PutHeadTogether(const Pose& pose)
 		return PutVictorTogether(pose);
 	case FaceKind::kJane:
 		return PutJaneTogether(pose);
+	case FaceKind::kMarilyn:
+		return PutMarilynTogether(pose);
 	case FaceKind::kPolice:
 		return PutPoliceTogether(pose);
 	case FaceKind::kArmy:
@@ -203,6 +210,23 @@ void FaceDrawing::PutJaneTogether(const Pose& pose)
 	LayBothBrows(expression.brows);
 	LayOver(upright_, face_.front);
 	LayOver(upright_, face_.flower);
+}
+
+void FaceDrawing::PutMarilynTogether(const Pose& pose)
+{
+	constexpr double kEarringsSwing = 0.8;  // of what the ends of her hair do
+	const Expression& expression = pose.expression;
+	for (const SwingingHair& end : face_.hairEnds)
+		LayHair(upright_, end, pose.hanging.hairEndsDegrees);
+	LayOver(upright_, face_.head);
+	LayOver(upright_, face_.skin);
+	LayOver(upright_, face_.mouths[expression.mouth]);
+	LayOver(upright_, face_.eyes[expression.eyes]);
+	LayBothBrows(expression.brows);
+	LayOver(upright_, face_.front);
+	for (const Earring& earring : face_.earrings)
+		LayEarring(upright_, earring, kEarringsSwing * pose.hanging.hairEndsDegrees);
+	LayHair(upright_, face_.curl, pose.hanging.curlDegrees);
 }
 
 void FaceDrawing::PutPoliceTogether(const Pose& pose)

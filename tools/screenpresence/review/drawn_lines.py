@@ -11,11 +11,10 @@ from pathlib import Path
 from .. import config
 from ..faces.acting.approval import fingerprint
 from ..faces.acting.directions import marks_of
-from ..faces.acting.lines import Line, read_lines
+from ..faces.acting.lines import Line, dialogue_of, read_lines
 from ..faces.acting.script import Script, read_script
 from ..faces.acting.word_times import word_times
 from ..faces.export.lines import pack_lines
-from ..fnv.dialogue import read_dialogue
 from ..packaging import NotReady
 from . import pairs, takes
 from .face_file_lines import FaceFile
@@ -39,7 +38,7 @@ def _occasions(review: FaceReview, lines: Sequence[Line], script: Script) -> lis
     """The lines in the order of the page, tab by tab, and there as the game's data has them; when each is said."""
     source = review.character.voice
     forms = {line.id: source.first_form | int(line.id.split("_")[0], 16) for line in lines}
-    dialogue = read_dialogue((config.game_data() / source.plugin).read_bytes(), forms.values())
+    dialogue = dialogue_of(source, forms.values())
     tab_places = {tab.id: place for place, tab in enumerate(review.page.tabs)}
     tabs = review.tabs(lines, script)
     found = []

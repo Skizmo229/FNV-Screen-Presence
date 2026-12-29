@@ -65,6 +65,8 @@ HangingParts SwingingParts::Next(const FaceFile& face, const Head& head, int mou
 	lastHead_ = head;
 	HangingParts parts;
 	parts.earringDegrees = MoveEarrings(turned, right, head.leanDegrees);
+	if (face.kind == FaceKind::kMarilyn)
+		MoveHair(turned, right, down, parts);
 	parts.hatJump = MoveHat(down);
 	if (face.kind == FaceKind::kArmy)
 		MoveStraps(face, head, time, parts);
@@ -83,6 +85,18 @@ double SwingingParts::MoveEarrings(double turned, double right, double leanDegre
 	lastAside_ = aside;
 	earrings_.Move(0.045, 0.035, 0, -0.1375 * faster);
 	return std::clamp(earrings_.at, -kMostDegrees, kMostDegrees) - leanDegrees;
+}
+
+// Her hair stays behind when her head moves, as on soft springs, and follows a little later.
+void SwingingParts::MoveHair(double turned, double right, double down, HangingParts& parts)
+{
+	constexpr double kMostEnds = 2.2;
+	constexpr double kMostCurl = 1.8;
+	const double pull = right + 2.2 * turned + 0.35 * down;
+	hairEnds_.Move(0.045, 0.05, 0, -0.05 * pull);
+	curl_.Move(0.075, 0.07, 0, -0.045 * pull);
+	parts.hairEndsDegrees = std::clamp(hairEnds_.at, -kMostEnds, kMostEnds);
+	parts.curlDegrees = std::clamp(curl_.at, -kMostCurl, kMostCurl);
 }
 
 // A hat lags a little behind when his head moves up or down.

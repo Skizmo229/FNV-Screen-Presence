@@ -40,7 +40,7 @@ OTHER_NAMES = frozenset({
     "PascalCase", "camelCase", "kPascalCase", "snake_case", "CapWords", "UPPER_CASE",
     "i8", "i16", "f32",
     "GetNVSEVersion", "sys.path", "idle_30s.mp4",
-    "victor_alert.dds", "jane_alert.dds", "yesman_alert.dds",       # the game's
+    "victor_alert.dds", "jane_alert.dds", "marilyn_alert.dds", "yesman_alert.dds",      # the game's
 })
 
 

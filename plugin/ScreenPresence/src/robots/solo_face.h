@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 Screen Presence contributors
 //
-// A face of which there is only one near the player at a time: Victor's, Jane's, Yes Man's, and Yes Man's on the big
-// screens of the Lucky 38. It is always drawn live, and takes the place of the game's own texture: whoever shows that
+// A face of which there is only one near the player at a time: Victor's, Jane's, Marilyn's, Yes Man's, and Yes Man's
+// on the big screens of the Lucky 38. It is always drawn live, and takes the place of the game's own texture: whoever shows that
 // picture shows this face. Faces that many robots wear at once are in robot_group.h.
 #pragma once
 

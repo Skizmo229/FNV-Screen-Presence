@@ -109,6 +109,20 @@ class Dialogue(unittest.TestCase):
         self.assertEqual((found[0].archive, found[0].formid, found[0].response), ("two.bsa", 0x0100ABCD, 1))
         self.assertAlmostEqual(found[0].seconds, 2.5, places=3)
 
+    def test_voice_files_of_a_mod(self) -> None:
+        """Most mods have them as files of their own, not in an archive."""
+        source = dialogue.VoiceSource("Some.esp\\SomeVoice", (), "Some.esp", "some_mod")
+        with tempfile.TemporaryDirectory() as data:
+            folder = Path(data, "Sound", "Voice", "Some.esp", "SomeVoice")
+            folder.mkdir(parents=True)
+            Path(folder, "Topic_0000ABCD_2.ogg").write_bytes(made.ogg(1.5))
+            Path(folder, "Topic_0000ABCD_2.lip").write_bytes(b"lips")
+            Path(folder, "Notes.ogg").write_bytes(made.ogg(1))
+            found = dialogue.voice_files(Path(data), source)
+        self.assertEqual([(voice.file, voice.formid, voice.response) for voice in found],
+                         [("Topic_0000ABCD_2.ogg", 0x0100ABCD, 2)])
+        self.assertAlmostEqual(found[0].seconds, 1.5, places=3)
+
 
 class Archives(unittest.TestCase):
     """bsa.py."""

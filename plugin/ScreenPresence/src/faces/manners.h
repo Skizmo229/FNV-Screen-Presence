@@ -26,6 +26,7 @@ struct Manners
 };
 
 extern const Manners kFriendly;  // Victor and Jane
+extern const Manners kHostess;   // Marilyn
 extern const Manners kOfficial;  // the policeman
 extern const Manners kSoldier;
 extern const Manners kYesMan;

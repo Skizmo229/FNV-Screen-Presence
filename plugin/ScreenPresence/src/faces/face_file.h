@@ -24,6 +24,7 @@ enum class FaceKind
 {
 	kVictor,  // VICTOR03: a cigarette with smoke, a neckerchief
 	kJane,    // JANE0002: earrings, hair over her face, a flower
+	kMarilyn, // MARILYN2: earrings, hair that swings, a big curl over one eye, reds of her own
 	kPolice,  // POLICE02: a hat that sits loosely
 	kArmy,    // ARMY0002: a helmet with loose chin straps, a cigar
 	kCommon   // FACE0002: only what every face has, and maybe steam or a big screen: Yes Man, Muggy, the damaged robots
@@ -67,11 +68,11 @@ struct FaceFile
 
 	// ---- the parts that every face has; those of the common kind may be empty
 
-	Sprite head;                        // Jane's is her hair, behind everything else
+	Sprite head;                        // Jane's and Marilyn's is their hair, behind their faces
 	Sprite mouths[kMouthCount];         // with the jaw, where that moves
 	Sprite eyes[kEyesCount];
 	Sprite brows[2 * kBrowTurns];       // the left one with each turn, then the right one; with a hat: both at once
-	Sprite front;                       // over the mouth: nose and folds; Jane's hair that lies over her face
+	Sprite front;                       // over the mouth: nose and folds; hair that lies over a face
 
 	// ---- parts that only some have
 
@@ -80,9 +81,11 @@ struct FaceFile
 	ChinStrap straps[2];                // the first one hangs behind his head
 	Sprite wrinkles;                    // on the soldier's forehead, while his brows are up
 
-	Sprite skin;                        // of Jane's face
+	Sprite skin;                        // of Jane's and Marilyn's face
 	Sprite flower;
 	Earring earrings[2];
+	SwingingHair hairEnds[2];           // of Marilyn: the left one and the right one, behind everything else
+	SwingingHair curl;                  // in front of everything else
 
 	Sprite neckerchief;
 	Sprite lips[kMouthCount];           // of Victor: what is in front of the cigarette

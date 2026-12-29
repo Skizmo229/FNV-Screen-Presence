@@ -12,6 +12,7 @@ https://www.youtube.com/watch?v=Elr5DfQiwnI
 
 - **Mr. House**: a lip-synced video for every line on his screen in the Lucky 38, for his robot at Hoover Dam and for the screens in the dam's power plant. Conversations run without cuts or gaps.
 - **Victor, Jane, Yes Man, Muggy, the police and the army**: animated in their own cartoon style, lips drawn to every line, moods that follow what they say, and smoke curling from Victor's cigarette and every soldier's cigar.
+- **Marilyn, if you have her**: the game never shows her, but the mod Marilyn Vanilla Restoration - Improved brings her back beside Jane. Her face moves and her lips are drawn to that mod's lines.
 - **Alive when nobody talks**: they blink, look around, follow you with their eyes, and scan the place when something has alerted them.
 - **Red alert**: in a fight their screens turn red, and the police siren chirps. The siren is the game's own sound, which it only used in the intro film.
 - **Hits count**: they flinch, heavy damage tears the picture, and when they die the screen goes off like an old television.
@@ -21,7 +22,7 @@ https://www.youtube.com/watch?v=Elr5DfQiwnI
 - **Small things**: screen glitches, snow when a robot is taken over, flickering broken Securitrons in Old World Blues, and moving security cameras beside Mr. House in the penthouse.
 - **Victor's lost fight lines**: most of them never play in the original game. Here they do. (YUP mends this too.)
 - **Calmer screens**: in the original game every robot's whole picture rolls and crackles about every seven seconds. All robots that stand together do it at the same moment, and their screens flicker together too. Here every robot has moments of its own: every 16 to 24 seconds its picture slips, or rolls, or its light drops, each of them once before one comes again. You can set how often, which of them, how strong, or none at all; and the original's own rolling and flicker can be switched back on.
-- **A settings menu** for all of it, 79 settings on six pages. Every face can be switched off, and every effect on the screens can be made rarer, weaker or switched off: this mod's own, and the original game's rolling pictures, flicker, crackle and glass reflections too. One switch turns off everything that flickers, for those who can't bear it.
+- **A settings menu** for all of it, 83 settings on six pages. Every face can be switched off, and every effect on the screens can be made rarer, weaker or switched off: this mod's own, and the original game's rolling pictures, flicker, crackle and glass reflections too. One switch turns off everything that flickers, for those who can't bear it.
 
 ## AI disclosure
 
@@ -51,6 +52,7 @@ Viva New Vegas has all of these.
 - No plugin: it takes no load-order slot and edits no records.
 - Works with YUP and with Viva New Vegas (tested with its extended list).
 - **Goodies** and **Better Brotherhood** (both in Viva New Vegas Extended): the greetings that Goodies gives back to Mr. House on his big screen have videos too, and Yes Man's lips move in the lines that Better Brotherhood adds.
+- **[Marilyn Vanilla Restoration - Improved](https://www.nexusmods.com/newvegas/mods/72209)**: Marilyn has a living face too, with lips for all of that mod's lines.
 - Mods that only replace the picture on these screens are covered up while a face is on. Switch that face off in the menu and the other mod's picture is back.
 - Made for the English voices. With another language the lips won't match.
 - Windows plays the videos itself. Linux and Proton aren't tested.
@@ -76,6 +78,7 @@ Father Elijah's two screens in Dead Money. Planned for 1.1.
 
 - **[Mr.House Upscale](https://www.nexusmods.com/newvegas/mods/69448)** by Afterwards: the picture that all of Mr. House's videos were made from. Thank you!
 - **[Nehred](https://www.nexusmods.com/newvegas/users/2867679)**: the enlarged picture of Victor that his hat and face were traced from. Thank you!
+- **[Marilyn Vanilla Restoration - Improved](https://www.nexusmods.com/newvegas/mods/72209)**, which brings Marilyn back and gives her a voice. Thank you!
 - xNVSE team; JIP LN NVSE by jazzisparis, whose published source showed how the game keeps its screens and sounds
 - MCM by Pelinor, MCM Extender by Stentorious
 - Obsidian Entertainment and the voices of New Vegas

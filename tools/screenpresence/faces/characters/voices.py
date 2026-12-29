@@ -19,3 +19,8 @@ def base_game_voice(folder: str) -> VoiceSource:
 def old_world_blues_voice(folder: str) -> VoiceSource:
     """The recordings in one of the voice folders of Old World Blues."""
     return VoiceSource(rf"oldworldblues.esm\{folder}", ("OldWorldBlues - Main.bsa",), "OldWorldBlues.esm")
+
+
+def voice_of_mod(mod: str, plugin: str, folder: str) -> VoiceSource:
+    """The recordings that a mod brings along. mod: its folder in the workspace's other_mods."""
+    return VoiceSource(rf"{plugin}\{folder}", (), plugin, mod)

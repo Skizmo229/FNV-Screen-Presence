@@ -74,6 +74,7 @@ private:
 	void PutHeadTogether(const Pose& pose);
 	void PutVictorTogether(const Pose& pose);
 	void PutJaneTogether(const Pose& pose);
+	void PutMarilynTogether(const Pose& pose);
 	void PutPoliceTogether(const Pose& pose);
 	void PutArmyTogether(const Pose& pose);
 	void PutCommonTogether(const Pose& pose);

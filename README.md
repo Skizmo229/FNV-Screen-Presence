@@ -19,6 +19,9 @@ records, and stores nothing in your saves.
   Conversations run without cuts or gaps.
 - **Victor, Jane, Yes Man, Muggy, the police and the army** are animated in their own cartoon style: lips drawn to every
   line, moods that follow what they say, and smoke from Victor's cigarette and the soldiers' cigars.
+- **Marilyn** has a face too, for those who have her: the game never shows her, but [Marilyn Vanilla Restoration -
+  Improved](https://www.nexusmods.com/newvegas/mods/72209) brings her back beside Jane, and her lips move to that mod's
+  voice lines.
 - **They live when nobody talks.** They blink, look around, follow you with their eyes, and scan the place when
   something has alerted them.
 - **Red alert.** In a fight their screens turn red, and the police siren chirps. The siren is the game's own sound,
@@ -58,9 +61,14 @@ There are two downloads. Install both with your mod manager, like any other mod:
 
 The order in the mod list doesn't matter, except that no other mod may replace Screen Presence's own files.
 
+**With Wrye Bash** there is one more step, because it leaves out folders that it doesn't know. Here those are
+`ScreenPresence`, which has Mr. House's videos, and `MCM`, which has the settings menu. In the Installers tab,
+right-click each of the two packages, tick "Has Extra Directories", and then choose "Anneal", or "Install" if it isn't
+installed yet. Afterwards there are about 600 files in `Data\ScreenPresence\clips`.
+
 ## Settings
 
-All 79 settings are in the pause menu under Mod Configuration > Screen Presence, on six pages. Most changes count as
+All 83 settings are in the pause menu under Mod Configuration > Screen Presence, on six pages. Most changes count as
 soon as you leave the menu. The same settings are in `Data\NVSE\Plugins\ScreenPresence.ini`, with a comment on each.
 [docs/SETTINGS.md](docs/SETTINGS.md) lists them.
 
@@ -73,6 +81,8 @@ soon as you leave the menu. The same settings are in `Data\NVSE\Plugins\ScreenPr
 
 - Works with [YUP](https://www.nexusmods.com/newvegas/mods/51664) and with [Viva New
   Vegas](https://vivanewvegas.moddinglinked.com/) (tested with its extended list).
+- Works with [Marilyn Vanilla Restoration - Improved](https://www.nexusmods.com/newvegas/mods/72209): Marilyn's face
+  moves and talks as the others do. Both mods can be installed in any order.
 - Mods that only replace the pictures on these screens are covered while a face is on.
 - **Not together with** [NV Securitrons Lip Sync](https://www.nexusmods.com/newvegas/mods/74232) and [Securitrons On
   Alert](https://www.nexusmods.com/newvegas/mods/69245): they change the same screens. Screen Presence has lip sync and
@@ -86,7 +96,8 @@ The plugin writes `ScreenPresence.log` into the folder of `FalloutNV.exe`.
 | What you see | What to do |
 |---|---|
 | No `ScreenPresence.log` | xNVSE isn't running, or the mod isn't enabled. In the console, `GetNVSEVersion` has to answer with a number. |
-| Mr. House doesn't move | The second download is missing, or `AutoPlay=0`. The log says how many of his clips it has found. |
+| Mr. House doesn't move | The second download is missing, Wrye Bash has left out its folder (see [Install](#install)), or `AutoPlay=0`. The log says how many of his clips it has found. |
+| There is no settings menu | One of the three mods for it is missing (see [Requirements](#requirements)), or Wrye Bash has left out the folder `MCM` (see [Install](#install)). |
 | A robot keeps its old face | It is switched off in the settings, or another mod gives that robot a picture with another name. |
 | "Media Foundation failed to start" | Install the Media Feature Pack for your edition of Windows. |
 
@@ -114,6 +125,8 @@ Remove the two mods. Nothing stays behind.
   videos were made from.
 - [Nehred](https://www.nexusmods.com/newvegas/users/2867679): the enlarged picture of Victor that his hat and face were
   traced from.
+- [Marilyn Vanilla Restoration - Improved](https://www.nexusmods.com/newvegas/mods/72209), which brings Marilyn back and
+  gives her a voice. Her lips are drawn to its recordings.
 - The xNVSE team; and jazzisparis for JIP LN NVSE, whose published source showed how the game keeps its screens and
   sounds.
 - Pelinor for MCM, Stentorious for MCM Extender.

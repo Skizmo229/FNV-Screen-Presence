@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 Screen Presence contributors
 //
-// The scene for a face that belongs to one robot only: Victor, Jane, Yes Man, or Yes Man on the big screen in the
+// The scene for a face that belongs to one robot only: Victor, Jane, Marilyn, Yes Man, or Yes Man on the big screen in the
 // penthouse. The robot stands somewhere, and the player comes near it and goes away again. The scene lets time pass,
 // and says what is seen on the robot's screen.
 //

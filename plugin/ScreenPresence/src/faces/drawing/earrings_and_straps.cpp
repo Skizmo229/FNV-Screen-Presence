@@ -1,10 +1,10 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 Screen Presence contributors
 //
-// See earrings_and_straps.h. For every point of the canvas in which such a part may be, both functions work out from
-// which place of its drawing it comes. An earring is small, so each point is worked out anew; a strap is larger, so one
-// goes along its rows in even steps. They round differently: one can't take the place of the other without changing
-// pictures.
+// See earrings_and_straps.h. For every point of the canvas in which such a part may be, the functions work out from
+// which place of its drawing it comes. An earring is small, so each point is worked out anew; a strap and hair are
+// larger, so one goes along their rows in even steps. They round differently: one can't take the place of the other
+// without changing pictures.
 #include "earrings_and_straps.h"
 
 #include <algorithm>
@@ -65,6 +65,36 @@ namespace
 		}
 		return bounds;
 	}
+
+	// Lays a drawing over the canvas, turned around a point of it that is to be at `hook`.
+	void LayTurned(Canvas& canvas, const Sprite& sprite, Point hookInSprite, Point hook, double degrees)
+	{
+		const PointMixer& mixer = PointMixer::Shared();
+		const double cosine = cos(degrees * kPi / 180);
+		const double sine = sin(degrees * kPi / 180);
+		const Bounds bounds = BoundsOfTurned(sprite, hookInSprite, degrees);
+		const int left = (std::max)(canvas.X(), static_cast<int>(floor(hook.x + bounds.left)) - 1);
+		const int right = (std::min)(canvas.X() + canvas.Width(), static_cast<int>(ceil(hook.x + bounds.right)) + 2);
+		const int top = (std::max)(canvas.Y(), static_cast<int>(floor(hook.y + bounds.top)) - 1);
+		const int bottom = (std::min)(canvas.Y() + canvas.Height(), static_cast<int>(ceil(hook.y + bounds.bottom)) + 2);
+		const int stepU = static_cast<int>(floor(cosine * kFractionOne));
+		const int stepV = static_cast<int>(floor(-sine * kFractionOne));
+		for (int y = top; y < bottom; ++y)
+		{
+			const Point fromHook = {left - hook.x, y - hook.y};
+			FinePlace place = PlaceInSprite(sprite, hookInSprite, fromHook, cosine, sine);
+			uint16_t* point = canvas.PointAt(left, y);
+			for (int x = left; x < right; ++x, place.u += stepU, place.v += stepV, point += kNumbersPerPoint)
+			{
+				const uint16_t* around = PointsAround(sprite, place);
+				if (!around)
+					continue;
+				const uint32_t mixed = mixer.Mix(around, sprite.Stride(), place.u, place.v);
+				if (mixed)
+					LayOverPoint(point, mixed);
+			}
+		}
+	}
 }
 
 void LayEarring(Canvas& canvas, const Earring& earring, double degrees)
@@ -83,34 +113,18 @@ void LayEarring(Canvas& canvas, const Earring& earring, double degrees)
 		}
 }
 
+void LayHair(Canvas& canvas, const SwingingHair& hair, double degrees)
+{
+	constexpr double kLeastDegrees = 0.01;
+	if (fabs(degrees) < kLeastDegrees)
+		LayOver(canvas, hair.sprite);  // as sharp as it was drawn
+	else
+		LayTurned(canvas, hair.sprite, hair.hook, hair.hook, degrees);
+}
+
 void LayStrap(Canvas& canvas, const ChinStrap& strap, double degrees, int helmetTurn, int helmetUp)
 {
-	const Sprite& sprite = strap.sprite;
-	const PointMixer& mixer = PointMixer::Shared();
 	const Point hook = {strap.hookOnHelmet[helmetTurn].x, strap.hookOnHelmet[helmetTurn].y - helmetUp};
-	const double cosine = cos(degrees * kPi / 180);
-	const double sine = sin(degrees * kPi / 180);
-	const Bounds bounds = BoundsOfTurned(sprite, strap.hook, degrees);
-	const int left = (std::max)(canvas.X(), static_cast<int>(floor(hook.x + bounds.left)) - 1);
-	const int right = (std::min)(canvas.X() + canvas.Width(), static_cast<int>(ceil(hook.x + bounds.right)) + 2);
-	const int top = (std::max)(canvas.Y(), static_cast<int>(floor(hook.y + bounds.top)) - 1);
-	const int bottom = (std::min)(canvas.Y() + canvas.Height(), static_cast<int>(ceil(hook.y + bounds.bottom)) + 2);
-	const int stepU = static_cast<int>(floor(cosine * kFractionOne));
-	const int stepV = static_cast<int>(floor(-sine * kFractionOne));
-	for (int y = top; y < bottom; ++y)
-	{
-		const Point fromHook = {left - hook.x, y - hook.y};
-		FinePlace place = PlaceInSprite(sprite, strap.hook, fromHook, cosine, sine);
-		uint16_t* point = canvas.PointAt(left, y);
-		for (int x = left; x < right; ++x, place.u += stepU, place.v += stepV, point += kNumbersPerPoint)
-		{
-			const uint16_t* around = PointsAround(sprite, place);
-			if (!around)
-				continue;
-			const uint32_t mixed = mixer.Mix(around, sprite.Stride(), place.u, place.v);
-			if (mixed)
-				LayOverPoint(point, mixed);
-		}
-	}
+	LayTurned(canvas, strap.sprite, strap.hook, hook, degrees);
 }
 }

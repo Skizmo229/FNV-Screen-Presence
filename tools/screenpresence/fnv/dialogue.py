@@ -16,7 +16,7 @@ from typing import NamedTuple
 
 from . import bsa, esm
 
-VOICE_FILE_NAME = re.compile(r"_([0-9a-f]{8})_(\d+)\.ogg$")
+VOICE_FILE_NAME = re.compile(r"_([0-9a-f]{8})_(\d+)\.(?:ogg|wav)$")
 EMOTIONS = ("Neutral", "Anger", "Disgust", "Fear", "Sad", "Happy", "Surprise", "Pained")
 TOPIC_TYPES = ("Topic", "Conversation", "Combat", "Persuasion", "Detection", "Service", "Miscellaneous", "Radio")
 GET_IS_ID, GET_IS_REFERENCE = 72, 136   # condition functions that say who speaks
@@ -29,11 +29,16 @@ PLACED_RECORDS = ("REFR", "ACHR", "ACRE")
 
 @dataclass(frozen=True)
 class VoiceSource:
-    """Whose recordings: their folder below sound\\voice, the archives (a later one overrides), and the plugin file."""
+    """Whose recordings: their folder below sound\\voice, the archives (a later one overrides), and the plugin file.
+
+    No archives: they are files of their own, as in most mods. mod: the mod's folder in the workspace (other_mods); ""
+    for what is in the game's own Data folder.
+    """
 
     folder: str
     archives: tuple[str, ...]
     plugin: str
+    mod: str = ""
 
     @property
     def first_form(self) -> int:
@@ -128,6 +133,8 @@ class Form(NamedTuple):
 
 def voice_files(data_folder: Path, source: VoiceSource) -> list[VoiceFile]:
     """All of somebody's recordings. A file that a later archive has too is taken from that one."""
+    if not source.archives:
+        return _loose_voice_files(data_folder, source)
     prefix = f"sound\\voice\\{source.folder}\\".lower()
     found: dict[str, VoiceFile] = {}
     for name in source.archives:
@@ -148,6 +155,19 @@ def voice_files(data_folder: Path, source: VoiceSource) -> list[VoiceFile]:
                 voice = VoiceFile(file, name, formid, int(match.group(2)), bsa.ogg_duration(ogg), ogg)
                 found[file.lower()] = voice
     return list(found.values())
+
+
+def _loose_voice_files(data_folder: Path, source: VoiceSource) -> list[VoiceFile]:
+    """The recordings that aren't in an archive."""
+    found = []
+    for path in sorted((data_folder / "Sound" / "Voice" / source.folder).glob("*")):
+        match = VOICE_FILE_NAME.search(path.name.lower())
+        if match:
+            data = path.read_bytes()
+            seconds = bsa.wav_duration(data) or bsa.ogg_duration(data)
+            formid = source.first_form | int(match.group(1), 16)
+            found.append(VoiceFile(path.name, "", formid, int(match.group(2)), seconds, data))
+    return found
 
 
 def _parse_info(record: esm.Record, topic: int | None, order: int) -> Info:

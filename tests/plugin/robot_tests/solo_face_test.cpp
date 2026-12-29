@@ -234,7 +234,7 @@ namespace
 	void SoloFaceTest::SetColour(SeenColour colour)
 	{
 		Choose(g_config.*scene_.who.colour, colour);
-		for (SoloFace* face : {&g_victor, &g_jane, &g_yesMan, &g_yesManScreen})
+		for (SoloFace* face : {&g_victor, &g_jane, &g_marilyn, &g_yesMan, &g_yesManScreen})
 			face->Changed(L"a colour");
 		scene_.Run(1.5);
 	}

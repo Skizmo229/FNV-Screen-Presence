@@ -1,0 +1,30 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Screen Presence contributors
+#
+# How Marilyn feels in each of her lines. They are those of the mod "Marilyn Vanilla Restoration - Improved".
+#
+# One row per voice file (the end of its name): the first mood, then changes and gestures, each with the word it
+# starts at. tools/screenpresence/faces/acting/script.py explains how the places are written, directions.py and
+# plan.py what becomes of them. Check a change with: python -m screenpresence.faces.acting.check marilyn
+#
+# Moods: friendly happy laugh amused amazed proud curious flirty dreamy thinking surprised worried sorry pouting annoyed
+#        wry
+# Gestures: wink nod left right up
+
+10b0_1: friendly; flirty @Enjoy; wry @but; amused @You
+10b2_1: flirty; wink @hon
+dba_1: annoyed
+dbc_1: proud; friendly @Mr; wry @along; flirty @For
+dbe_1: curious; proud @very; amused @And
+dbe_2: wry; friendly @but
+dbe_3: friendly; flirty @long; proud @you've
+dc2_1: pouting; annoyed @You; wry @I'm
+dc4_1: proud; flirty @You; wry @not; amused @None
+dc6_1: proud; amused @though; proud @with
+dc8_1: friendly; proud @Some; flirty @of; wink @other
+dca_1: wry
+dcc_1: proud; dreamy @the; friendly @instead
+dce_1: annoyed; wry @tramp; annoyed @older
+dd0_1: friendly; curious @what's
+dd2_1: friendly; wry @Of; pouting @charge @of
+194c_1: surprised; amused @I'm; amazed @rocket

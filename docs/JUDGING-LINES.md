@@ -27,7 +27,7 @@ Then change what needs work, and begin again. The next page marks what is new si
 `make` films only the lines that have changed; the first time that takes some minutes for a face. `make jane 11a9e7_1`
 films just that line. For Mr. House it is `make house`, also with pieces: `make house h12`.
 
-The faces are `victor`, `jane`, `police`, `army`, `yes_man` and `muggy`. The army robots share nearly all recordings
+The faces are `victor`, `jane`, `marilyn`, `police`, `army`, `yes_man` and `muggy`. The army robots share nearly all recordings
 with the police, so their page has only the lines that nobody else says.
 
 ## The page

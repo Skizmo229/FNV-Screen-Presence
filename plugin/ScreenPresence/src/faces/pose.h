@@ -51,6 +51,8 @@ struct HangingParts
 	int hatJump = 0;              // how far up the policeman's hat or the soldier's helmet has jumped
 	double strapDegrees[2] = {};  // how far the soldier's chin straps have swung
 	double earringDegrees = 0;    // Jane's earrings, from the lean of her head
+	double hairEndsDegrees = 0;   // how far the two ends of Marilyn's hair have swung, and her earrings with them
+	double curlDegrees = 0;       // and her big curl
 	double neckerchiefKnot = 0;   // how far the two ends of the knot are turned by his movements
 	double neckerchiefFront = 0;  // how far its front is moved to the side by them
 };
