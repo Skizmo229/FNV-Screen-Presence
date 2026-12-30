@@ -51,11 +51,13 @@ engine one has to know. Each has the file where it is at home. Paths of the plug
 | **dam's screens** | those in the power plant of Hoover Dam, on which one face of several is lit | `engine/game_data.h` |
 | **glass** | the front of a screen, and its curved look, which is drawn into the picture | `glass/glass_shape.h` |
 | **lens** | what bends and shades a picture for that look, and gives it scan lines. It is made once for each size | `glass/lens.h` |
-| **view** | from where the player looks at the glass, and how the picture rolls behind it | `glass/picture_view.h` |
+| **view** | from where the player looks at the glass, how the picture rolls behind it, and how broken it is | `glass/picture_view.h` |
+| **cracks** | the broken glass of a robot's screen: a **stage** says how badly, a **pattern** in which of eight ways | `glass/cracks.h`, `robots/cracked_screens.h` |
+| **pulse** | a hit by a weapon with an electromagnetic pulse; the picture is **scrambled** for a while | `engine/pulse_hits.h`, `robots/pulse_scramble.h` |
 | **roll** | the picture runs through, up or down, and is squeezed or stretched meanwhile | `glass/picture_view.h`, `effects/` |
 | **slip** | the picture is pushed aside in bands for a moment | `faces/drawing/picture_faults.h` |
 | **tear** | the picture is torn into strips while it changes to the red of an alert, or back | `faces/drawing/picture_faults.h` |
-| **snow** | grey noise instead of a picture: while a robot gets another face, and when a camera has no signal | `robots/`, `screens/cameras/camera_painter.h` |
+| **snow** | grey noise instead of a picture: while a robot gets another face, after a pulse, and when a camera has no signal | `robots/`, `screens/cameras/camera_painter.h` |
 | **glitch** | any of these when it comes by itself, for each robot at a time of its own | `effects/` |
 | **crackle** | the sound that goes with one | `effects/crackles.h` |
 | **alert** | a robot is in a fight: its picture is red | `faces/acting/screen_state.h` |

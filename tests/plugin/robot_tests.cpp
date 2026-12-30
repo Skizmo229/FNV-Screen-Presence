@@ -25,6 +25,7 @@
 #include "robot_tests/house_console_test.h"
 #include "robot_tests/life_test.h"
 #include "robot_tests/packed_mod_test.h"
+#include "robot_tests/screen_damage_test.h"
 #include "robot_tests/screen_keeper_test.h"
 #include "robot_tests/security_cameras_test.h"
 #include "robot_tests/smoke_test.h"
@@ -87,6 +88,7 @@ namespace
 	const std::string kGroupArguments = std::string("police|army|muggy|berserk ") + kVoices;
 	const std::string kLifeArguments = std::string("police|army ") + kVoices;
 	const std::string kEffectsArguments = std::string("police|army|berserk ") + kVoices;
+	const std::string kDamageArguments = std::string("police|army ") + kVoices;
 	const std::string kSmokeArguments = std::string("army|muggy ") + kVoices;
 
 	const RobotTest kTests[] = {
@@ -95,6 +97,8 @@ namespace
 		{"life", kLifeArguments.c_str(), 5, [](const Arguments& given) { RunWithKind(given, TestLife); }},
 		{"effects", kEffectsArguments.c_str(), 5, [](const Arguments& given) { RunWithKind(given, TestEffects); }},
 		{"smoke", kSmokeArguments.c_str(), 5, [](const Arguments& given) { RunWithKind(given, TestSmoke); }},
+		{"screen-damage", kDamageArguments.c_str(), 5,
+		 [](const Arguments& given) { RunWithKind(given, TestScreenDamage); }},
 		{"glitches", "", 0, [](const Arguments&) { TestGlitches(); }},
 		{"death-screen", "", 0, [](const Arguments&) { TestDeathScreen(); }},
 		{"house-console", "", 0, [](const Arguments&) { TestHouseConsole(); }},

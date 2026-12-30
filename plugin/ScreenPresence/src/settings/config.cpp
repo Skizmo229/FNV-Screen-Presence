@@ -43,6 +43,8 @@ namespace
 		{L"HitFlinch", &Config::hitFlinch},
 		{L"HeavyHits", &Config::heavyHits},
 		{L"LowHealth", &Config::lowHealth},
+		{L"CrackedGlass", &Config::crackedGlass},
+		{L"PulseScramble", &Config::pulseScramble},
 		{L"DeathScreen", &Config::deathScreen},
 		{L"Reboot", &Config::reboot},
 		{L"Smoke", &Config::smoke},
@@ -78,6 +80,7 @@ namespace
 		{L"SirenVolume", &Config::sirenVolume, 0, 200},
 		{L"HeavyHitPercent", &Config::heavyHitPercent, 1, 100},
 		{L"LowHealthPercent", &Config::lowHealthPercent, 1, 100},
+		{L"PulseSeconds", &Config::pulseSeconds, 1, 10},
 		{L"RebootSeconds", &Config::rebootSeconds, 1, 10},
 		{L"GlitchFrom", &Config::glitchFrom, 1, 3600},
 		{L"GlitchTo", &Config::glitchTo, 1, 3600},
@@ -173,7 +176,8 @@ namespace
 	{
 		for (bool Config::*effect : {&Config::screenGlitches, &Config::originalGlitches, &Config::hitRolls,
 		                             &Config::redAlertTear, &Config::heavyHits, &Config::lowHealth, &Config::reboot,
-		                             &Config::bigScreenRolls, &Config::bigScreenLine, &Config::jumpGlitches})
+		                             &Config::pulseScramble, &Config::bigScreenRolls, &Config::bigScreenLine,
+		                             &Config::jumpGlitches})
 			config.*effect = false;
 		for (int Config::*effect : {&Config::brokenGlitches, &Config::cameraNoise, &Config::cameraLostEvery,
 		                            &Config::bigScreenFlicker})

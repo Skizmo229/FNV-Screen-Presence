@@ -19,6 +19,7 @@ int main()
 	TestSentencePause();
 	TestHeadMovement();
 	TestPictureView();
+	TestCracks();
 	TestScreenColoursOfGreys();
 	return FinishChecks();
 }

@@ -16,17 +16,18 @@ namespace crt_glass
 
 	bool ViewFollower::Follow(const View& target, double now)
 	{
-		const bool rolls = !(target.roll == current_.roll);
+		const bool changesAtOnce = !(target.roll == current_.roll) || target.cracks != current_.cracks;
 		current_.roll = target.roll;
+		current_.cracks = target.cracks;
 		if (now - steppedAt_ < kStepSeconds && now >= steppedAt_)
-			return rolls;
+			return changesAtOnce;
 		// the first time it's still seen from the front
 		const float part = steppedAt_ > 0 ? static_cast<float>(1 - exp(-fabs(now - steppedAt_) / kFollowSeconds)) : 0;
 		steppedAt_ = now;
 		current_.fromRight += (target.fromRight - current_.fromRight) * part;
 		current_.fromAbove += (target.fromAbove - current_.fromAbove) * part;
 		if (current_.IsNear(drawn_))
-			return rolls;
+			return changesAtOnce;
 		drawn_ = current_;
 		return true;
 	}

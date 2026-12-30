@@ -33,4 +33,7 @@ namespace engine
 
 	// How much of its life an actor has left, 0 to 1.
 	float HealthOf(void* actor);
+
+	// How much is left of a robot's screen, 0 to 1: the game counts that by itself, as for a head. 0 = crippled.
+	float ScreenConditionOf(void* robot);
 }

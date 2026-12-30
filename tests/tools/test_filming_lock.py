@@ -17,7 +17,7 @@ from unittest import mock
 from screenpresence.filming import folders, input_hooks, input_lock, lock_signals, session, shared_game
 from screenpresence.filming.input_hooks import HooksRefused
 from screenpresence.filming.input_lock import GAME_COMES_WITHIN_S, Reason, Situation, reason_to_open
-from screenpresence.filming.key_gate import DELETE, END, ESC, LEFT_BUTTON, KeyGate
+from screenpresence.filming.key_gate import DELETE, END, ESC, ESCAPES_NEEDED, LEFT_BUTTON, KeyGate
 from screenpresence.filming.lock_signals import LockFailed, OwnerStopped, Signal
 from screenpresence.packaging import NotReady
 
@@ -26,6 +26,7 @@ LETTER = 0x41
 COUNTDOWN_S = 15.0
 LONGEST_S = 600.0
 MOUSE_MOVES = 0x0200
+KEY_UP = 0x0101
 
 
 def use_empty_folder(test: unittest.TestCase) -> None:
@@ -167,9 +168,9 @@ class Hooks(unittest.TestCase):
         patch.start()
         self.addCleanup(patch.stop)
 
-    def key(self, message: int, flags: int = 0) -> int:
+    def key(self, message: int, flags: int = 0, code: int = LETTER) -> int:
         """Windows reports a key."""
-        event = input_hooks.KeyboardEvent(LETTER, 0, flags, 0, None)
+        event = input_hooks.KeyboardEvent(code, 0, flags, 0, None)
         return self.hooks._on_key(input_hooks.HC_ACTION, message, ctypes.addressof(event))
 
     def mouse(self, message: int, flags: int = 0) -> int:
@@ -188,6 +189,15 @@ class Hooks(unittest.TestCase):
         """Only people are kept away."""
         self.assertEqual(self.key(input_hooks.WM_KEYDOWN, input_hooks.MADE_BY_PROGRAM_KEY), self.PASSED_ON)
         self.assertEqual(self.mouse(MOUSE_MOVES, input_hooks.MADE_BY_PROGRAM_MOUSE), self.PASSED_ON)
+
+    def test_escape_from_a_distance(self) -> None:
+        """TeamViewer and its like make up the keys of whoever sits elsewhere: they pass, and still stop the filming."""
+        for _ in range(ESCAPES_NEEDED):
+            self.assertFalse(self.hooks.gate.owner_asked)
+            for message in (input_hooks.WM_KEYDOWN, KEY_UP):
+                passed = self.key(message, input_hooks.MADE_BY_PROGRAM_KEY, ESC)
+                self.assertEqual(passed, self.PASSED_ON)
+        self.assertTrue(self.hooks.gate.owner_asked)
 
     def test_during_the_countdown(self) -> None:
         """Everything passes."""

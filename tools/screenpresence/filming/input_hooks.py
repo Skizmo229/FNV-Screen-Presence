@@ -78,7 +78,8 @@ class HooksRefused(RuntimeError):
 class InputHooks:
     """Asks the gate about every key and every movement of the mouse, from watch() to let_go().
 
-    Before the gate is closed, everything passes and is only watched. Keys that a program makes up always pass.
+    Before the gate is closed, everything passes and is only watched. Keys that a program makes up always pass, but the
+    ways out count with them too: whoever controls the computer from a distance has no others.
     """
 
     def __init__(self) -> None:
@@ -117,7 +118,8 @@ class InputHooks:
         if code == HC_ACTION:
             event = ctypes.cast(data, ctypes.POINTER(KeyboardEvent)).contents
             is_down = message in (WM_KEYDOWN, WM_SYSKEYDOWN)
-            if not event.flags & MADE_BY_PROGRAM_KEY and self.gate.key(event.code, is_down):
+            is_kept_away = self.gate.key(event.code, is_down)
+            if is_kept_away and not event.flags & MADE_BY_PROGRAM_KEY:
                 return 1
         return user32.CallNextHookEx(None, code, message, data)
 

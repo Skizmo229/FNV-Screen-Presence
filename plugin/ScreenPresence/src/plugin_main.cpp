@@ -3,6 +3,7 @@
 //
 // ScreenPresence.dll, an xNVSE plugin: what xNVSE calls when it loads the plugin. Everything else is in
 // screen_presence.cpp.
+#include "engine/pulse_hits.h"
 #include "nvse/nvse_plugin_api.h"
 #include "screen_presence.h"
 #include "util/log.h"
@@ -27,8 +28,9 @@ extern "C" __declspec(dllexport) bool NVSEPlugin_Query(const NVSEInterface* nvse
 extern "C" __declspec(dllexport) bool NVSEPlugin_Load(const NVSEInterface* nvse)
 {
 	OpenLog(FolderOf(nullptr) + L"\\ScreenPresence.log");
-	Log("ScreenPresence 1.0.6 loaded");
+	Log("ScreenPresence 1.0.7 loaded");
 	StartScreenPresence();
+	engine::FindEvents(*nvse);
 	auto* messages = static_cast<NVSEMessagingInterface*>(nvse->QueryInterface(kInterface_Messaging));
 	if (!messages || !messages->RegisterListener(nvse->GetPluginHandle(), "NVSE", HandleMessage))
 	{

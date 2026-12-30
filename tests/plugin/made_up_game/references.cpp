@@ -14,6 +14,7 @@ namespace
 {
 	const void* g_actorClass[0x100];
 	const void* g_processClass[0x100];
+	const void* g_valuesClass[16];
 
 	void* __fastcall Null(void*)
 	{
@@ -50,6 +51,7 @@ namespace made_up_game
 		At<const void**>(0) = g_actorClass;
 		process_.At<const void**>(0) = g_processClass;
 		At<void*>(engine::kActor_Process) = &process_;
+		At<const void**>(engine::kActor_Values) = g_valuesClass;
 	}
 
 	void Actor::SetIdle(GameObject* idle)
@@ -73,11 +75,22 @@ namespace made_up_game
 		return static_cast<Actor*>(static_cast<GameObject*>(actor))->health;
 	}
 
+	// Of all its values only that one is asked for.
+	float __fastcall Actor::ValueOf(void* values, void*, uint32_t code)
+	{
+		const uintptr_t actor = reinterpret_cast<uintptr_t>(values) - engine::kActor_Values;
+		return code == engine::kActorValue_HeadCondition ?
+		           static_cast<Actor*>(reinterpret_cast<GameObject*>(actor))->screen * 100 :
+		           -1;
+	}
+
 	void Actor::MakeActorClasses()
 	{
 		std::fill(std::begin(g_actorClass), std::end(g_actorClass), Null);
 		std::fill(std::begin(g_processClass), std::end(g_processClass), Null);
+		std::fill(std::begin(g_valuesClass), std::end(g_valuesClass), Null);
 		g_actorClass[engine::kSlot_Ref_Animations] = AnimationsOf;
+		g_valuesClass[engine::kSlot_Values_Get] = reinterpret_cast<const void*>(ValueOf);
 		g_processClass[engine::kSlot_Process_IsAlerted] = IsAlerted;
 		ReplaceFunction(engine::kFunc_Actor_HealthShare, HealthShare);
 	}

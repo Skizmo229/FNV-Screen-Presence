@@ -96,6 +96,14 @@ TESTS = (
     ),
     PluginTest("smoke-army", "the smoke of many soldiers", ROBOTS, _with_voices("smoke", "army", POLICE)),
     PluginTest("smoke-muggy", "the steam of many Muggys", ROBOTS, _with_voices("smoke", "muggy", MUGGY)),
+    PluginTest(
+        "screen-damage-police", "cracks in the glass, and pulse weapons", ROBOTS,
+        _with_voices("screen-damage", "police", POLICE),
+    ),
+    PluginTest(
+        "screen-damage-army", "the same for the soldiers, who smoke", ROBOTS,
+        _with_voices("screen-damage", "army", POLICE),
+    ),
     PluginTest("glitches", "rolling pictures and dropping light, by chance and by the game", ROBOTS, ("glitches",)),
     PluginTest("house-console", "what moves on Mr. House's console", ROBOTS, ("house-console",)),
     PluginTest("death-screen", "the glass of a robot that dies", ROBOTS, ("death-screen",)),

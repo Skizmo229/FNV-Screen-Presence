@@ -12,6 +12,8 @@
 #include "../settings/config.h"
 #include "../util/log.h"
 #include "../util/random.h"
+#include "cracked_screens.h"
+#include "pulse_scramble.h"
 
 #include <algorithm>
 #include <cmath>
@@ -30,6 +32,8 @@ namespace
 	// Not so much that the face can't be made out.
 	constexpr PictureSlip kSlipOfHardHit = {0.75, 0.65};
 	constexpr PictureSlip kSlipOfDeath = {0.75, 0.4};
+	// Of a pulse: seen when the face comes through the snow, and for a moment after it.
+	constexpr PictureSlip kSlipOfPulse = {0.95, 0.6};
 
 	// ---- a badly damaged robot: its picture fails for a moment again and again
 	constexpr Range kFirstFailure = {1, 4};
@@ -81,6 +85,7 @@ bool RobotSenses::See(void* ref, Sight& sight)
 		sight.state = isCreature ? engine::StateOf(ref) : engine::ActorState::kCalm;
 		sight.isAlerted = isCreature && engine::IsAlerted(ref);
 		sight.health = isCreature ? engine::HealthOf(ref) : 1;
+		sight.screen = isCreature ? engine::ScreenConditionOf(ref) : 1;
 		return true;
 	});
 }
@@ -119,6 +124,9 @@ RobotSenses::News RobotSenses::Look(const SensingRobot& robot, double now)
 		if (!robot.isBigScreen)
 			TakeRandomGlitch(robot.id, now, news);
 	}
+	BreakGlass(robot, sight, isNew, news);
+	if (g_pulseScramble.Covers(robot.id))
+		news.slip = kSlipOfPulse;
 	news.slip = AsSettingsSay(news.slip);
 	return news;
 }
@@ -158,7 +166,8 @@ void RobotSenses::FeelHits(const SensingRobot& robot, const Sight& sight, double
 void RobotSenses::SufferDamage(const SensingRobot& robot, const Sight& sight, double now, News& news)
 {
 	const double little = g_config.lowHealthPercent / 100.0;
-	if (!g_config.lowHealth || sight.health >= little || now < failsAt_)
+	const bool isBroken = cracks_.stage == crt_glass::kShattered;
+	if (!g_config.lowHealth || (sight.health >= little && !isBroken) || now < failsAt_)
 		return;
 	const bool isWorse = sight.health < little / 2;
 	failsAt_ = now + RandomBetween(kBetweenFailures) * (isWorse ? 0.5 : 1);
@@ -166,6 +175,17 @@ void RobotSenses::SufferDamage(const SensingRobot& robot, const Sight& sight, do
 	news.slip.seconds = (std::max)(news.slip.seconds, RandomBetween(kFailureLasts));
 	if (Chance(kFailureCrackles))
 		Crackle(robot.ref, sight.view.distance, false);
+}
+
+// Its screen has been hit, or repaired.
+void RobotSenses::BreakGlass(const SensingRobot& robot, const Sight& sight, bool isNew, const News& news)
+{
+	if (robot.isBigScreen)
+		return;
+	const crt_glass::CrackLook before = cracks_;
+	cracks_ = g_crackedScreens.LookOf(robot.id, sight.screen);
+	if (!isNew && cracks_.stage > before.stage && !news.isHardHit)  // that one has crackled already
+		Crackle(robot.ref, sight.view.distance, true);
 }
 
 // One of the glitches that come now and then to every robot, unless something else happens to its picture already.

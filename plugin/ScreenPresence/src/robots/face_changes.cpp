@@ -16,7 +16,7 @@
 #include "robot_limits.h"
 
 #include <algorithm>
-#include <cctype>
+#include <cstddef>
 #include <cstring>
 #include <iterator>
 
@@ -41,30 +41,12 @@ namespace
 	constexpr char kBlankFace[] = "blank";     // a screen without a face
 	constexpr char kVictorsFace[] = "victor";
 
-	// Whose screens may have another colour.
-	struct ColouredFace
+	// Whether a picture belongs to a robot whose face the game's scripts change.
+	bool IsInFaceFolder(const char* path)
 	{
-		const char* name;
-		bool Config::*isDrawn;
-		ColourChoice Config::*colour;
-	};
-	constexpr ColouredFace kColouredFaces[] = {
-		{kVictorsFace, &Config::victor, &Config::victorColour},
-		{"jane", &Config::jane, &Config::janeColour},
-		{"marilyn", &Config::marilyn, &Config::marilynColour},
-		{"police", &Config::police, &Config::policeColour},
-		{"infantry", &Config::army, &Config::armyColour},
-		{"yesman", &Config::yesMan, &Config::yesManColour},
-	};
-
-	// A face that isn't drawn has the game's own picture, with the usual colour.
-	const ColourChoice& ColourOf(const char* faceName)
-	{
-		static const ColourChoice kNoChoice;
-		for (const ColouredFace& face : kColouredFaces)
-			if (!strcmp(faceName, face.name) && g_config.*face.isDrawn)
-				return g_config.*face.colour;
-		return kNoChoice;
+		const char* fileName = strrchr(path, '\\');
+		return fileName && fileName - path >= static_cast<ptrdiff_t>(kFaceFolderLength) &&
+		       !_strnicmp(fileName - kFaceFolderLength, kFaceFolder, kFaceFolderLength);
 	}
 }
 
@@ -126,23 +108,6 @@ void FaceChanges::Leave()
 
 // ---------------------------------------------------------------- noticing it
 
-// Takes the name out of a path. False if it isn't the picture of a robot.
-bool FaceChanges::ReadFaceName(const char* path, FaceName& name)
-{
-	const char* fileName = strrchr(path, '\\');
-	const char* end = fileName ? strchr(fileName, '_') : nullptr;
-	if (!end || end - fileName >= static_cast<ptrdiff_t>(sizeof(name.text)))
-		return false;
-	if (fileName - path < static_cast<ptrdiff_t>(kFaceFolderLength) ||
-	    _strnicmp(fileName - kFaceFolderLength, kFaceFolder, kFaceFolderLength))
-		return false;
-	int length = 0;
-	for (const char* letter = fileName + 1; letter < end; ++letter)
-		name.text[length++] = static_cast<char>(tolower(static_cast<unsigned char>(*letter)));
-	name.text[length] = 0;
-	return true;
-}
-
 // The robots near the player and whose faces they have. Negative if that can't be read now.
 int FaceChanges::FindRobots(RobotWithFace* found, int most)
 {
@@ -156,7 +121,7 @@ int FaceChanges::FindRobots(RobotWithFace* found, int most)
 			void* screen = engine::PictureShaderOf(engine::GlassOf(ref));
 			const char* path = engine::PathIfLoaded(engine::TextureOn(screen));
 			RobotWithFace& robot = found[count];
-			if (!path || !ReadFaceName(path, robot.face))
+			if (!path || !IsInFaceFolder(path) || !ReadFaceName(path, robot.face))
 				continue;
 			robot.robot = creatures[i].id;
 			robot.ref = ref;
@@ -194,13 +159,13 @@ void FaceChanges::Notice(const RobotWithFace& found, double now)
 	if (!seen)
 	{
 		seen_.push_back({found.robot, found.face, now, now});
-		FacelessPicturesFor(ColourOf(found.face.text)).MakeNext();
+		FacelessPicturesFor(ColourOf(found.face)).MakeNext();
 		return;
 	}
 	seen->lastSeen = now;
 	// it snows in the colour that the screen had before: the pictures for that are ready
-	FacelessPictures& pictures = FacelessPicturesFor(ColourOf(seen->face.text));
-	if (!strcmp(seen->face.text, found.face.text))
+	FacelessPictures& pictures = FacelessPicturesFor(ColourOf(seen->face));
+	if (seen->face == found.face)
 	{
 		pictures.MakeNext();
 		return;
@@ -217,7 +182,7 @@ void FaceChanges::Notice(const RobotWithFace& found, double now)
 
 void FaceChanges::Begin(const RobotWithFace& found, const FaceName& before, double now)
 {
-	Change change = {&copies_.TakeFree(), found.robot, found.ref, now, &ColourOf(before.text)};
+	Change change = {&copies_.TakeFree(), found.robot, found.ref, now, &ColourOf(before)};
 	change.isVictor = !strcmp(found.face.text, kVictorsFace) || !strcmp(before.text, kVictorsFace);
 	change.copy->PutOn(found.screen);
 	change.copy->SetPicture(TextureAt(change, 0));

@@ -77,6 +77,13 @@ namespace engine
 	constexpr uint32_t kLifeState_Dying = 1;
 	constexpr uint32_t kLifeState_Unconscious = 3;      // 2 is dead
 	constexpr uintptr_t kFunc_Actor_HealthShare = 0x893590;  // GetHealthPercentage: 0 to 1. Read from the game's code.
+	constexpr size_t kActor_Values = 0xA4;              // avOwner: an ActorValueOwner, which is a part of the actor
+
+	// ActorValueOwner: what an actor is like, in numbers
+	constexpr size_t kSlot_Values_Get = 3;              // GetActorValue (its code): a float
+	// PerceptionCondition, 100 to 0: how much is left of the head. In a Securitron's body part data (BPTD
+	// NVSecuritronBodyPartData) the head is the bone Bip01 Screen01, so this is the condition of its screen.
+	constexpr uint32_t kActorValue_HeadCondition = 25;
 
 	// BaseProcess: what an actor does; the nearer the player, the more of it is worked out
 	constexpr size_t kProcess_Level = 0x28;             // 0 = near the player

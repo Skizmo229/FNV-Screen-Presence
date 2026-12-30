@@ -22,6 +22,7 @@ struct CommandInfo;
 enum
 {
 	kInterface_Messaging = 2,
+	kInterface_EventManager = 8,
 };
 
 // What xNVSE hands to a plugin when it loads it. More members follow in xNVSE; they aren't used here.
@@ -78,6 +79,20 @@ struct NVSEMessagingInterface
 	UInt32 version;
 	bool (*RegisterListener)(PluginHandle listener, const char* sender, EventCallback handler);
 	bool (*Dispatch)(PluginHandle sender, UInt32 messageType, void* data, UInt32 dataLen, const char* receiver);
+};
+
+// Lets a plugin listen to what happens in the game. More members follow in xNVSE; they aren't used here.
+struct NVSEEventManagerInterface
+{
+	// For the events of the game itself, thisObj is null, and parameters are two pointers: whom it happens to, and the
+	// form that belongs to the event.
+	typedef void (*NativeEventHandler)(void* thisObj, void* parameters);
+
+	bool (*RegisterEvent)(const char* name, uint8_t numParams, uint8_t* paramTypes, UInt32 flags);
+	bool (*DispatchEvent)(const char* eventName, void* thisObj, ...);
+	int8_t (*DispatchEventAlt)(const char* eventName, void* resultCallback, void* anyData, void* thisObj, ...);
+	bool (*SetNativeEventHandler)(const char* eventName, NativeEventHandler func);
+	bool (*RemoveNativeEventHandler)(const char* eventName, NativeEventHandler func);
 };
 
 // What a plugin tells xNVSE about itself.

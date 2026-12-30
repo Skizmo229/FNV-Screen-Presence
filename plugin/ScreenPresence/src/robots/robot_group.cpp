@@ -12,8 +12,10 @@
 #include "../util/clock.h"
 #include "../util/log.h"
 #include "../util/random.h"
+#include "cracked_screens.h"
 #include "face_changes.h"
 #include "nearest_robot.h"
+#include "pulse_scramble.h"
 
 #include <algorithm>
 #include <iterator>
@@ -26,6 +28,7 @@ namespace
 	constexpr double kDarkKeepsPlaceSeconds = 0.5;     // a dying robot stays live, from one step to the next
 	constexpr int kMostVoices = 16;
 	constexpr int kDarkGlass = face::kOffSteps - 1;
+	constexpr float kCracksSeenFrom = 2500;            // further away they would be thinner than a point
 
 	// The settings that are a part of the finished drawings, besides the brightness and the colour.
 	constexpr const wchar_t* kDrawnSettings[] = {
@@ -64,6 +67,9 @@ void RobotGroup::Frame()
 		return;
 	}
 	seenAt_ = now;
+	for (const GroupedRobot& robot : robots_)
+		if (robot.copy && !robot.isLive)
+			g_crackedScreens.Keep(robot.id, CrackedScreens::Use::kFace);
 	Faceless().MakeNext();
 	if (!isAwake_ && !NearestAwake(robots_))  // dead ones only need dark glass
 	{
@@ -224,8 +230,8 @@ void RobotGroup::KeepPicture(GroupedRobot& robot, void* screen, double now)
 		return;
 	if (hasDrawings)
 		g_faceChanges.NewFaceIsReady(robot.id);
-	if (g_faceChanges.IsChanging(robot.id))
-		return;  // its new face comes when the snow is over
+	if (g_faceChanges.IsChanging(robot.id) || g_pulseScramble.Covers(robot.id))
+		return;  // its face comes when the snow is over
 	if (g_faceChanges.TakeReturn(robot.id))
 		SlipPicture(robot, AsSettingsSay(kSlipAfterFaceChange), now);
 	engine::TextureCopy* copy = copies_.Find(engine::TextureOn(screen));
@@ -396,13 +402,15 @@ void RobotGroup::DrawLive(LivePlace& place, const face::VoicesNow& voices, doubl
 		robot->smokeAhead = faceTime + place.smokeAhead - now;
 	place.isSmokeAligned = true;
 	face.Act(faceTime, place.smokeAhead);
+	crt_glass::View view;
 	if (crt_glass::LookOf(crt_glass::kRobotScreen).ChangesPicture())
 	{
-		crt_glass::View view = g_nearestRobot.ViewOf(robot->id, robot->ref);
+		view = g_nearestRobot.ViewOf(robot->id, robot->ref);
 		if (place.isDrawn)
 			g_pictureRolls.RollInDrawing(robot->id, NowSeconds(), view);
-		face.SeeFrom(view, now);
 	}
+	view.cracks = robot->senses.Cracks();
+	face.SeeFrom(view, now);
 	if (face.TakePicture())
 		place.isDrawn = true;
 }
@@ -428,13 +436,18 @@ IDirect3DTexture9* RobotGroup::PictureOf(GroupedRobot& robot, double now)
 {
 	LivePlace* place = places_.Of(robot.id);
 	robot.isLive = place && place->isDrawn;
+	const auto withCracks = [&robot, now](IDirect3DTexture9* picture, bool moves) {
+		const bool isNear = robot.distance < kCracksSeenFrom;
+		return isNear ? g_crackedScreens.Show(robot.id, CrackedScreens::Use::kFace, picture, moves, now) : picture;
+	};
 	if (!robot.isLive && robot.offStep >= face::kFacelessStep)
-		return Faceless().Off(robot.offStep);
+		return withCracks(Faceless().Off(robot.offStep), !Faceless().AreReady());  // or it is being made anew
 	if (!isAwake_ || !drawings_.AreReady())
 		return nullptr;
 	if (robot.isLive)
 		return place->face.Screen().Texture();
 	const ChosenDrawing chosen = drawings_.Choose(robot);
-	IDirect3DTexture9* withSmoke = smoke_.Show(robot, chosen, now);
-	return withSmoke ? withSmoke : chosen.drawings->Texture(chosen.number);
+	if (IDirect3DTexture9* withSmoke = smoke_.Show(robot, chosen, now))
+		return withCracks(withSmoke, true);
+	return withCracks(chosen.drawings->Texture(chosen.number), false);
 }

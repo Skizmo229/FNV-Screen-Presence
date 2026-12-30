@@ -48,6 +48,7 @@ namespace made_up_game
 	{
 	public:
 		float health = 1;  // how much of its life is left, 0 to 1
+		float screen = 1;  // and of its head, which is the screen of a robot
 
 		// It is near the player, as far as the game's own work is concerned, and has animations.
 		Actor(uint32_t id, GameObject& room);
@@ -78,6 +79,7 @@ namespace made_up_game
 		static void* __fastcall AnimationsOf(void* actor);
 		static bool __fastcall IsAlerted(void* process);
 		static float __fastcall HealthShare(void* actor);
+		static float __fastcall ValueOf(void* values, void*, uint32_t code);
 		static void MakeActorClasses();
 
 		Process process_;

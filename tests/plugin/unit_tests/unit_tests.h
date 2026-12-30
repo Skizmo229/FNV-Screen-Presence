@@ -11,4 +11,5 @@ void TestClipLibrary();   // video/clip_library.h
 void TestSentencePause();  // video/sentence_pause.h
 void TestHeadMovement();  // video/face_movement.h
 void TestPictureView();   // glass/picture_view.h
+void TestCracks();        // glass/cracks.h
 void TestScreenColoursOfGreys();  // faces/drawing/screen_colours.h

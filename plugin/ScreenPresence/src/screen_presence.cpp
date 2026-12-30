@@ -15,10 +15,13 @@
 #include "engine/fight_lines.h"
 #include "engine/game_data.h"
 #include "engine/menus.h"
+#include "engine/pulse_hits.h"
+#include "robots/cracked_screens.h"
 #include "robots/crackle_watcher.h"
 #include "robots/face_changes.h"
 #include "robots/faceless_pictures.h"
 #include "robots/nearest_robot.h"
+#include "robots/pulse_scramble.h"
 #include "screens/vegas_shaders.h"
 #include "settings/config.h"
 #include "util/clock.h"
@@ -202,6 +205,7 @@ namespace
 	{
 		for (SoloFace* face : kSoloFaces)
 			face->Leave(why);
+		g_pulseScramble.Leave();
 		g_faceChanges.Leave();
 		g_pictureRolls.Leave(why);
 		g_randomGlitches.Leave();
@@ -213,6 +217,7 @@ namespace
 		g_deathScreen.Leave();
 		for (RobotGroup* group : kRobotGroups)
 			group->Leave(why);
+		g_crackedScreens.Leave();
 		for (VideoScreen* screen : kVideoScreens)
 			screen->Leave(why);
 		g_securityCameras.Leave(why);
@@ -250,6 +255,7 @@ void RunFrame()
 	g_deathScreen.Frame(NowSeconds());
 	g_crackleWatcher.Frame(NowSeconds());
 	g_faceChanges.Frame(NowSeconds());
+	g_pulseScramble.Frame(NowSeconds());
 	g_nearestRobot.BeginFrame();
 
 	// the faces of the robots
@@ -258,6 +264,7 @@ void RunFrame()
 	for (RobotGroup* group : kRobotGroups)
 		group->Frame();
 	g_faceChanges.EndFrame();
+	g_crackedScreens.EndFrame();
 
 	// the videos, and the small screens beside Mr. House
 	for (VideoScreen* screen : kVideoScreens)
@@ -279,6 +286,8 @@ void HandleMessage(NVSEMessagingInterface::Message* message)
 		s_dataLoaded = true;
 		AllowFightLines();
 		vegas_shaders::LookForIt();
+		if (!engine::ListenForPulses())
+			Log("pulse: this xNVSE can't tell whom a magic effect hits; pulse weapons don't scramble the screens");
 		break;
 	case NVSEMessagingInterface::kMessage_PreLoadGame:
 	case NVSEMessagingInterface::kMessage_ExitToMainMenu:

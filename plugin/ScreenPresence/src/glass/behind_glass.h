@@ -19,8 +19,9 @@ namespace crt_glass
 	// has to be made, which takes up to a few tenths of a second.
 	std::shared_ptr<const Lens> SharedLens(int width, int height, Kind kind);
 
-	// Draws the picture behind the glass, rolled and seen as view says; if there is none, only rolled. Both
-	// are BGRX and not the same memory. picture may be longer than width x height points: the rest is ignored.
+	// Draws the picture behind the glass, rolled and seen as view says; if there is none, only rolled. A robot's glass
+	// has the cracks of the view in any case. Both are BGRX and not the same memory. picture may be longer than width x
+	// height points: the rest is ignored.
 	void PutBehindGlass(const std::vector<uint8_t>& picture, uint8_t* result, int width, int height, Kind kind,
 	                    const View& view = {});
 }

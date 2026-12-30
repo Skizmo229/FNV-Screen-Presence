@@ -35,11 +35,11 @@ All of them are below `plugin/ScreenPresence/src/`.
 | `plugin_main.cpp` | what xNVSE calls: says who we are, opens the log, asks for messages |
 | `screen_presence.*` | the whole plugin in one place: every screen and every kind of robot, what happens in a frame, and when everything is given back |
 | `screens/` | the screens on walls and those with videos: Mr. House's big screen, his robot, the screens at Hoover Dam, the small screens beside him (`cameras/`). Also `screen_texture.*`, which puts a picture of ours in the place of one of the game's; the robots use it too |
-| `robots/` | the Securitrons with drawn faces: those that are one of a kind (Victor, Jane, Marilyn, Yes Man), the groups (police, army, Muggy, the broken ones), what happens to a robot, and when it gets another face |
+| `robots/` | the Securitrons with drawn faces: those that are one of a kind (Victor, Jane, Marilyn, Yes Man), the groups (police, army, Muggy, the broken ones), what happens to a robot and to the glass of its screen, and when it gets another face |
 | `effects/` | what happens to a picture on its glass: the rolls, the flicker and the band of light of the game's own animations, the random glitches, the last look of a dying robot |
 | `faces/` | a drawn face, without the game: `face_file.*` reads it, `acting/` decides what it does, `drawing/` makes the picture, `face_painter.*` does that on a thread |
 | `video/` | the player of the clips, without the game: which clips there are, decoding, the change from one to the next |
-| `glass/` | the curved glass over a picture, and the scan lines on it, without the game |
+| `glass/` | the curved glass over a picture, the scan lines on it, and its cracks, without the game |
 | `engine/` | everything that knows the game: addresses, ids, reading its lists, replacing its pictures, calling its functions |
 | `settings/` | `ScreenPresence.ini`, and the menu in the game |
 | `util/` | clock, log, folders, random numbers |
@@ -89,6 +89,7 @@ thread takes the result in a later frame.
 | glass | `glass/glass_worker` | one for each screen with videos that has curved glass or scan lines | a copy of the picture |
 | painter | `faces/face_painter` | one for each face that is drawn live | the face file and its drawing |
 | finished drawings, smoke | `robots/` | one for each set, until it is done | the face file |
+| cracks | `glass/cracks` | one, for a tenth of a second, when a glass breaks in a new way | nothing but the cracks |
 | cameras | `screens/cameras/camera_worker` | 1 | the file of the cameras and all of their pictures |
 
 A large picture under the lens or in a morph is shared among a few helpers that live only as long as the drawing of that
@@ -164,6 +165,7 @@ finished drawings, which they share.
 | the "hidden" mark of reflections and of the light line | `engine/scene` | when the setting is on again |
 | which idle plays on a big screen | `engine/idles`, with the game's own function | nothing to give back |
 | crackles that belong to a roll nobody sees | `engine/sounds`: they are stopped, or made louder or quieter | nothing to give back |
+| what magic effects hit | `engine/pulse_hits`: xNVSE tells it, nothing is replaced | nothing to give back |
 | the "random" mark on Victor's lines in a fight | `engine/fight_lines` | stays until the game exits; it is only in memory |
 
 Everything that is held is also given back before a game is loaded and when the player leaves for the main menu or for
@@ -193,6 +195,8 @@ Windows (`LetGoOfEverything`). Three things to keep in mind:
 | let a setting count while the menu is still open | its `script` in `tools/screenpresence/packaging/settings.py`; the scripts are in `menu_scripts/` |
 | change when a picture glitches | `effects/`; how it looks: `faces/drawing/picture_faults.cpp` |
 | change the curved glass or the scan lines | `glass/glass_shape.cpp` for where the glass lies, how round it is and how many lines there are, `glass/lens_tables.cpp` for light and shade |
+| change how a glass breaks | `glass/cracks.cpp` for how it looks, `robots/cracked_screens.cpp` for when |
+| change what a pulse weapon does | `robots/pulse_scramble.cpp`; which effects are pulses: `engine/game_data.h` |
 | change the small screens beside Mr. House | `screens/cameras/camera_wall.cpp` for what happens on them, `camera_painter.cpp` for how it looks |
 | find out why something isn't seen | `ScreenPresence.log`; every screen writes when it comes, when it leaves and why |
 | support another version of the game | `engine/fallout_nv_1_4_0_525.h` has every address, with its source; `plugin_main.cpp` refuses all other versions |

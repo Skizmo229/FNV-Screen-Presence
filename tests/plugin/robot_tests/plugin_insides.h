@@ -15,6 +15,7 @@
 #include "effects/random_glitches.h"
 #include "engine/picture_place.h"
 #include "faces/face_look.h"
+#include "glass/cracks.h"
 #include "robots/crackle_watcher.h"
 
 #include <d3d9.h>
@@ -27,6 +28,9 @@ namespace insides
 	bool IsSnowOrDarkGlass(const IDirect3DTexture9* texture);
 	// And whether it is one of those for a screen of this colour.
 	bool IsSnowOrDarkGlass(const IDirect3DTexture9* texture, const face::ScreenColour& colour);
+
+	// Which cracks the glass of a robot's screen has.
+	crt_glass::CrackLook CracksOf(uint32_t robot);
 
 	// ---- the random glitches of a robot's picture, seen from whoever draws its face live
 

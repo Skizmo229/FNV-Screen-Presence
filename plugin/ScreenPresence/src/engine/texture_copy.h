@@ -37,6 +37,9 @@ namespace engine
 		// What it shows: a texture that the caller keeps alive.
 		void SetPicture(IDirect3DBaseTexture9* picture);
 
+		// What the texture instead of which it is there shows now. Only while it is in use.
+		void ShowWhatIsBehind();
+
 		// To be called now and then: once the game has let go of a copy that isn't in use, lets go of the game's
 		// texture.
 		void Clean();

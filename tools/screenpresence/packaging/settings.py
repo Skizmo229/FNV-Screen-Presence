@@ -322,9 +322,21 @@ FIGHTS_AND_DAMAGE = Page("Fights and damage", (
     ),
     Number("HeavyHitPercent", "A heavy hit takes", "This much of a robot's life at once, or more.", 5, 100, 5, "%"),
     Switch(
-        "LowHealth", "Glitches when badly damaged", "The picture slips again and again when little life is left.",
+        "LowHealth", "Glitches when badly damaged",
+        "The picture slips again and again when little life is left, or when the screen itself is broken.",
     ),
     Number("LowHealthPercent", "Badly damaged below", "This much of a robot's life.", 5, 95, 5, "%"),
+    Switch(
+        "CrackedGlass", "Cracked glass",
+        "The glass cracks when the screen itself is hit, worse and worse until pieces are missing. "
+        "It stays so until the robot is repaired. The army's robots repair themselves.",
+    ),
+    Heading("Pulse weapons"),
+    Switch(
+        "PulseScramble", "Scrambled picture",
+        "A hit by a pulse weapon leaves only snow on the screen, until the face fights its way back.",
+    ),
+    Number("PulseSeconds", "It takes", "Until the face is back for good.", 1, 8, 1, "s"),
     Heading("Death and new faces"),
     Switch(
         "DeathScreen", "Screen goes off at death",

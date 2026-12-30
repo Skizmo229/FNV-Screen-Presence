@@ -23,6 +23,7 @@ checked; the sources are in [tests/plugin/robot_tests/](../tests/plugin/robot_te
 | `group-police`, `group-army`, `group-muggy`, `group-berserk` | Nine robots with the same face: each has a picture of its own, blinks in its own time, and only those move their mouths that talk. They turn red and chirp one after the other. One dies, gets another face, is deleted, loses its 3D: nothing of the game is touched that is gone, and everything it lent is given back. | ½ min each |
 | `life-police`, `life-army` | What happens to a robot shows on its screen: its eyes follow the player and its own body, look around when something alerts it, shut when it is hit; the picture slips after a heavy hit and with little life left; the screen goes off when it dies; it snows before a new face. Then the settings menu: what is changed there counts at once, and only that changes in `ScreenPresence.ini`. | 1 min each |
 | `effects-police`, `effects-army`, `effects-berserk` | Every setting of the effects does what the menu says about it, and so do the colours of the screens. `ScreenPresence.ini` as it is delivered says the same as the program without it. | 1 min each; `effects-berserk` ¼ min |
+| `screen-damage-police`, `screen-damage-army` | The glass cracks when the screen is hit, further with each hit, in a different way on each robot, and still after loading a save and on a dead one; it is whole again when the robot is repaired, and not before. A pulse leaves only snow, through which the face comes back; other magic effects don't. | 1 min each |
 | `smoke-army`, `smoke-muggy` | All of nine robots have smoke or steam, it moves, never two are alike, and it doesn't jump when a robot begins or stops being drawn live. | ½ min each |
 | `glitches` | Two hours of random glitches on five robots: how often, in which order, never two at once, with which crackle. What the game's own animations do is held back, or shown when it belongs to a hit. The animations get everything back. | 1 s |
 | `death-screen` | The glass of a robot that dies stays in its place, whatever the game's animation wants. | 1 s |
@@ -70,7 +71,7 @@ workspace, decode them for real, and take as long as the conversation.
 |---|---|---|
 | `glass` | The curved glass: what it changes and what not, from the front and from the sides, and whether there is time for it. | 10 s |
 | `decoder` | Every picture of a video comes at its time and in the right colours; loops; a missing file. | 10 s |
-| `units` | Shuffled choices, the limits of the settings, lists of clips, rolling pictures. Needs neither the game nor a workspace, and also runs on GitHub. | 1 s |
+| `units` | Shuffled choices, the limits of the settings, lists of clips, rolling pictures, cracks. Needs neither the game nor a workspace, and also runs on GitHub. | 1 s |
 
 What a test prints: `ok` or `FAIL` with what was expected, and before it the numbers it was judged by.
 

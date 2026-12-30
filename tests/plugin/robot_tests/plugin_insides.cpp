@@ -7,6 +7,7 @@
 #include "effects/sound_effects.h"
 #include "faces/face_limits.h"
 #include "glass/picture_view.h"
+#include "robots/cracked_screens.h"
 #include "robots/faceless_pictures.h"
 
 #include <algorithm>
@@ -37,6 +38,11 @@ bool insides::IsSnowOrDarkGlass(const IDirect3DTexture9* texture, const face::Sc
 	return std::any_of(all.begin(), all.end(), [&](const auto* pictures) {
 		return pictures->Colour() == colour && pictures->AreReady() && IsOneOf(*pictures, texture);
 	});
+}
+
+crt_glass::CrackLook insides::CracksOf(uint32_t robot)
+{
+	return g_crackedScreens.KnownLookOf(robot);
 }
 
 bool insides::ShouldSlip(uint32_t robot, double now)

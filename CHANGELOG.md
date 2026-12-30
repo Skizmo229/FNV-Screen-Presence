@@ -2,6 +2,21 @@
 
 What players notice, newest first.
 
+## 1.0.7 - 2026-12-30
+
+New: screens that break. Hit a Securitron on the screen itself, and the glass cracks: first a few cracks, then many, and
+in the end pieces are missing and the picture fails again and again. The face behind it goes on moving. The game counts
+the damage of a screen by itself, so the cracks are still there after loading a save, and on a dead robot; they go when
+the robot is repaired. The Mark II robots of the army repair themselves within a minute. There are eight ways to break,
+and all of them take a turn.
+
+New: pulse weapons scramble the picture. After a hit by a pulse grenade, mine or gun, a Tesla cannon or anything else of
+that kind, also from other mods, there is only snow on the screen, until the face fights its way back.
+
+Both have a switch in the menu, on the page "Fights and damage", and for the snow you can say how long it lasts.
+
+Only the main download is new. The videos of 1.0 and 1.0.1 stay as they are.
+
 ## 1.0.6 - 2026-12-29
 
 Fixed: with "Beyond Edition", a test version of the mod Vegas Shaders, Mr. House and the Securitrons stood still. Now

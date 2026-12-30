@@ -73,6 +73,9 @@ struct Config
 	int heavyHitPercent = 20;    // that is a lot
 	bool lowHealth = true;       // so does little life that is left, again and again
 	int lowHealthPercent = 30;   // that is little
+	bool crackedGlass = true;    // the glass breaks when the screen itself is hit
+	bool pulseScramble = true;   // snow after a hit by a pulse weapon
+	int pulseSeconds = 2;
 	bool deathScreen = true;     // the screen goes off like an old television
 	bool reboot = true;          // snow while a script gives a robot another face
 	int rebootSeconds = 2;

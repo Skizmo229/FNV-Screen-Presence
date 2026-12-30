@@ -28,6 +28,8 @@ records, and stores nothing in your saves.
   which the game itself only uses in its intro film.
 - **Hits count.** They flinch, heavy damage tears the picture, and when they die the screen goes off like an old
   television.
+- **Screens break.** Hit the screen itself and the glass cracks, worse and worse until pieces are missing. A pulse
+  weapon leaves only snow on it, until the face fights its way back.
 - **Curved glass.** The screens look like the thick glass of an old television: darker towards the edge, with light on
   the rim. On the robot closest to you and on the big screens, it changes as you walk around them.
 - **Scan lines.** Fine lines across the pictures, as on an old television. They can be darker, or switched off.
@@ -68,7 +70,7 @@ installed yet. Afterwards there are about 600 files in `Data\ScreenPresence\clip
 
 ## Settings
 
-All 83 settings are in the pause menu under Mod Configuration > Screen Presence, on six pages. Most changes count as
+All 86 settings are in the pause menu under Mod Configuration > Screen Presence, on six pages. Most changes count as
 soon as you leave the menu. The same settings are in `Data\NVSE\Plugins\ScreenPresence.ini`, with a comment on each.
 [docs/SETTINGS.md](docs/SETTINGS.md) lists them.
 

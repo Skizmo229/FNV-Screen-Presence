@@ -190,18 +190,22 @@ void SoloFace::Sense(uint32_t id, double now)
 	}
 }
 
-// The curved glass follows the player, on the big screens and on the nearest robot, and the picture rolls behind it.
+// The curved glass follows the player, on the big screens and on the nearest robot, and the picture rolls behind it. A
+// flat one can break as well.
 void SoloFace::SeeGlass(uint32_t id, double now)
 {
-	if (!crt_glass::LookOf(info_.isBigScreen ? crt_glass::kBigScreen : crt_glass::kRobotScreen).ChangesPicture())
-		return;
 	crt_glass::View view;
-	if (!info_.isBigScreen)
-		view = g_nearestRobot.ViewOf(id, engine::FormById(id));
-	else if (g_config.glassFollows &&
-	         !engine::GlassAngles(engine::FormById(id), true, view.fromRight, view.fromAbove))
-		view = {};  // seen from the front
-	g_pictureRolls.RollInDrawing(id, NowSeconds(), view);
+	if (crt_glass::LookOf(info_.isBigScreen ? crt_glass::kBigScreen : crt_glass::kRobotScreen).ChangesPicture())
+	{
+		if (!info_.isBigScreen)
+			view = g_nearestRobot.ViewOf(id, engine::FormById(id));
+		else if (g_config.glassFollows &&
+		         !engine::GlassAngles(engine::FormById(id), true, view.fromRight, view.fromAbove))
+			view = {};  // seen from the front
+		g_pictureRolls.RollInDrawing(id, NowSeconds(), view);
+	}
+	if (!info_.isBigScreen && senses_.Knows(id))
+		view.cracks = senses_.Cracks();
 	face_.SeeFrom(view, now);
 }
 

@@ -11,6 +11,7 @@
 #pragma once
 
 #include "../settings/config.h"
+#include "face_names.h"
 #include "texture_copies.h"
 
 #include <cstdint>
@@ -58,12 +59,6 @@ private:
 		bool isFaceReady = false;
 	};
 
-	// The name of a face, such as "police" for ...\securitron\police_neutral.dds.
-	struct FaceName
-	{
-		char text[24];
-	};
-
 	// A robot near the player.
 	struct SeenRobot
 	{
@@ -89,7 +84,6 @@ private:
 	};
 
 	static int FindRobots(RobotWithFace* found, int most);
-	static bool ReadFaceName(const char* path, FaceName& name);
 	void Watch(double now);
 	void Notice(const RobotWithFace& found, double now);
 	SeenRobot* Seen(uint32_t robot);

@@ -31,6 +31,9 @@ and the Task Manager. All of this counts from the moment the sign appears: durin
 before anything is locked. The lock also opens when the filming is over, when the game is gone, and after 40 minutes
 at the latest. If Windows doesn't allow the lock, nothing is filmed, and the message says why.
 
+With a remote control program, the keys and the mouse are not locked, because Windows takes them for those of a program.
+The ways out above work there too.
+
 Four rules are built in, and a change must keep them:
 
 - The way out is told before the lock closes, it works from that moment on, and everything somebody would try is a way

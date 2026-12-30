@@ -78,12 +78,17 @@ void engine::TextureCopy::ShowOriginal()
 {
 	inUse_ = false;
 	if (original_)
-		SetPicture(PictureIn(At<void*>(original_, kTexture_Data)));
+		ShowWhatIsBehind();
 }
 
 void engine::TextureCopy::SetPicture(IDirect3DBaseTexture9* picture)
 {
 	PictureIn(data_) = picture;
+}
+
+void engine::TextureCopy::ShowWhatIsBehind()
+{
+	SetPicture(PictureIn(At<void*>(original_, kTexture_Data)));
 }
 
 void engine::TextureCopy::Clean()

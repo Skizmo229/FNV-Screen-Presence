@@ -38,12 +38,12 @@ namespace engine
 		return IsA(object, virtualTable) ? object : nullptr;
 	}
 
-	// Calls a virtual function without arguments.
-	template <typename Result>
-	inline Result Virtual(void* object, size_t slot)
+	// Calls a virtual function. The types of the arguments have to be exactly those of the game's function.
+	template <typename Result, typename... Arguments>
+	inline Result Virtual(void* object, size_t slot, Arguments... arguments)
 	{
-		using Function = Result(__thiscall*)(void*);
-		return reinterpret_cast<Function>(At<void**>(object, 0)[slot])(object);
+		using Function = Result(__thiscall*)(void*, Arguments...);
+		return reinterpret_cast<Function>(At<void**>(object, 0)[slot])(object, arguments...);
 	}
 
 	// Calls a member function of the game. The types of the arguments have to be exactly those of the game's function.

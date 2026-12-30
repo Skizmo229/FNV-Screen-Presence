@@ -97,8 +97,12 @@ texts are those of the menu, so "Off" is `0`. The ranges are those of the menu, 
 | `HitFlinch` | Flinching | They squeeze their eyes shut and jerk when they are hit. | 0 or 1 | `1` |
 | `HeavyHits` | Glitch on heavy hits | The picture slips badly when one hit takes a lot of a robot's life. | 0 or 1 | `1` |
 | `HeavyHitPercent` | A heavy hit takes | This much of a robot's life at once, or more. | 5 to 100 % | `20` |
-| `LowHealth` | Glitches when badly damaged | The picture slips again and again when little life is left. | 0 or 1 | `1` |
+| `LowHealth` | Glitches when badly damaged | The picture slips again and again when little life is left, or when the screen itself is broken. | 0 or 1 | `1` |
 | `LowHealthPercent` | Badly damaged below | This much of a robot's life. | 5 to 95 % | `30` |
+| `CrackedGlass` | Cracked glass | The glass cracks when the screen itself is hit, worse and worse until pieces are missing. It stays so until the robot is repaired. The army's robots repair themselves. | 0 or 1 | `1` |
+| **Pulse weapons** | | | | |
+| `PulseScramble` | Scrambled picture | A hit by a pulse weapon leaves only snow on the screen, until the face fights its way back. | 0 or 1 | `1` |
+| `PulseSeconds` | It takes | Until the face is back for good. | 1 to 8 s | `2` |
 | **Death and new faces** | | | | |
 | `DeathScreen` | Screen goes off at death | They wince, then the screen goes off like an old television. Off: as in the original, a flash and it's gone. | 0 or 1 | `1` |
 | `Reboot` | Snow when a robot changes | While a police robot becomes a soldier, or Victor turns up on another robot. | 0 or 1 | `1` |

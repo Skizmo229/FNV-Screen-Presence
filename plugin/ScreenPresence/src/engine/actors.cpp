@@ -7,6 +7,8 @@
 #include "memory.h"
 #include "references.h"
 
+#include <algorithm>
+
 bool engine::IsCreature(const void* ref)
 {
 	return At<uint8_t>(ref, kForm_Type) == kFormType_Creature;
@@ -51,4 +53,11 @@ bool engine::IsAlerted(const void* actor)
 float engine::HealthOf(void* actor)
 {
 	return Call<float>(kFunc_Actor_HealthShare, actor);
+}
+
+float engine::ScreenConditionOf(void* robot)
+{
+	constexpr float kWhole = 100;
+	const float left = Virtual<float>(&At<uint8_t>(robot, kActor_Values), kSlot_Values_Get, kActorValue_HeadCondition);
+	return std::clamp(left / kWhole, 0.0f, 1.0f);
 }

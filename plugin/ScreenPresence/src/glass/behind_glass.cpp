@@ -66,5 +66,8 @@ namespace crt_glass
 			lens->Draw(behind, result, view);
 		else
 			memcpy(result, behind, bytes);
+		if (kind == kRobotScreen && width == height)
+			if (const auto cracks = SharedCracks(width, view.cracks))
+				cracks->Draw(result);
 	}
 }

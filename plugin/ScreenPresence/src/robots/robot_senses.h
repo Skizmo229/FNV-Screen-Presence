@@ -9,6 +9,7 @@
 #include "../engine/actors.h"
 #include "../engine/player_view.h"
 #include "../faces/acting/gaze.h"
+#include "../glass/cracks.h"
 #include "robot_gaze.h"
 #include "robot_limits.h"
 
@@ -71,6 +72,9 @@ public:
 	// Dead, or switched off.
 	bool IsDown() const { return isDown_; }
 
+	// How broken the glass of its screen is.
+	const crt_glass::CrackLook& Cracks() const { return cracks_; }
+
 private:
 	// What is read from the game.
 	struct Sight
@@ -79,6 +83,7 @@ private:
 		engine::ActorState state;
 		bool isAlerted;
 		double health;  // 0 to 1
+		double screen;  // so much of its screen is left, 0 to 1
 	};
 
 	static bool See(void* ref, Sight& sight);
@@ -86,6 +91,7 @@ private:
 	void Die(const SensingRobot& robot, const Sight& sight, double now, News& news);
 	void FeelHits(const SensingRobot& robot, const Sight& sight, double lost, double passed, double now, News& news);
 	void SufferDamage(const SensingRobot& robot, const Sight& sight, double now, News& news);
+	void BreakGlass(const SensingRobot& robot, const Sight& sight, bool isNew, const News& news);
 	static void TakeRandomGlitch(uint32_t id, double now, News& news);
 
 	uint32_t id_ = 0;
@@ -99,6 +105,8 @@ private:
 	double lostLately_ = 0;             // of its life, within a moment
 	double hardHitAt_ = kLongAgo;
 	double failsAt_ = 0;                // when the picture of a badly damaged one slips next
+
+	crt_glass::CrackLook cracks_;
 
 	bool isDown_ = false;
 	double diedAt_ = kLongAgo;

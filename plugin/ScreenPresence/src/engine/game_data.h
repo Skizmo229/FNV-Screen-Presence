@@ -109,6 +109,15 @@ namespace engine
 
 	constexpr const char* kVoices_House = "\\creatureuniquemrhouse\\";
 
+	// ------------------------------------------------ magic effects
+
+	// What every pulse weapon of the game does to whom it hits: the pulse grenade and mine, the pulse gun, the Tesla
+	// cannon, the zap glove, the LAER of Old World Blues. The weapons of other mods use them, too.
+	constexpr uint32_t kPulseEffects[] = {
+		0x0005B146,  // PulseDisableMagicEffect
+		0x00121158,  // DummyNVEMPDamage: it only gives the weapon a line in its description
+	};
+
 	// ------------------------------------------------ parts of the models, by the beginning of their names
 
 	constexpr const char* kPart_RobotGlass = "Screen01:0";     // the whole name; the picture on a Securitron's screen

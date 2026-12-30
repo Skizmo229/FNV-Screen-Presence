@@ -1,9 +1,12 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 Screen Presence contributors
 //
-// How a picture is seen at a moment: from where the player looks at the glass, and how the picture rolls behind it. A
-// picture that rolls does it behind the glass, which stays where it is, with its edge, its shade and its light.
+// How a picture is seen at a moment: from where the player looks at the glass, how the picture rolls behind it, and
+// how broken the glass is. A picture that rolls does it behind the glass, which stays where it is, with its edge, its
+// shade, its light and its cracks.
 #pragma once
+
+#include "cracks.h"
 
 #include <cstdint>
 
@@ -28,6 +31,7 @@ namespace crt_glass
 		float fromRight = 0;  // where the player is, as they see it: 0 = in front of it, 1 = 45 degrees to the right
 		float fromAbove = 0;  // 1 = 45 degrees above it
 		Roll roll;
+		CrackLook cracks;     // only on a robot's screen
 
 		// Whether the player stands so near to that place that the picture would hardly be another one.
 		bool IsNear(const View& other) const;
