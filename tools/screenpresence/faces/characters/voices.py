@@ -21,6 +21,8 @@ def old_world_blues_voice(folder: str) -> VoiceSource:
     return VoiceSource(rf"oldworldblues.esm\{folder}", ("OldWorldBlues - Main.bsa",), "OldWorldBlues.esm")
 
 
-def voice_of_mod(mod: str, plugin: str, folder: str) -> VoiceSource:
+def voice_of_mod(
+    mod: str, plugin: str, folder: str, archives: tuple[str, ...] = (), masters: int = 1
+) -> VoiceSource:
     """The recordings that a mod brings along. mod: its folder in the workspace's other_mods."""
-    return VoiceSource(rf"{plugin}\{folder}", (), plugin, mod)
+    return VoiceSource(rf"{plugin}\{folder}", archives, plugin, mod, masters)

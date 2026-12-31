@@ -40,6 +40,7 @@ class Line:
     ogg: bytes
     samples: np.ndarray     # the recording at SAMPLE_RATE, from -32768 to 32767
     lip: bytes | None       # the game's lip file; a few noises have none
+    source: dialogue.VoiceSource | None = None      # where it was read from
 
 
 def data_folder_of(voice: dialogue.VoiceSource) -> Path:
@@ -89,20 +90,39 @@ def _spoken_text(character: Character, info: dialogue.Info, response: int) -> st
 
 @functools.lru_cache(None)
 def read_lines(character: Character) -> tuple[Line, ...]:
-    """Every line of a face, in the order of their file names. A face without recordings has none."""
+    """Every line of a face, voice by voice in the order of their file names. A face without recordings has none."""
     if character.voice is None:
         return ()
-    data_folder = data_folder_of(character.voice)
-    voices = dialogue.voice_files(data_folder, character.voice)
-    plugin = (data_folder / character.voice.plugin).read_bytes()
+    lines = [line for source in (character.voice, *character.other_voices) for line in _read_voice(character, source)]
+    if len({line.id for line in lines}) != len(lines):
+        raise ValueError(f"{character.name}: two of the mods with this voice number their lines alike")
+    return tuple(lines)
+
+
+def _names_of(source: dialogue.VoiceSource, plugin: bytes, formids: set[int]) -> dict[int, dialogue.Form]:
+    """Who these are. A mod gives lines to robots of the game too; its plugin file only has their numbers."""
+    forms = dialogue.resolve_forms(plugin, formids)
+    if source.mod:
+        of_game = {formid for formid in formids - set(forms) if formid <= OWN_NUMBER}
+        forms |= dialogue.resolve_forms((config.game_data() / GAME_PLUGIN).read_bytes(), of_game) if of_game else {}
+    return forms
+
+
+def _read_voice(character: Character, source: dialogue.VoiceSource) -> list[Line]:
+    """The lines of a face among the recordings from one place, without those that are another line once more."""
+    data_folder = data_folder_of(source)
+    voices = dialogue.voice_files(data_folder, source)
+    plugin = (data_folder / source.plugin).read_bytes()
     infos = dialogue.read_dialogue(plugin, {voice.formid for voice in voices}).infos
     speakers = {formid: dialogue.speakers_of(info) for formid, info in infos.items()}
-    forms = dialogue.resolve_forms(plugin, set().union(*speakers.values()))
-    lips = _lip_files(data_folder, character.voice)
+    forms = _names_of(source, plugin, set().union(*speakers.values()))
+    lips = _lip_files(data_folder, source)
 
     def is_own(voice: dialogue.VoiceFile) -> bool:
         """Whether the game's data gives this recording to somebody with this face."""
         if voice.formid not in infos:       # left over: nobody says it in the game
+            return False
+        if Path(voice.file).stem.lower() in character.aliases:
             return False
         names = frozenset(forms[formid].editor_id if formid in forms else "" for formid in speakers[voice.formid])
         return character.says(names, voice.file.lower())
@@ -115,5 +135,5 @@ def read_lines(character: Character) -> tuple[Line, ...]:
         name = Path(voice.file).stem.lower()
         line_id = f"{voice.formid & OWN_NUMBER:x}_{voice.response}"
         text = _spoken_text(character, infos[voice.formid], voice.response)
-        lines.append(Line(name, line_id, text, voice.seconds, voice.ogg, samples, lips.get(name)))
-    return tuple(lines)
+        lines.append(Line(name, line_id, text, voice.seconds, voice.ogg, samples, lips.get(name), source))
+    return lines

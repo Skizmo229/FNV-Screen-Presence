@@ -1,19 +1,17 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 Screen Presence contributors
 //
-// See screen_damage_test.h. A made-up xNVSE tells the plugin whom a magic effect hits.
+// See screen_damage_test.h.
 #include "screen_damage_test.h"
 
-#include "engine/game_data.h"
-#include "engine/pulse_hits.h"
 #include "life_scene.h"
+#include "made_up_game/magic_effects.h"
 #include "plugin_insides.h"
 #include "settings/config.h"
 #include "shared/checks.h"
 #include "test_settings.h"
 
 #include <algorithm>
-#include <cstring>
 #include <memory>
 #include <set>
 
@@ -26,36 +24,10 @@ namespace
 	constexpr int kWhole = 5;         // nothing happens to this one
 	constexpr double kStep = face::kStepSeconds;
 
-	// The part of xNVSE that tells plugins about events.
-	NVSEEventManagerInterface::NativeEventHandler g_handler = nullptr;
-
-	bool SetHandler(const char* event, NVSEEventManagerInterface::NativeEventHandler handler)
-	{
-		if (_stricmp(event, "onmagiceffecthit"))
-			return false;
-		g_handler = handler;
-		return true;
-	}
-
-	void* QueryInterface(UInt32 id)
-	{
-		static NVSEEventManagerInterface events = {nullptr, nullptr, nullptr, SetHandler, nullptr};
-		return id == kInterface_EventManager ? &events : nullptr;
-	}
-
 	class ScreenDamageTest
 	{
 	public:
-		ScreenDamageTest(LifeScene& scene) : scene_(scene)
-		{
-			pulse_.At<uint32_t>(engine::kForm_Id) = engine::kPulseEffects[0];
-			otherPulse_.At<uint32_t>(engine::kForm_Id) = engine::kPulseEffects[1];
-			fire_.At<uint32_t>(engine::kForm_Id) = 0x00012345;
-			NVSEInterface nvse = {};
-			nvse.QueryInterface = QueryInterface;
-			engine::FindEvents(nvse);
-			AnnounceDataLoaded();
-		}
+		ScreenDamageTest(LifeScene& scene) : scene_(scene) { AnnounceDataLoaded(); }
 
 		void Run()
 		{
@@ -96,11 +68,7 @@ namespace
 		float& ScreenOf(int robot) { return scene_.robots[robot].actor.screen; }
 		crt_glass::CrackLook CracksOf(int robot) const { return insides::CracksOf(IdOf(robot)); }
 
-		void Hit(int robot, GameObject& effect)
-		{
-			void* parameters[] = {&scene_.robots[robot].actor, &effect};
-			g_handler(nullptr, parameters);
-		}
+		void Hit(int robot, GameObject& effect) { magic_.Hit(scene_.robots[robot].actor, effect); }
 
 		bool ShowsSnow(int robot) const { return insides::IsSnowOrDarkGlass(scene_.Shown(robot)); }
 
@@ -118,9 +86,7 @@ namespace
 		SnowSeen WatchSnow(int robot, double seconds);
 
 		LifeScene& scene_;
-		GameObject pulse_;
-		GameObject otherPulse_;
-		GameObject fire_;
+		MagicEffects magic_;  // before the plugin is told that the data is loaded
 	};
 
 	double ScreenDamageTest::Damage(int robot)
@@ -312,18 +278,18 @@ namespace
 
 	void ScreenDamageTest::TestPulse()
 	{
-		Check(g_handler != nullptr, "the plugin asks xNVSE for the hits of magic effects");
-		if (!g_handler)
+		Check(MagicEffects::AreHeard(), "the plugin asks xNVSE for the hits of magic effects");
+		if (!MagicEffects::AreHeard())
 			return;
-		Hit(kShared, fire_);
+		Hit(kShared, magic_.fire);
 		scene_.Run(0.1);
 		Check(!ShowsSnow(kShared), "another magic effect: nothing");
 		const NiObject* const texture = scene_.TextureOf(kShared);
 		const uint32_t holders = texture->At<uint32_t>(engine::kNiObject_References);
 		scene_.game.audio.requested.clear();
-		Hit(kLive, pulse_);
-		Hit(kShared, otherPulse_);
-		Hit(kShared, pulse_);
+		Hit(kLive, magic_.pulse);
+		Hit(kShared, magic_.otherPulse);
+		Hit(kShared, magic_.pulse);
 		const SnowSeen seen = WatchSnow(kShared, 3);
 		Tell("snow at once: %d, for %.2f s, the face comes through %d times; crackles %d", seen.isAtOnce, seen.seconds,
 		     seen.glimpses, scene_.CountCrackles());
@@ -334,7 +300,7 @@ namespace
 		          texture->At<uint32_t>(engine::kNiObject_References) == holders && scene_.IsDrawnLive(kLive) &&
 		          !ShowsSnow(kWhole),
 		      "then everything is as before, and nobody else has noticed anything");
-		Hit(kLive, pulse_);
+		Hit(kLive, magic_.pulse);
 		const SnowSeen live = WatchSnow(kLive, 3);
 		Check(live.isAtOnce && live.glimpses == 4 && live.seconds < 2.1, "the same for one that is drawn live");
 	}
@@ -343,7 +309,7 @@ namespace
 	{
 		ScreenOf(kShared) = 0.1f;
 		scene_.Run(1);
-		Hit(kShared, pulse_);
+		Hit(kShared, magic_.pulse);
 		scene_.Run(0.3);
 		const bool isPlainSnow = ShowsSnow(kShared);
 		const bool isCracked = scene_.Shown(kShared) != nullptr && !isPlainSnow && scene_.HasFinishedDrawing(kShared);
@@ -357,9 +323,9 @@ namespace
 	void ScreenDamageTest::TestPulseAgain()
 	{
 		scene_.game.audio.requested.clear();
-		Hit(kShared, pulse_);
+		Hit(kShared, magic_.pulse);
 		WatchSnow(kShared, 1);
-		Hit(kShared, pulse_);
+		Hit(kShared, magic_.pulse);
 		const SnowSeen seen = WatchSnow(kShared, 3);
 		Tell("after the second hit: %.2f s, %d times; crackles %d", seen.seconds, seen.glimpses, scene_.CountCrackles());
 		Check(seen.isAtOnce && seen.seconds > 1.7 && seen.seconds < 2.1, "another hit meanwhile: all of it anew");
@@ -367,7 +333,7 @@ namespace
 
 	void ScreenDamageTest::TestPulseKills()
 	{
-		Hit(kShared, pulse_);
+		Hit(kShared, magic_.pulse);
 		scene_.HealthOf(kShared) = 0;
 		scene_.SetLifeState(kShared, LifeState::kDying);
 		scene_.Run(0.1);
@@ -387,14 +353,14 @@ namespace
 	void ScreenDamageTest::TestPulseOff()
 	{
 		g_config.pulseScramble = false;
-		Hit(kShared, pulse_);
+		Hit(kShared, magic_.pulse);
 		scene_.Run(0.1);
 		const bool isOff = !ShowsSnow(kShared);
 		g_config.pulseScramble = true;
 		scene_.Run(0.1);
 		Check(isOff && !ShowsSnow(kShared), "PulseScramble=0: no snow, and none later");
 		g_config.pulseSeconds = 4;
-		Hit(kShared, pulse_);
+		Hit(kShared, magic_.pulse);
 		const SnowSeen seen = WatchSnow(kShared, 5);
 		Tell("PulseSeconds=4: %.2f s", seen.seconds);
 		Check(seen.seconds > 3.5 && seen.seconds < 4.1, "PulseSeconds: it takes as long as that says");

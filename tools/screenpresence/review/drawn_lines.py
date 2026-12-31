@@ -36,13 +36,16 @@ Versions = Mapping[str, pairs.Versions]
 
 def _occasions(review: FaceReview, lines: Sequence[Line], script: Script) -> list[tuple[Line, Occasion]]:
     """The lines in the order of the page, tab by tab, and there as the game's data has them; when each is said."""
-    source = review.character.voice
-    forms = {line.id: source.first_form | int(line.id.split("_")[0], 16) for line in lines}
-    dialogue = dialogue_of(source, forms.values())
+    forms = {line.id: line.source.first_form | int(line.id.split("_")[0], 16) for line in lines}
+    dialogues = {
+        source: dialogue_of(source, [forms[line.id] for line in lines if line.source == source])
+        for source in {line.source for line in lines}
+    }
     tab_places = {tab.id: place for place, tab in enumerate(review.page.tabs)}
     tabs = review.tabs(lines, script)
     found = []
     for line in lines:
+        dialogue = dialogues[line.source]
         info = dialogue.infos[forms[line.id]]
         topic = dialogue.topics[info.topic]
         tab, cue = review.occasion_of(dialogue.quests[info.quest], topic)

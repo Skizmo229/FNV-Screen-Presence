@@ -37,11 +37,11 @@ namespace
 		&g_config.victorColour, "\\robotvictor\\", engine::kVictors, &g_config.victor};
 	const SoloFaceInfo kJane = {
 		"jane", "jane_neutral.dds", L"ScreenPresence_Jane.dat", L"JaneBrightness",
-		&g_config.janeColour, "\\femaleadult05\\", engine::kJanes, &g_config.jane};
+		&g_config.janeColour, "\\femaleadult05\\", engine::kJanes, &g_config.jane, false, false, true};
 	// The game has her, but only other mods show her.
 	const SoloFaceInfo kMarilyn = {
 		"marilyn", "marilyn_neutral.dds", L"ScreenPresence_Marilyn.dat", L"MarilynBrightness",
-		&g_config.marilynColour, "\\femaleadult02\\", engine::kMarilyns, &g_config.marilyn};
+		&g_config.marilynColour, "\\femaleadult02\\", engine::kMarilyns, &g_config.marilyn, false, false, true};
 	const SoloFaceInfo kYesMan = {
 		"yes man", "yesman_neutral.dds", L"ScreenPresence_YesMan.dat", L"YesManBrightness",
 		&g_config.yesManColour, "\\robotyesman\\", engine::kYesMen, &g_config.yesMan, false, true};

@@ -28,7 +28,7 @@ extern "C" __declspec(dllexport) bool NVSEPlugin_Query(const NVSEInterface* nvse
 extern "C" __declspec(dllexport) bool NVSEPlugin_Load(const NVSEInterface* nvse)
 {
 	OpenLog(FolderOf(nullptr) + L"\\ScreenPresence.log");
-	Log("ScreenPresence 1.0.7 loaded");
+	Log("ScreenPresence 1.0.8 loaded");
 	StartScreenPresence();
 	engine::FindEvents(*nvse);
 	auto* messages = static_cast<NVSEMessagingInterface*>(nvse->QueryInterface(kInterface_Messaging));

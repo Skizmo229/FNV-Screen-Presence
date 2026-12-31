@@ -20,8 +20,9 @@ records, and stores nothing in your saves.
 - **Victor, Jane, Yes Man, Muggy, the police and the army** are animated in their own cartoon style: lips drawn to every
   line, moods that follow what they say, and smoke from Victor's cigarette and the soldiers' cigars.
 - **Marilyn** has a face too, for those who have her: the game never shows her, but [Marilyn Vanilla Restoration -
-  Improved](https://www.nexusmods.com/newvegas/mods/72209) brings her back beside Jane, and her lips move to that mod's
-  voice lines.
+  Improved](https://www.nexusmods.com/newvegas/mods/72209) and [Trooper's Uncut
+  Merge](https://www.nexusmods.com/newvegas/mods/95700) bring her back beside Jane, and her lips move to the voice lines
+  of both.
 - **They live when nobody talks.** They blink, look around, follow you with their eyes, and scan the place when
   something has alerted them.
 - **Red alert.** In a fight their screens turn red, and the police siren chirps. The siren is the game's own sound,
@@ -83,8 +84,10 @@ soon as you leave the menu. The same settings are in `Data\NVSE\Plugins\ScreenPr
 
 - Works with [YUP](https://www.nexusmods.com/newvegas/mods/51664) and with [Viva New
   Vegas](https://vivanewvegas.moddinglinked.com/) (tested with its extended list).
-- Works with [Marilyn Vanilla Restoration - Improved](https://www.nexusmods.com/newvegas/mods/72209): Marilyn's face
-  moves and talks as the others do. Both mods can be installed in any order.
+- Works with [Marilyn Vanilla Restoration - Improved](https://www.nexusmods.com/newvegas/mods/72209) and with [Trooper's
+  Uncut Merge](https://www.nexusmods.com/newvegas/mods/95700): Marilyn's face moves and talks as the others do. The mods
+  can be installed in any order. Mr. House's videos fit the voices of the second one too; only one line, which it lets
+  him say once more, has none.
 - Works with [Vegas Shaders](https://www.nexusmods.com/newvegas/mods/100538) 1.1.8, and since 1.0.6 also with its test
   version "Beyond Edition" (tried with alpha 14).
 - Mods that only replace the pictures on these screens are covered while a face is on.
@@ -130,7 +133,8 @@ Remove the two mods. Nothing stays behind.
 - [Nehred](https://www.nexusmods.com/newvegas/users/2867679): the enlarged picture of Victor that his hat and face were
   traced from.
 - [Marilyn Vanilla Restoration - Improved](https://www.nexusmods.com/newvegas/mods/72209), which brings Marilyn back and
-  gives her a voice. Her lips are drawn to its recordings.
+  gives her a voice. Her lips are drawn to its recordings, and to those of [Trooper's Uncut
+  Merge](https://www.nexusmods.com/newvegas/mods/95700).
 - The xNVSE team; and jazzisparis for JIP LN NVSE, whose published source showed how the game keeps its screens and
   sounds.
 - Pelinor for MCM, Stentorious for MCM Extender.

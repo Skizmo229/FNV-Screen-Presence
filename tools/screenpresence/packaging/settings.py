@@ -199,7 +199,8 @@ FACES = Page("Faces", columns=2, lines=(
     _brightness("JaneBrightness", "her face"),
     Switch(
         "Marilyn", "Marilyn",
-        "Only with a mod that brings her back beside Jane, such as Marilyn Vanilla Restoration - Improved. "
+        "Only with a mod that brings her back beside Jane: Marilyn Vanilla Restoration - Improved, "
+        "Trooper's Uncut Merge. "
         "Off: the game's own still picture.",
     ),
     _brightness("MarilynBrightness", "her face"),

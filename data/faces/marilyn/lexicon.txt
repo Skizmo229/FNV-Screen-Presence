@@ -6,7 +6,8 @@
 # Read by screenpresence.lips, which finds out when each sound is spoken.
 
 admirers AE D M AY R ER Z; aggression AH G R EH SH AH N; ai EY AY; asking AE S K IH NG; assembly AH S EH M B L IY
-assistant AH S IH S T AH N T; better B EH D ER; bodyguards B AA D IY G AA R D Z; both B OW TH; charge CH AA R JH
+assistant AH S IH S T AH N T; better B EH D ER; bodyguards B AA D IY G AA R D Z; both B OW TH; bye B AY
+charge CH AA R JH
 chassis CH AE S IY; civic S IH V IH K; connected K AH N EH K T AH D; dally D AE L IY; deal D IY L; fear F IH R
 five F AY V; her HH ER; hon HH AH N; hostesses HH OW S T AH S AH Z; imprinted IH M P R IH N T AH D
 instead IH N S T EH D; invited IH N V AY D AH D; jane's JH EY N Z; keeping K IY P IH NG; later L EY D ER

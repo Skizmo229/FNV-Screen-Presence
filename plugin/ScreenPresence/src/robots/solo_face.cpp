@@ -35,6 +35,7 @@ SoloFace::SoloFace(const SoloFaceInfo& info) : info_(info), voiceReader_(info.vo
 
 void SoloFace::Frame()
 {
+	wrongFaces_.Clean();
 	if (!*info_.isOn || hasFailed_)
 	{
 		Leave("switched off");  // in the menu, a moment ago
@@ -85,6 +86,7 @@ void SoloFace::Leave(const char* why)
 	ScreenTexture& screen = face_.Screen();
 	Log("%s: %s; %d drawings, %.1f ms each, upload %.2f ms", info_.name, why, screen.Uploads(), face_.MsPerDrawing(),
 	    screen.AverageUploadMs());
+	wrongFaces_.Leave();
 	face_.Close();
 	screen.ResetCounters();
 }
@@ -104,11 +106,11 @@ engine::Nearest SoloFace::FindNearest(double now)
 	return isDamNearer ? damScreen_ : nearest;
 }
 
-// It has come near: the face is loaded, if the game shows its picture.
+// It has come near: the face is loaded, if the game shows its picture, or Victor's instead.
 void SoloFace::Arrive(float distance, double now)
 {
 	lookAt_ = now + kLookSeconds;
-	if (!face_.Screen().IsLoaded())
+	if (!face_.Screen().IsLoaded() && !(info_.isKept && WrongFaces::AreOn(info_.ids)))
 		return;
 	const int brightnessPercent = ReadBrightnessPercent(info_.brightnessSetting);
 	Log("%s: here, %.0f units away; brightness %d", info_.name, distance, brightnessPercent);
@@ -213,7 +215,11 @@ void SoloFace::ShowPicture(double now)
 {
 	if (face_.TakePicture())
 		applyAt_ = 0;  // at once
-	if (!face_.Screen().HasPicture() || now < applyAt_)
+	if (!face_.Screen().HasPicture())
+		return;
+	if (info_.isKept)
+		wrongFaces_.Cover(info_.ids, {face_.Screen().Texture(), info_.name}, now);
+	if (now < applyAt_)
 		return;
 	applyAt_ = now + kApplySeconds;
 	face_.Screen().Apply();

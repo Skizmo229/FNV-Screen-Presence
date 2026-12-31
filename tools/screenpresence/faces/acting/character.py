@@ -52,6 +52,7 @@ class Character:
 
     # its lines
     voice: VoiceSource | None = None                    # None: it has no recordings
+    other_voices: tuple[VoiceSource, ...] = ()          # of mods that let the same robot say more, or say it again
     says: SpeakerTest = everything
     spoken_as: Mapping[str, str] = field(default_factory=dict)      # parts of the script that are read out differently
     aliases: Mapping[str, str] = field(default_factory=dict)        # {voice file of another mod: the game's own}

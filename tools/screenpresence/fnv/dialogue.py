@@ -22,7 +22,7 @@ TOPIC_TYPES = ("Topic", "Conversation", "Combat", "Persuasion", "Detection", "Se
 GET_IS_ID, GET_IS_REFERENCE = 72, 136   # condition functions that say who speaks
 EQUAL, NOT_EQUAL = 0, 1                 # how a condition compares
 TOPIC_CHILDREN = 7                      # the kind of group that holds a topic's INFO records
-DLC_FORMS = 0x01000000                  # the first form id of a DLC's own records, in its own file
+FORMS_OF_A_PLUGIN = 0x01000000          # so many form ids each plugin file has for records of its own
 STAGE_DIRECTION = re.compile(r"\{([^}]*)\}")
 PLACED_RECORDS = ("REFR", "ACHR", "ACRE")
 
@@ -32,18 +32,20 @@ class VoiceSource:
     """Whose recordings: their folder below sound\\voice, the archives (a later one overrides), and the plugin file.
 
     No archives: they are files of their own, as in most mods. mod: the mod's folder in the workspace (other_mods); ""
-    for what is in the game's own Data folder.
+    for what is in the game's own Data folder. masters: on so many other plugin files this one is built; its own records
+    are numbered behind theirs.
     """
 
     folder: str
     archives: tuple[str, ...]
     plugin: str
     mod: str = ""
+    masters: int = 1
 
     @property
     def first_form(self) -> int:
         """What is added to the form ids in the file names to get the ones in the plugin file."""
-        return 0 if self.plugin == "FalloutNV.esm" else DLC_FORMS
+        return 0 if self.plugin == "FalloutNV.esm" else self.masters * FORMS_OF_A_PLUGIN
 
 
 class VoiceFile(NamedTuple):

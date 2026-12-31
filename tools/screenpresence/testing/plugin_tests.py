@@ -26,6 +26,7 @@ UNITS = "unit_tests.exe"            # these need nothing but the program
 VICTOR = ("vfreeformg_greeting_0010777c_1", "4.73", "vfreeformg_vfreeformgoodsp_00109c9e_1")
 JANE = ("vdialoguel_marilynjaneatta_001547e3_1", "6.2", "vdialoguel_greeting_0011a9e7_1")
 MARILYN = ("vdialoguel_greeting_000010b0_1", "8.1", "vdialoguel_marilyntopic01_00000dbc_1")
+MARILYN_OF_TROOPER = ("outsidebet_marilyntopic01_00000811_1", "7.6", "outsidebet_marilyntopic03_00000813_1")
 YES_MAN = ("vmqtops_greeting_001164f1_1", "5.5", "vmqtops_yesmanbenny_001164e6_1")
 YES_MAN_ON_THE_BIG_SCREEN = ("vmqtops_greeting_00158263_1", "8.5", "vmqtops_greeting_001588db_2")
 POLICE = ("vdialogues_greeting_0015d840_1", "3.85", "vdialogues_greeting_0015d828_2")
@@ -33,6 +34,7 @@ MUGGY = ("nvdlc03dia_greeting_000128f8_1", "4.0", "nvdlc03dia_nvdlc03dialogue_00
 BERSERK = ("nvdlc03gen_hit_00015e77_1", "0.67", "nvdlc03gen_combattolost_00015e3f_1")
 OF_THE_POLICE = "vdialoguethestrip_hello_00155468_1"
 OF_A_WOMAN = "vdialoguee_ederadioconvers_0015fc76_1"
+OF_A_WOMAN_OF_TROOPER = "outsidebet_golfinhabitantl_0000cae3_1"
 OF_VICTOR = VICTOR[0]
 OF_YES_MAN_AT_THE_DAM = "vmqtops_greeting_0015e496_1"
 
@@ -70,6 +72,10 @@ TESTS = (
     PluginTest(
         "solo-marilyn", "the same for her, with Jane beside her", ROBOTS,
         _with_voices("solo", "marilyn", MARILYN, OF_A_WOMAN),
+    ),
+    PluginTest(
+        "solo-marilyn-trooper", "the same with the voices of Trooper's Uncut Merge", ROBOTS,
+        _with_voices("solo", "marilyn", MARILYN_OF_TROOPER, OF_A_WOMAN_OF_TROOPER),
     ),
     PluginTest("solo-yes-man", "the same for him", ROBOTS, _with_voices("solo", "yes-man", YES_MAN)),
     PluginTest(
@@ -109,6 +115,9 @@ TESTS = (
     PluginTest("death-screen", "the glass of a robot that dies", ROBOTS, ("death-screen",)),
     PluginTest("screen-keeper", 'Mr. House instead of "Connection Lost"', ROBOTS, ("screen-keeper",)),
     PluginTest("vegas-shaders", "textures are kept for Vegas Shaders, and used again", ROBOTS, ("vegas-shaders",)),
+    PluginTest(
+        "wrong-faces", "Jane and Marilyn, on whose screens another mod has put Victor", ROBOTS, ("wrong-faces",),
+    ),
     PluginTest("cameras", "the security cameras in the penthouse", ROBOTS, ("cameras",)),
     PluginTest(
         "dam-screens", "Mr. House and Yes Man on the screens at Hoover Dam", ROBOTS,

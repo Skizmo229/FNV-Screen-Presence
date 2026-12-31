@@ -13,6 +13,7 @@
 #include "live_face.h"
 #include "red_alert.h"
 #include "robot_senses.h"
+#include "wrong_faces.h"
 
 #include <cstdint>
 
@@ -29,6 +30,7 @@ struct SoloFaceInfo
 	const bool* isOn;                  // the setting
 	bool isBigScreen = false;          // on a wall, and not on a robot
 	bool isAlsoAtDam = false;          // also on the screens in the power plant of Hoover Dam
+	bool isKept = false;               // also where another mod has put Victor on the screen (wrong_faces.h)
 };
 
 class SoloFace
@@ -63,6 +65,7 @@ private:
 	engine::VoiceReader voiceReader_;
 	RobotSenses senses_;
 	RedAlert alert_;
+	WrongFaces wrongFaces_;
 
 	engine::Nearest damScreen_;  // the nearest of those at the dam
 	double damLookAt_ = 0;

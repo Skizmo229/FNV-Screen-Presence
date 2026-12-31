@@ -123,6 +123,14 @@ class Dialogue(unittest.TestCase):
                          [("Topic_0000ABCD_2.ogg", 0x0100ABCD, 2)])
         self.assertAlmostEqual(found[0].seconds, 1.5, places=3)
 
+    def test_numbers_of_a_mod(self) -> None:
+        """A mod's own records are numbered behind those of all the plugin files that it is built on."""
+        def first_form(masters: int) -> int:
+            return dialogue.VoiceSource("Some.esm\\SomeVoice", (), "Some.esm", "some_mod", masters).first_form
+
+        self.assertEqual((first_form(1), first_form(6)), (0x01000000, 0x06000000))
+        self.assertEqual(dialogue.VoiceSource("falloutnv.esm\\robotvictor", (), "FalloutNV.esm").first_form, 0)
+
 
 class Archives(unittest.TestCase):
     """bsa.py."""

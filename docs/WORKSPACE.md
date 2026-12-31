@@ -36,7 +36,10 @@ them; the game's have 256 x 256. The others are used as they are.
 
 Marilyn only talks if a mod gives her a voice. Her lines are those of [Marilyn Vanilla Restoration -
 Improved](https://www.nexusmods.com/newvegas/mods/72209): the folder `other_mods/marilyn_restored` has that mod's files
-as they are installed, `Marilyn Restored.esp` and `Sound`. None of them is in our download.
+as they are installed, `Marilyn Restored.esp` and `Sound`. In [Trooper's Uncut
+Merge](https://www.nexusmods.com/newvegas/mods/95700) she says the same in other recordings, and two short lines more:
+the folder `other_mods/trooper_uncut` has its `Trooper Uncut.esm` and `Trooper Uncut.bsa`. None of these files is in our
+download.
 
 What was found out about the recordings. The game's dialogue can be read from the first four of these files, in words or
 in sounds ("HH EH L OW"), so they can't be in the repository. The faces can't be made without the first two.

@@ -2,6 +2,17 @@
 
 What players notice, newest first.
 
+## 1.0.8 - 2026-12-30
+
+New: Marilyn's lips also move when "Trooper's Uncut Merge" brings her back. That mod has recordings of its own; she
+talks in all of them now, with the moods she has in the others.
+
+Fixed: Jane and Marilyn could have Victor's face. That happens when another mod puts Victor's picture on their screens,
+as the files of "Securitrons On Alert" do for every robot. They keep their own faces now. A picture that isn't Victor's
+stays, and if a mod puts him back again and again, he stays too.
+
+Only the main download is new. The videos of 1.0 and 1.0.1 stay as they are.
+
 ## 1.0.7 - 2026-12-30
 
 New: screens that break. Hit a Securitron on the screen itself, and the glass cracks: first a few cracks, then many, and

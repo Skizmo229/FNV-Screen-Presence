@@ -197,6 +197,7 @@ Windows (`LetGoOfEverything`). Three things to keep in mind:
 | change the curved glass or the scan lines | `glass/glass_shape.cpp` for where the glass lies, how round it is and how many lines there are, `glass/lens_tables.cpp` for light and shade |
 | change how a glass breaks | `glass/cracks.cpp` for how it looks, `robots/cracked_screens.cpp` for when |
 | change what a pulse weapon does | `robots/pulse_scramble.cpp`; which effects are pulses: `engine/game_data.h` |
+| change what happens when another mod puts Victor on somebody's screen | `robots/wrong_faces.cpp`; for whom: `isKept` in `screen_presence.cpp` |
 | change the small screens beside Mr. House | `screens/cameras/camera_wall.cpp` for what happens on them, `camera_painter.cpp` for how it looks |
 | find out why something isn't seen | `ScreenPresence.log`; every screen writes when it comes, when it leaves and why |
 | support another version of the game | `engine/fallout_nv_1_4_0_525.h` has every address, with its source; `plugin_main.cpp` refuses all other versions |

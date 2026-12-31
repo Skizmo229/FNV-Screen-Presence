@@ -1,7 +1,8 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 # Copyright (C) 2026 Screen Presence contributors
 #
-# How Marilyn feels in each of her lines. They are those of the mod "Marilyn Vanilla Restoration - Improved".
+# How Marilyn feels in each of her lines. They are those of the mod "Marilyn Vanilla Restoration - Improved". The last
+# two are from "Trooper's Uncut Merge", where the others are the same (characters/marilyn.py).
 #
 # One row per voice file (the end of its name): the first mood, then changes and gestures, each with the word it
 # starts at. tools/screenpresence/faces/acting/script.py explains how the places are written, directions.py and
@@ -28,3 +29,5 @@ dce_1: annoyed; wry @tramp; annoyed @older
 dd0_1: friendly; curious @what's
 dd2_1: friendly; wry @Of; pouting @charge @of
 194c_1: surprised; amused @I'm; amazed @rocket
+81e_1: friendly; flirty @there
+81c_1: friendly; wink @Bye

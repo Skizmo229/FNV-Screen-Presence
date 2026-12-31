@@ -26,7 +26,7 @@ texts are those of the menu, so "Off" is `0`. The ranges are those of the menu, 
 | `VictorBrightness` | Brightness | The brightness of his face. 100 = normal. Takes effect at once. | 50 to 200 % | `100` |
 | `Jane` | Jane | Her face moves and talks. Off: the game's own still picture. | 0 or 1 | `1` |
 | `JaneBrightness` | Brightness | The brightness of her face. 100 = normal. Takes effect at once. | 50 to 200 % | `100` |
-| `Marilyn` | Marilyn | Only with a mod that brings her back beside Jane, such as Marilyn Vanilla Restoration - Improved. Off: the game's own still picture. | 0 or 1 | `1` |
+| `Marilyn` | Marilyn | Only with a mod that brings her back beside Jane: Marilyn Vanilla Restoration - Improved, Trooper's Uncut Merge. Off: the game's own still picture. | 0 or 1 | `1` |
 | `MarilynBrightness` | Brightness | The brightness of her face. 100 = normal. Takes effect at once. | 50 to 200 % | `100` |
 | `Police` | Police robots | Their faces move and talk. Off: the game's own still picture. | 0 or 1 | `1` |
 | `PoliceBrightness` | Brightness | The brightness of their faces. 100 = normal. Takes effect at once. | 50 to 200 % | `100` |

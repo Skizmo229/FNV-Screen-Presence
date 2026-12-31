@@ -12,7 +12,7 @@ https://www.youtube.com/watch?v=Elr5DfQiwnI
 
 - **Mr. House**: a lip-synced video for every line on his screen in the Lucky 38, for his robot at Hoover Dam and for the screens in the dam's power plant. Conversations run without cuts or gaps.
 - **Victor, Jane, Yes Man, Muggy, the police and the army**: animated in their own cartoon style, lips drawn to every line, moods that follow what they say, and smoke curling from Victor's cigarette and every soldier's cigar.
-- **Marilyn, if you have her**: the game never shows her, but the mod Marilyn Vanilla Restoration - Improved brings her back beside Jane. Her face moves and her lips are drawn to that mod's lines.
+- **Marilyn, if you have her**: the game never shows her, but the mods Marilyn Vanilla Restoration - Improved and Trooper's Uncut Merge bring her back beside Jane. Her face moves and her lips are drawn to the lines of both.
 - **Alive when nobody talks**: they blink, look around, follow you with their eyes, and scan the place when something has alerted them.
 - **Red alert**: in a fight their screens turn red, and the police siren chirps. The siren is the game's own sound, which it only used in the intro film.
 - **Hits count**: they flinch, heavy damage tears the picture, and when they die the screen goes off like an old television.
@@ -54,6 +54,7 @@ Viva New Vegas has all of these.
 - Works with YUP and with Viva New Vegas (tested with its extended list).
 - **Goodies** and **Better Brotherhood** (both in Viva New Vegas Extended): the greetings that Goodies gives back to Mr. House on his big screen have videos too, and Yes Man's lips move in the lines that Better Brotherhood adds.
 - **[Marilyn Vanilla Restoration - Improved](https://www.nexusmods.com/newvegas/mods/72209)**: Marilyn has a living face too, with lips for all of that mod's lines.
+- **[Trooper's Uncut Merge](https://www.nexusmods.com/newvegas/mods/95700)**: the same for its Marilyn, since 1.0.8. Mr. House's videos fit its voices too; only one line, which it lets him say once more, has none.
 - Works with **[Vegas Shaders](https://www.nexusmods.com/newvegas/mods/100538)** 1.1.8, and since 1.0.6 also with its test version "Beyond Edition" (tested with alpha 14).
 - Mods that only replace the picture on these screens are covered up while a face is on. Switch that face off in the menu and the other mod's picture is back.
 - Made for the English voices. With another language the lips won't match.
